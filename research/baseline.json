@@ -10,7 +10,7 @@
   "team_public_score": {
     "export_notebook": "research/rounds/round-000/exports/control.ipynb",
     "export_notebook_sha256": "858206a0f4625efe8c8e3abdc008350481cf3a918c24b20a992f11078592bf5c",
-    "notebook_version": null,
+    "notebook_version": 1,
     "reported_date": "2026-12-02",
     "score": 0.00953,
     "source": "team_reported",

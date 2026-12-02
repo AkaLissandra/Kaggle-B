@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "zone-recovery": {
+      "class": "ZoneRecoveryPolicy",
+      "path": "research/policies/zone_recovery.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "development",
+  "diagnostics": [
+    "Equal-weight paired local proxy, by building and station, with worst scenario and win/tie/loss counts",
+    "Across the four Fairbanks development scenarios, weighted energy and carbon across 03:00–05:59 and comfort regret across 06:00–08:59 from the runner hourly buckets",
+    "Policy guard steps, recovery sample count, active adaptive zone-steps and mean measured recovery rate"
+  ],
+  "hypothesis": "Zone-specific heating starts based on observed recovery rates reduce development local proxy by at least 1% versus B0 while meeting the same gates on the held-out buildings.",
+  "intervention": "One adaptive heating variant. Learn a per-zone EWMA of positive 15-minute temperature recovery rates while there is sustained reheat, the outdoor temperature is at most 285.15 K, and the room is below the lower comfort bound during scheduled comfort in the first three hours after opening. Require three credible updates in the last seven days and an outdoor reading within 8 K of the learned conditions. Use 75% of that rate to estimate time to the B0 lower comfort target, add the B0 15-minute buffer, clip the lead to B0's 0.5–3 hour range and within 45 minutes of B0's current building-wide lead, and latch each start until opening. Fall back to B0 for missing or unsuitable evidence, keep its cooling and occupied targets, and use its dispatch and action mapping.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "B0 uses a building-wide lead from the largest zone gap. In the four Fairbanks development cases, 87.9–99.7% of comfort regret is at 06:00–08:59, and energy plus carbon account for 98.3–99.9% of weighted reward magnitude. Start slow zones earlier and fast zones later to trade heating duration against opening-time comfort.",
+  "min_relative_improvement": 0.01,
+  "planned_workers": 4,
+  "stage_budget_seconds": {
+    "confirmation": 4200,
+    "development": 6300,
+    "smoke": 300
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/denver_7",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_1/singapore_8",
+      "building_train_2/atlanta_3",
+      "building_train_2/denver_8",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_2/singapore_1",
+      "building_train_4/atlanta_5",
+      "building_train_4/denver_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/phoenix_8",
+      "building_train_4/singapore_3",
+      "building_train_5/atlanta_6",
+      "building_train_5/denver_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "One candidate and no parallel ablation. Run two 288-step smoke pairs and all 20 full development pairs. Open all 10 full confirmation pairs only if the frozen candidate passes development. Close with decide when a gate fails or confirmation completes. Keep progress resumable when the stage budget expires.",
+  "threshold_rationale": "Use protocol example gates. A 1% relative gain is about 0.0000654 on the measured B0 development proxy. Cap local proxy regression at 5% on any building or weather station and 0.001 absolute on any individual scenario so that a few expensive cold cases cannot mask large regressions elsewhere."
+}
