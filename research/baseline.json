@@ -8,7 +8,10 @@
   },
   "starter_simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
   "team_public_score": {
+    "export_notebook": "research/rounds/round-000/exports/control.ipynb",
+    "export_notebook_sha256": "858206a0f4625efe8c8e3abdc008350481cf3a918c24b20a992f11078592bf5c",
     "notebook_version": null,
+    "reported_date": "2026-12-02",
     "score": 0.00953,
     "source": "team_reported",
     "submission_ref": null

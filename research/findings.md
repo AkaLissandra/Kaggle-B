@@ -37,4 +37,6 @@ Trên 20 ca development, local proxy của B0 là **0.0065358435838937705**. Fai
 | `building_train_4/fairbanks_4` | 0.001097825 | 0,0232 | 88,4% | 99,9% |
 | `building_train_5/fairbanks_5` | 0.001343435 | 0,0149 | 88,1% | 99,9% |
 
-Khởi động sưởi theo tốc độ hồi nhiệt vẫn là giả thuyết cần kiểm tra bằng biến thể ghép cặp với B0. Vòng 0 chỉ đo B0. Notebook xuất offline có cùng hash với lần kiểm chứng trước. Điểm public của vòng vẫn chưa được xác minh. Mốc **0.00953** do nhóm cung cấp còn thiếu submission ref. [Backlog](backlog.md) · [Notebook B0](rounds/round-000/exports/control.ipynb) · [Hồ sơ B0](baseline.json)
+Khởi động sưởi theo tốc độ hồi nhiệt vẫn là giả thuyết cần kiểm tra bằng biến thể ghép cặp với B0. Vòng 0 chỉ đo B0. Notebook xuất offline có cùng hash với lần kiểm chứng trước. [Backlog](backlog.md)
+
+Ngày 02/12/2026, nhóm báo bản xuất `control.ipynb` đạt **0.00953** trên public leaderboard. Hồ sơ B0 ghi điểm ở nguồn `team_reported` cùng SHA-256 của file local. Cần submission ref và phiên bản notebook trên Kaggle để xác minh điểm. [Notebook B0](rounds/round-000/exports/control.ipynb) · [Hồ sơ B0](baseline.json)
