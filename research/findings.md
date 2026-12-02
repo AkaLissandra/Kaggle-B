@@ -20,8 +20,21 @@ Runner và evaluator gốc đều chạy đủ 8.640 bước cho `building_train
 
 Ở Fairbanks, 88% comfort regret tập trung từ 06:00 đến 08:59 giờ mô phỏng. Energy và carbon đóng góp khoảng 98,3% độ lớn reward. Ưu tiên kiểm tra liệu điều chỉnh khởi động sưởi theo tốc độ hồi nhiệt có giảm chi phí và giữ comfort đầu giờ trên nhiều scenario lạnh. Số đo hiện có chỉ bao phủ một topology, vì vậy cần xác nhận tín hiệu trên các building development khác. [Kết quả từng scenario](rounds/round-000/results/full/control)
 
-Đợt đầu dùng hai worker với khoảng 4 GB RAM trống. Bộ đầy đủ còn 27 episode và có thể cần khoảng hai giờ nữa nếu thời gian mỗi episode gần các ca đã đo. Runner đã tái sử dụng pilot trong `full`, từ chối tính điểm khi thiếu 27 scenario, và resume riêng `pilot` với 0 lần chạy mới. [Manifest và số liệu kiểm tra](rounds/round-000/manifest.json)
+Đợt đầu dùng hai worker với khoảng 4 GB RAM trống. Khi còn thiếu 27 scenario, runner đã từ chối tính điểm `full`, tái sử dụng kết quả pilot trong `full` và resume riêng `pilot` với 0 lần chạy mới. [Manifest và số liệu kiểm tra](rounds/round-000/manifest.json)
 
 Đã xuất notebook B0 offline và đối chiếu hash, competition ID và gateway entry point theo notebook mẫu. Gateway chính thức, runtime của bản export và output cần nộp vẫn cần kiểm tra trên Kaggle. Lần mở Codex CLI mới trên máy này bị chặn tại `Could not find home directory`. Đã kiểm tra luồng kỹ thuật `plan → compare → decide` trong test cô lập. [Kết quả kiểm chứng](rounds/round-000/validation.json)
 
-Xem [báo cáo vòng 0](rounds/round-000/report.md) để tiếp tục đo các kịch bản còn thiếu.
+### Kết quả đầy đủ ngày 02/12/2026
+
+Vòng 0 đã đóng với quyết định `baseline_measured`. B0 đạt local proxy **0.006686080491041967** trên **30/30 scenario** thuộc sáu tòa nhà và năm trạm thời tiết. Mỗi ca có 8.640 bước và vượt kiểm tra action ở mọi bước. Scorer gốc đối chiếu đủ 30 ca và hiển thị **0.00669**. Đợt hoàn tất dùng bốn worker, tái sử dụng ba kết quả và chạy mới 27 ca trong 6.363,8 giây, không có job lỗi. [Báo cáo vòng 0](rounds/round-000/report.md) · [Quyết định](rounds/round-000/decision.json) · [Manifest](rounds/round-000/manifest.json)
+
+Trên 20 ca development, local proxy của B0 là **0.0065358435838937705**. Fairbanks có trung bình cao nhất trong năm trạm với **0.013773484**, và `building_train_1/fairbanks_1` là ca development có proxy cao nhất (**0.042412085**). Cả bốn ca Fairbanks development đều tập trung phần phạt tiện nghi vào 06:00–08:59 giờ mô phỏng. Độ lớn phần phạt chênh lệch đáng kể giữa các tòa nhà. Các tỷ lệ energy và carbon dưới đây dùng trọng số reward của simulator. [Kết quả từng scenario](rounds/round-000/results/full/control)
+
+| Scenario development | Local proxy | Độ lớn comfort regret | Comfort regret lúc 06:00–08:59 | Energy và carbon trong reward |
+| --- | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | 0.042412085 | 10,2962 | 87,9% | 98,3% |
+| `building_train_2/fairbanks_2` | 0.010240593 | 0,6219 | 99,7% | 99,6% |
+| `building_train_4/fairbanks_4` | 0.001097825 | 0,0232 | 88,4% | 99,9% |
+| `building_train_5/fairbanks_5` | 0.001343435 | 0,0149 | 88,1% | 99,9% |
+
+Khởi động sưởi theo tốc độ hồi nhiệt vẫn là giả thuyết cần kiểm tra bằng biến thể ghép cặp với B0. Vòng 0 chỉ đo B0. Notebook xuất offline có cùng hash với lần kiểm chứng trước. Điểm public của vòng vẫn chưa được xác minh. Mốc **0.00953** do nhóm cung cấp còn thiếu submission ref. [Backlog](backlog.md) · [Notebook B0](rounds/round-000/exports/control.ipynb) · [Hồ sơ B0](baseline.json)

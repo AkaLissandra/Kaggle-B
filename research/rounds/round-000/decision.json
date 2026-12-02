@@ -1,8 +1,118 @@
 {
-  "date": "2026-12-02T02:16:50+00:00",
-  "reason": "Chưa đủ số đo đã chốt",
+  "date": "2026-12-02T04:26:18+00:00",
+  "reason": "Đã đo đủ 30 scenario đóng gói",
   "round": "round-000",
   "scores": {
+    "full": {
+      "policies": {
+        "control": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.01337540919343913,
+              "scenario_count": 5
+            },
+            "building_train_2": {
+              "local_proxy": 0.0056620595505294385,
+              "scenario_count": 5
+            },
+            "building_train_4": {
+              "local_proxy": 0.003917534591153366,
+              "scenario_count": 5
+            },
+            "building_train_5": {
+              "local_proxy": 0.0031883710004531455,
+              "scenario_count": 5
+            },
+            "building_train_7": {
+              "local_proxy": 0.005558767864952816,
+              "scenario_count": 5
+            },
+            "building_train_8": {
+              "local_proxy": 0.008414340745723906,
+              "scenario_count": 5
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.004256762452790842,
+              "scenario_count": 6
+            },
+            "denver.intl.ap": {
+              "local_proxy": 0.003392359662164095,
+              "scenario_count": 6
+            },
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.013783546934649919,
+              "scenario_count": 6
+            },
+            "phoenix-sky.harbor.intl.ap": {
+              "local_proxy": 0.006504378924027133,
+              "scenario_count": 6
+            },
+            "singapore-changi.intl.ap": {
+              "local_proxy": 0.005493354481577846,
+              "scenario_count": 6
+            }
+          },
+          "local_proxy": 0.006686080491041967,
+          "official_scorer_check": {
+            "local_proxy": 0.006686080491041967,
+            "scenario_count": 30,
+            "starter_score_rounded": 0.00669,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 30,
+            "normalized_energy_cost": 30,
+            "normalized_productivity_regret": 30
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 4060.2629333265354,
+            "normalized_energy_cost": 4557.824281301551,
+            "normalized_productivity_regret": -15.691034172418295
+          },
+          "scenario_count": 30,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026969891795534683,
+            "building_train_1/denver_7": 0.0015480333079595867,
+            "building_train_1/fairbanks_1": 0.042412084582602566,
+            "building_train_1/phoenix_5": 0.014112973335108513,
+            "building_train_1/singapore_8": 0.006106965561971518,
+            "building_train_2/atlanta_3": 0.0027485462192367565,
+            "building_train_2/denver_8": 0.0036609048130508705,
+            "building_train_2/fairbanks_2": 0.010240592951221835,
+            "building_train_2/phoenix_6": 0.007045320945544126,
+            "building_train_2/singapore_1": 0.004614932823593605,
+            "building_train_4/atlanta_5": 0.0061997622770640515,
+            "building_train_4/denver_2": 0.0046364815111520265,
+            "building_train_4/fairbanks_4": 0.0010978253086006118,
+            "building_train_4/phoenix_8": 0.0011937420926554094,
+            "building_train_4/singapore_3": 0.0064598617662947316,
+            "building_train_5/atlanta_6": 0.004022855235283919,
+            "building_train_5/denver_3": 0.0033726485665367904,
+            "building_train_5/fairbanks_5": 0.0013434346006007487,
+            "building_train_5/phoenix_1": 0.0019669744853811405,
+            "building_train_5/singapore_4": 0.005235942114463128,
+            "building_train_7/atlanta_8": 0.005843599468377963,
+            "building_train_7/denver_5": 0.004156806701465669,
+            "building_train_7/fairbanks_7": 0.007080751919693285,
+            "building_train_7/phoenix_3": 0.005345477872478346,
+            "building_train_7/singapore_6": 0.005367203362748817,
+            "building_train_8/atlanta_1": 0.0040288223372288955,
+            "building_train_8/denver_6": 0.002979283072819625,
+            "building_train_8/fairbanks_8": 0.020526592245180466,
+            "building_train_8/phoenix_4": 0.009361784812995263,
+            "building_train_8/singapore_7": 0.0051752212603952755
+          },
+          "total_runtime_seconds": 25787.633372700002
+        }
+      },
+      "scenario_count": 30,
+      "scored": true,
+      "stage": "full",
+      "steps": 8640
+    },
     "pilot": {
       "policies": {
         "control": {
@@ -49,5 +159,5 @@
       "steps": 8640
     }
   },
-  "status": "partial"
+  "status": "baseline_measured"
 }

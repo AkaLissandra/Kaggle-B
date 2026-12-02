@@ -40,9 +40,50 @@
           "stopped_for_budget": false,
           "wall_seconds": 508.9839999999999,
           "workers": 2
+        },
+        {
+          "budget_seconds": 7200,
+          "command": [
+            "python",
+            "-m",
+            "research_lab",
+            "resume",
+            "round-000",
+            "full",
+            "--workers",
+            "2",
+            "--budget-seconds",
+            "7200"
+          ],
+          "started_at": "2026-12-02T02:37:59+00:00",
+          "workers": 2
+        },
+        {
+          "budget_seconds": 7200,
+          "command": [
+            "python",
+            "-m",
+            "research_lab",
+            "resume",
+            "round-000",
+            "full",
+            "--workers",
+            "4",
+            "--budget-seconds",
+            "7200"
+          ],
+          "deferred_jobs": 0,
+          "executed": 27,
+          "failures": [],
+          "finished_at": "2026-12-02T04:26:09+00:00",
+          "reused": 3,
+          "started_at": "2026-12-02T02:40:06+00:00",
+          "stopped_for_budget": false,
+          "wall_seconds": 6363.7660000000005,
+          "workers": 4
         }
       ],
-      "completed_jobs": 3,
+      "completed_jobs": 30,
       "environment": {
         "implementation": "CPython",
         "machine": "AMD64",
@@ -632,7 +673,7 @@
           "weather_station": "singapore-changi.intl.ap"
         }
       ],
-      "status": "partial",
+      "status": "complete",
       "steps": 8640
     },
     "pilot": {
@@ -929,5 +970,5 @@
       "steps": 288
     }
   },
-  "status": "partial"
+  "status": "closed"
 }

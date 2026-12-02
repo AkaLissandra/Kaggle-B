@@ -61,6 +61,21 @@
     "expected": 30,
     "missing_rejected": 27
   },
+  "full_stage_completion": {
+    "action_steps_checked": 259200,
+    "completed": 30,
+    "decision_status": "baseline_measured",
+    "expected": 30,
+    "local_proxy": 0.006686080491041967,
+    "official_scorer_check": {
+      "local_proxy": 0.006686080491041967,
+      "scenario_count": 30,
+      "starter_score_rounded": 0.00669,
+      "status": "verified",
+      "unsupported_scenarios": []
+    },
+    "steps_per_scenario": 8640
+  },
   "gateway_parity_verified": false,
   "resume_pilot": {
     "executed": 0,
