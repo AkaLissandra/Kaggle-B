@@ -1,0 +1,13 @@
+{
+  "active_rounds": {
+    "round-000": "research/rounds/round-000/manifest.json"
+  },
+  "baseline": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "best_local": null,
+  "best_public": null,
+  "pending_submissions": []
+}

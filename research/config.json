@@ -1,0 +1,12 @@
+{
+  "competition": "neurips-2026-smart-buildings",
+  "local": {
+    "workers": 2,
+    "budget_seconds": 7200,
+    "smoke_steps": 288
+  },
+  "kaggle": {
+    "auto_submit": false,
+    "wait_seconds": 900
+  }
+}

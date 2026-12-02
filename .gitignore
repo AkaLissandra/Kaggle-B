@@ -1,0 +1,11 @@
+/.research-cache/
+/.research-tools/
+/.venv/
+/.env
+/.kaggle/
+/kaggle.json
+/research/local.json
+/research/submissions/.lock
+__pycache__/
+*.lock.research
+/research/rounds/*/exports/

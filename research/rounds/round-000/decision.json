@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02T02:16:50+00:00",
+  "reason": "Chưa đủ số đo đã chốt",
+  "round": "round-000",
+  "scores": {
+    "pilot": {
+      "policies": {
+        "control": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.0026969891795534683,
+              "scenario_count": 1
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.0026969891795534683,
+              "scenario_count": 1
+            }
+          },
+          "local_proxy": 0.0026969891795534683,
+          "official_scorer_check": {
+            "local_proxy": 0.0026969891795534683,
+            "scenario_count": 1,
+            "starter_score_rounded": 0.0027,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 1,
+            "normalized_energy_cost": 1,
+            "normalized_productivity_regret": 1
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 61.481532441684976,
+            "normalized_energy_cost": 54.9148279285364,
+            "normalized_productivity_regret": -0.037857374891245854
+          },
+          "scenario_count": 1,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026969891795534683
+          },
+          "total_runtime_seconds": 557.6685586000003
+        }
+      },
+      "scenario_count": 1,
+      "scored": true,
+      "stage": "pilot",
+      "steps": 8640
+    }
+  },
+  "status": "partial"
+}

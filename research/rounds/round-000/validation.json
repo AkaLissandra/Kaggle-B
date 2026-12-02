@@ -1,0 +1,85 @@
+{
+  "ahu_trace_diagnostics": {
+    "run_command_switches": [
+      47,
+      71,
+      49,
+      45
+    ],
+    "run_command_switches_within_previous_15_minutes": [
+      2,
+      17,
+      2,
+      0
+    ],
+    "source": "local starter-kit evaluate module, AHU telemetry",
+    "steps": 8640
+  },
+  "export": {
+    "competition": "neurips-2026-smart-buildings",
+    "competition_id": 157303,
+    "gateway_execution": "unverified",
+    "internet_enabled": false,
+    "kaggle_runtime_seconds": null,
+    "notebook": "control.ipynb",
+    "notebook_sha256": "858206a0f4625efe8c8e3abdc008350481cf3a918c24b20a992f11078592bf5c",
+    "output_file": null,
+    "policy_class": "HeatBalanceDispatchPolicy",
+    "policy_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "runtime_limit_hours": 9,
+    "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+  },
+  "fresh_codex_cli_check": {
+    "error": "Could not find home directory",
+    "status": "blocked"
+  },
+  "full_stage_checks": {
+    "case_checks": {
+      "building_train_1/atlanta_2": {
+        "local_proxy": 0.0026969891795534683,
+        "scenario_count": 1,
+        "starter_score_rounded": 0.0027,
+        "status": "verified",
+        "unsupported_scenarios": []
+      },
+      "building_train_1/denver_7": {
+        "local_proxy": 0.0015480333079595867,
+        "scenario_count": 1,
+        "starter_score_rounded": 0.00155,
+        "status": "verified",
+        "unsupported_scenarios": []
+      },
+      "building_train_1/fairbanks_1": {
+        "local_proxy": 0.042412084582602566,
+        "scenario_count": 1,
+        "starter_score_rounded": 0.04241,
+        "status": "verified",
+        "unsupported_scenarios": []
+      }
+    },
+    "completed": 3,
+    "expected": 30,
+    "missing_rejected": 27
+  },
+  "gateway_parity_verified": false,
+  "resume_pilot": {
+    "executed": 0,
+    "reused": 1
+  },
+  "runner_action_checks": 8640,
+  "runner_runtime_seconds": 557.6685586000003,
+  "runner_steps": 8640,
+  "runner_terminated_at_cap": false,
+  "runner_total_reward": -23.301986511341966,
+  "sample_notebook_papermill_duration_seconds": 616.187637,
+  "sample_notebook_practice_minus_local_return": -0.001567778759635985,
+  "sample_notebook_practice_return": -23.3035542901016,
+  "sample_notebook_practice_steps": 8641,
+  "scenario_id": "building_train_1/atlanta_2",
+  "starter_evaluator_equal": true,
+  "starter_evaluator_rollout_seconds_estimate": 531.9054534435272,
+  "starter_evaluator_steps": 8640,
+  "starter_evaluator_total_reward": -23.301986511341966,
+  "unit_tests_passed": 22,
+  "windows_worker_cancellation": "verified with a child heartbeat"
+}

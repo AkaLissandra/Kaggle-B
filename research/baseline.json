@@ -1,0 +1,16 @@
+{
+  "notebook": "notebook-mau.ipynb",
+  "notebook_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54",
+  "policy": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "starter_simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+  "team_public_score": {
+    "notebook_version": null,
+    "score": 0.00953,
+    "source": "team_reported",
+    "submission_ref": null
+  }
+}
