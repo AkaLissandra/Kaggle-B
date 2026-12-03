@@ -1,0 +1,80 @@
+{
+  "ablation": "One candidate with B0 as the no-dwell control. No additional variant.",
+  "candidates": {
+    "ahu-hysteresis": {
+      "class": "AhuHysteresisPolicy",
+      "path": "research/policies/ahu_hysteresis.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "development",
+  "diagnostics": [
+    "Paired proxy, building and station changes, worst scenario and win/tie/loss counts",
+    "Comfort, energy and carbon component totals and paired occupancy-bucket differences",
+    "Holds by previous point type, rapid point switches, rapid AHU run changes and guarded steps. Compare the Atlanta run-command counts to the archived B0 trace when measurement definitions agree."
+  ],
+  "hypothesis": "A 15-minute dwell preference for near-tied AHU operating points reduces the mean paired local proxy by at least 1% versus B0 while staying within the same regression limits on development and confirmation.",
+  "intervention": "Run B0's dispatch grid and OFF model. For the first three 5-minute steps after a point change, retain the previous point when its current predicted cost is at most 5% and at most 250 weighted watts above the B0 choice, neither candidate worsens the permitted predicted comfort, and the previous prediction is within the guarded limits in every zone. For zones with comfort targets, allow at most 0.02 K of B0 target slack while preserving at least 0.02 K inside the nominal comfort band. Require the B0 limits for setback and preconditioning targets, with only floating-point tolerance. Require the B0 choice to satisfy the same guarded limits. When disengaged or floating meets B0 targets, honor B0's immediate OFF. Recompute damper and coil actions at the retained point each step. Keep B0's observer, occupancy logic, schedule, target calculation and action mapping.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "B0 immediately chooses the cheapest predicted point on each 5-minute step. B0 telemetry on the development scenario building_train_1/atlanta_2 recorded 212 AHU run-command changes, including 21 within 15 minutes of the previous change at the same AHU. Avoiding rapid changes between close-cost points may reduce unnecessary bursts of airflow, cooling or reheat. The Atlanta trace is one scenario, so the paired proxy on the complete split is the primary outcome.",
+  "min_relative_improvement": 0.01,
+  "planned_workers": 4,
+  "stage_budget_seconds": {
+    "confirmation": 4200,
+    "development": 7200,
+    "smoke": 300
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/denver_7",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_1/singapore_8",
+      "building_train_2/atlanta_3",
+      "building_train_2/denver_8",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_2/singapore_1",
+      "building_train_4/atlanta_5",
+      "building_train_4/denver_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/phoenix_8",
+      "building_train_4/singapore_3",
+      "building_train_5/atlanta_6",
+      "building_train_5/denver_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run two paired 288-step smoke scenarios and all 20 development scenarios with 8,640 steps per policy. Open the 10 full confirmation pairs only for the frozen candidate if it passes the development gates. Decide after the first failing gate or completed confirmation. Keep the round resumable on stage budget expiry or a technical blocker.",
+  "threshold_rationale": "Use the same gates as round 1. A 1% improvement on B0's measured development score is about 0.0000654. Limit regression to 5% per building or station and 0.001 absolute per scenario. A 15-minute preference targets the observed rapid switches. The small cost and temperature bounds restrict the intervention to near ties and preserve an explicit comfort margin."
+}

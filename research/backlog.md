@@ -4,10 +4,11 @@
 
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
 | --- | --- | --- | --- | --- |
-| 1 | Thêm hysteresis vào lựa chọn điểm vận hành AHU, chỉ áp dụng khi các điểm gần bằng chi phí và vẫn giữ đủ biên comfort. | Atlanta có 21 lần đổi trạng thái trong vòng 15 phút kể từ lần đổi trước của cùng AHU. Đếm lần đổi theo tải ổn định, áp suất, nhiệt độ cấp và biên comfort trên các ca khác. | Giảm đổi action liên tiếp và năng lượng khi gần biên chuyển trạng thái. | Phép đo chẩn đoán và một biến thể trên development. |
-| 2 | Tăng độ tin cậy cần thiết để nhả vùng comfort trong thermal occupancy sensing. | Đọc số lượt gán vùng, cú nhảy residual và các ca comfort suy giảm trùng thời điểm giải phóng vùng. Dùng số đo tổng hợp được cấp phép. | Hạn chế gán nhầm ở ca tải thay đổi nhanh. | Chẩn đoán và một biến thể ngưỡng. Dùng tắt cơ chế làm ablation nếu cần kiểm tra nguyên nhân. |
+| 1 | Tăng độ tin cậy cần thiết để nhả vùng comfort trong thermal occupancy sensing. | B0 nhả vùng ở cả 20 ca development, ghi 141.809 lượt vùng-bước đã nhả. Kiểm tra số lượt gán vùng, cú nhảy residual và các ca comfort suy giảm trùng thời điểm nhả vùng bằng số đo tổng hợp được cấp phép. | Hạn chế gán nhầm ở ca tải thay đổi nhanh. | Chẩn đoán và một biến thể ngưỡng. Dùng tắt cơ chế làm ablation nếu cần kiểm tra nguyên nhân. |
 
 ## Hướng đã thử
+
+**Hysteresis cho điểm vận hành AHU.** Vòng 2 bác ứng viên sau 20 cặp development. Local proxy tăng 0,01683%. Có 14.539 lượt giữ điểm khi AHU bật và 0 lượt giữ khi tắt. Ca Atlanta có chuỗi lệnh đối chiếu ghi số lần đổi bật/tắt trong vòng 15 phút tăng 21 → 24. Chỉ thử lại khi có số đo trên nhiều ca cho thấy những lần bật/tắt ngắn ở tải ổn định đóng góp đáng kể vào chi phí và xác định được những bước có thể giữ lệnh cũ mà vẫn đạt tiện nghi. [Báo cáo](rounds/round-002-ahu-hysteresis/report.md) · [Chẩn đoán](rounds/round-002-ahu-hysteresis/validation.json)
 
 **Khởi động sưởi theo tốc độ hồi nhiệt từng vùng.** Vòng 1 bác ứng viên sau 20 cặp development. Local proxy tăng 0,03088%. Nhánh thích nghi kích hoạt ở 2/4 ca Fairbanks. Trong ca Fairbanks thoái lui nhiều nhất, phạt năng lượng và carbon trước giờ làm giảm nhẹ, đồng thời phạt tiện nghi đầu giờ tăng. Chỉ thử lại khi có số đo sai số dự báo giờ đạt tiện nghi theo vùng trong các buổi sáng lạnh và bằng chứng rằng thay đổi thời điểm sưởi có hiệu lực trên nhiều ca hơn. [Kết quả vòng 1](rounds/round-001-zone-recovery/report.md)
 
