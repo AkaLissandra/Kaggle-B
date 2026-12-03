@@ -1,0 +1,80 @@
+{
+  "ablation": "One candidate compared with the B0 threshold. No additional variant.",
+  "candidates": {
+    "occupancy-confidence": {
+      "class": "OccupancyConfidencePolicy",
+      "path": "research/policies/occupancy_confidence.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "development",
+  "diagnostics": [
+    "Score deltas by scenario, building and weather station, worst regression and wins/ties/losses",
+    "Paired released zone-steps, credited departures, guarded steps and candidate gate counts per scenario",
+    "Paired normalized productivity regret, energy cost and carbon emission, including occupied and empty aggregates"
+  ],
+  "hypothesis": "Requiring every credited zone's thermal signal to be within 0.25 people of its proposed departure count improves mean paired local proxy by at least 1% versus B0 under the existing regression limits.",
+  "intervention": "After all existing B0 attribution gates pass, reject the entire departure event if any positively credited zone differs from its proposed count by more than 0.25 in units of the learned one-person signature. Leave uncredited zones, sensor calibration, aggregate count checks, targets and dispatch as in B0. The strict window is centered on the proposed integer and nested in the existing B0 windows. Track events and people filtered by the new gate and zones newly released after passing it.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "On the 20 development scenarios, archived B0 results credited 12,671 of 36,255 departures and recorded 141,809 released zone-steps across all 20 cases. B0 accepts one-person signals from 0.62 through 1.50 and multi-person signals within 0.42 of an integer. Near-threshold attribution may persist as a released comfort target until the end of occupancy. A tighter match might avoid releasing still-occupied zones and subsequent corrective HVAC effort. It can also retain comfort targets in truly empty zones and increase energy use. Existing aggregate data do not establish attribution accuracy.",
+  "min_relative_improvement": 0.01,
+  "planned_workers": 6,
+  "stage_budget_seconds": {
+    "confirmation": 5400,
+    "development": 7200,
+    "smoke": 300
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/denver_7",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_1/singapore_8",
+      "building_train_2/atlanta_3",
+      "building_train_2/denver_8",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_2/singapore_1",
+      "building_train_4/atlanta_5",
+      "building_train_4/denver_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/phoenix_8",
+      "building_train_4/singapore_3",
+      "building_train_5/atlanta_6",
+      "building_train_5/denver_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Measure two 288-step smoke pairs and 20 development pairs of 8,640 steps. Open the 10 held-out confirmation pairs only if the frozen candidate passes development. Close after the first failing score gate or completed confirmation. Keep a partial stage resumable if its fixed stage time budget is reached or an external problem prevents completion.",
+  "threshold_rationale": "Use the same preregistered score gates as rounds 1 and 2. The one-quarter-person window is an engineering choice for a single targeted test, not a fit to residuals or scores. Primary outcome is the paired local proxy, with lower better."
+}

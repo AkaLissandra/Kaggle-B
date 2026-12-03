@@ -4,9 +4,11 @@
 
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
 | --- | --- | --- | --- | --- |
-| 1 | Tăng độ tin cậy cần thiết để nhả vùng comfort trong thermal occupancy sensing. | B0 nhả vùng ở cả 20 ca development, ghi 141.809 lượt vùng-bước đã nhả. Kiểm tra số lượt gán vùng, cú nhảy residual và các ca comfort suy giảm trùng thời điểm nhả vùng bằng số đo tổng hợp được cấp phép. | Hạn chế gán nhầm ở ca tải thay đổi nhanh. | Chẩn đoán và một biến thể ngưỡng. Dùng tắt cơ chế làm ablation nếu cần kiểm tra nguyên nhân. |
+| 1 | Kiểm tra khi nào việc nhả vùng theo tín hiệu nhiệt làm tăng phạt tiện nghi đủ lớn để bù chi phí HVAC của việc giữ mục tiêu comfort. | Bắt đầu từ ca thắng `building_train_2/denver_8` và ca thoái lui `building_train_1/fairbanks_1`. Dùng số đo tổng hợp được cấp phép theo cửa sổ quanh lúc nhả vùng để đối chiếu độ lệch tín hiệu nhiệt, phạt tiện nghi, năng lượng và phát thải. Tìm mẫu lặp lại trên các ca development khác trước khi chọn điều kiện thử. | Xác định điều kiện quan sát được có thể giữ mục tiêu comfort một cách chọn lọc. | Chẩn đoán development trước. Chỉ thử biến thể nếu thấy hiệu ứng lặp lại trên nhiều ca. |
 
 ## Hướng đã thử
+
+**Siết ngưỡng gán lượt rời đi theo vùng.** Vòng 3 bác ngưỡng cố định 0,25 người sau 20 cặp development. Local proxy tăng 0,06976% và ứng viên thua 19/20 ca. Số lượt vùng-bước nhả comfort giảm 15,59%. Phạt tiện nghi giảm khi cộng trên 20 ca, với phần giảm tập trung ở một ca Denver, trong khi chi phí năng lượng và phát thải tăng. Chỉ thử lại biến thể ngưỡng khi có bằng chứng về điều kiện quan sát được giúp nhận ra các ca có lợi trên nhiều tòa nhà. [Báo cáo](rounds/round-003-occupancy-confidence/report.md) · [Chẩn đoán](rounds/round-003-occupancy-confidence/validation.json)
 
 **Hysteresis cho điểm vận hành AHU.** Vòng 2 bác ứng viên sau 20 cặp development. Local proxy tăng 0,01683%. Có 14.539 lượt giữ điểm khi AHU bật và 0 lượt giữ khi tắt. Ca Atlanta có chuỗi lệnh đối chiếu ghi số lần đổi bật/tắt trong vòng 15 phút tăng 21 → 24. Chỉ thử lại khi có số đo trên nhiều ca cho thấy những lần bật/tắt ngắn ở tải ổn định đóng góp đáng kể vào chi phí và xác định được những bước có thể giữ lệnh cũ mà vẫn đạt tiện nghi. [Báo cáo](rounds/round-002-ahu-hysteresis/report.md) · [Chẩn đoán](rounds/round-002-ahu-hysteresis/validation.json)
 

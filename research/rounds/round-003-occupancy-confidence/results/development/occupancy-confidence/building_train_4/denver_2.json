@@ -1,0 +1,232 @@
+{
+  "measured_at": "2026-12-03T03:11:02+00:00",
+  "result": {
+    "action_contract_passed": true,
+    "action_steps_checked": 8640,
+    "by_local_hour": {
+      "00": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "01": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "02": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "03": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "04": {
+        "normalized_carbon_emission": 1.0087250069482252,
+        "normalized_energy_cost": 0.38452645641518757,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.2786502915696474
+      },
+      "05": {
+        "normalized_carbon_emission": 31.67683893693902,
+        "normalized_energy_cost": 12.606884651744622,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -8.856744705430174
+      },
+      "06": {
+        "normalized_carbon_emission": 32.43539587035775,
+        "normalized_energy_cost": 12.14960787910968,
+        "normalized_productivity_regret": -0.03645731636788696,
+        "steps": 360,
+        "total_reward": -8.938875139690936
+      },
+      "07": {
+        "normalized_carbon_emission": 22.18886012583971,
+        "normalized_energy_cost": 8.271157728508115,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -6.092003568075597
+      },
+      "08": {
+        "normalized_carbon_emission": 15.130547839566134,
+        "normalized_energy_cost": 5.758056701859459,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -4.177720924722962
+      },
+      "09": {
+        "normalized_carbon_emission": 9.760626096685883,
+        "normalized_energy_cost": 3.888497026404366,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -2.7298246269929223
+      },
+      "10": {
+        "normalized_carbon_emission": 7.83259965851903,
+        "normalized_energy_cost": 3.211650055833161,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -2.2088499481324106
+      },
+      "11": {
+        "normalized_carbon_emission": 5.655737160472199,
+        "normalized_energy_cost": 2.4731475503649563,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -1.625776939559728
+      },
+      "12": {
+        "normalized_carbon_emission": 4.124699608772062,
+        "normalized_energy_cost": 1.9013131295796484,
+        "normalized_productivity_regret": -0.00033019587044691434,
+        "steps": 360,
+        "total_reward": -1.2054006673861295
+      },
+      "13": {
+        "normalized_carbon_emission": 3.0479017975740135,
+        "normalized_energy_cost": 1.5769817461259663,
+        "normalized_productivity_regret": -0.0005961579881841317,
+        "steps": 360,
+        "total_reward": -0.925334403233137
+      },
+      "14": {
+        "normalized_carbon_emission": 2.3602260487386957,
+        "normalized_energy_cost": 1.342987288837321,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.7406426664674655
+      },
+      "15": {
+        "normalized_carbon_emission": 2.0093259870191105,
+        "normalized_energy_cost": 1.203947506903205,
+        "normalized_productivity_regret": -0.0001560211239848286,
+        "steps": 360,
+        "total_reward": -0.6427483150328044
+      },
+      "16": {
+        "normalized_carbon_emission": 1.7835145076969638,
+        "normalized_energy_cost": 1.1136423875577748,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.5794313791557215
+      },
+      "17": {
+        "normalized_carbon_emission": 1.7002275323611684,
+        "normalized_energy_cost": 1.0552893838612363,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.5511033804214094
+      },
+      "18": {
+        "normalized_carbon_emission": 1.7935611626598984,
+        "normalized_energy_cost": 1.047563684929628,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.5682249723322457
+      },
+      "19": {
+        "normalized_carbon_emission": 0.2115217853570357,
+        "normalized_energy_cost": 0.11418955861154245,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.06514226955914637
+      },
+      "20": {
+        "normalized_carbon_emission": 0.05738731245219242,
+        "normalized_energy_cost": 0.02058509725611657,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": -0.015594481974403607
+      },
+      "21": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "22": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      },
+      "23": {
+        "normalized_carbon_emission": 0.0,
+        "normalized_energy_cost": 0.0,
+        "normalized_productivity_regret": 0.0,
+        "steps": 360,
+        "total_reward": 0.0
+      }
+    },
+    "by_occupancy": {
+      "empty": {
+        "normalized_carbon_emission": 33.58546139369719,
+        "normalized_energy_cost": 13.355711156902544,
+        "normalized_productivity_regret": 0.0,
+        "steps": 5367,
+        "total_reward": -9.388234492293122
+      },
+      "occupied": {
+        "normalized_carbon_emission": 109.1922350442619,
+        "normalized_energy_cost": 44.76431667699944,
+        "normalized_productivity_regret": -0.037539691350502835,
+        "steps": 3273,
+        "total_reward": -30.813834187443717
+      }
+    },
+    "configured_steps": 8640,
+    "first_timestamp": "2023-02-26T06:05:00",
+    "last_timestamp": "2023-03-28T06:00:00",
+    "policy_diagnostics": {
+      "occupancy_ahu_off_steps": 31234,
+      "occupancy_ahu_on_steps": 20606,
+      "occupancy_capacity": 1,
+      "occupancy_day_disabled": 0.0,
+      "occupancy_departures_credited": 332,
+      "occupancy_departures_rejected_by_confidence": 59,
+      "occupancy_departures_seen": 886,
+      "occupancy_events_passing_b0_gate": 288,
+      "occupancy_events_rejected_by_confidence": 34,
+      "occupancy_lead_scale": 0.65,
+      "occupancy_released_zone_steps": 15263,
+      "occupancy_shortfall_k": 7116.033181500782,
+      "occupancy_signature": 1.0666852096606385,
+      "occupancy_zones_newly_released": 332
+    },
+    "reset_timestamp": "2023-02-26T06:00:00",
+    "reward_components": {
+      "normalized_carbon_emission": 142.7776964379591,
+      "normalized_energy_cost": 58.120027833901986,
+      "normalized_productivity_regret": -0.037539691350502835
+    },
+    "runtime_seconds": 1433.2887710000014,
+    "terminated": false,
+    "topology": {
+      "continuous_actions": 128,
+      "discrete_actions": 7,
+      "num_ahus": 6,
+      "num_floors": 3,
+      "num_zones": 54
+    },
+    "total_reward": -40.20206867973684,
+    "total_steps": 8640,
+    "truncated": false
+  },
+  "run_key": "5673f31b3493900d72d4414a90ec7dfaf60d13e6b09e5c899ef820d7798f3ac2",
+  "scenario_id": "building_train_4/denver_2"
+}
