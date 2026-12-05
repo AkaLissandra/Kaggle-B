@@ -1,0 +1,80 @@
+{
+  "ablation": "One candidate changing the temperature input only, paired against B0.",
+  "candidates": {
+    "water-temperature-observer": {
+      "class": "WaterTemperatureObserverPolicy",
+      "path": "research/policies/water_temperature_observer.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "development",
+  "diagnostics": [
+    "Compare paired proxy by building and weather station, cases won/tied/lost and worst regression.",
+    "Compare paired normalized energy cost, carbon and productivity, with occupancy and local-hour breakdowns.",
+    "Record direct-sensor, estimated and fallback steps, model temperature range, mean temperature minus 330 K, and estimated coil delivery."
+  ],
+  "hypothesis": "Estimating unobserved hot-water supply temperature from the thermal balance of the tank will reduce the mean paired local proxy by at least 1% versus B0 while meeting the existing regression limits.",
+  "intervention": "Change only the water temperature passed to the existing B0 AHU and valve calculations. Preserve a valid direct temperature sensor when present. Otherwise, if the observed supply-water setpoint and a water action slot exist, initialize the estimated tank temperature from the first valid observed setpoint, then advance with the just-issued setpoint and modeled delivered coil watts. Use 1.5 m3 tank capacity, 0.5 K/min maximum recovery under the public boiler model, standing loss given the public default tank geometry and current available outdoor temperature, a 300-second step, and a 1.03 valve/pump margin inherited from B0. Use B0's 330 K fallback if initialization is unavailable. No scenario/identity detection, runtime simulator access, or reward input.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "In the 20 archived B0 development episodes, the weighted energy and carbon terms account for 99.27% of summed reward magnitude (1121.1551 of 1129.3938). In the observed Fairbanks development configuration, the policy is given the hot-water setpoint but not the supply-water temperature sensor. B0 uses 330 K whenever that sensor is absent, while the documented tank model takes time to heat and cools with coil draw and standing loss. A better temperature estimate can reduce reheat delivery and observer errors without changing the comfort targets or control objective. The estimate may drift when modeled coil delivery differs from the plant or when the actual heat source differs from the public tank model.",
+  "min_relative_improvement": 0.01,
+  "planned_workers": 6,
+  "stage_budget_seconds": {
+    "confirmation": 5400,
+    "development": 7200,
+    "smoke": 360
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/denver_7",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_1/singapore_8",
+      "building_train_2/atlanta_3",
+      "building_train_2/denver_8",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_2/singapore_1",
+      "building_train_4/atlanta_5",
+      "building_train_4/denver_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/phoenix_8",
+      "building_train_4/singapore_3",
+      "building_train_5/atlanta_6",
+      "building_train_5/denver_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run both 288-step smoke pairs and all 20 development pairs of 8,640 steps. Open 10 held-out confirmation pairs only for the frozen candidate that meets development gates. Close after the first score-gate failure or completed confirmation. Retain resumable progress if an external blocker or stage budget prevents completion.",
+  "threshold_rationale": "Keep the 1% mean improvement, 5% group limit and 0.001 absolute per-case limit used in previous rounds. Tank constants come from the public starter kit; the candidate is not fitted on the measured episodes."
+}
