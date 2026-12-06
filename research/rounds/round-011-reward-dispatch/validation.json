@@ -1,0 +1,621 @@
+{
+  "candidate_sha256": "cbe19f397df95bc7935c590b1219113d753b694076bd6165e15107695191148c",
+  "comfort_deviations_checked": 8,
+  "confirmation": {
+    "completed_jobs": 0,
+    "planned_scenarios": 10,
+    "status": "planned"
+  },
+  "control_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "design_sha256": "51878011e3135714050249ab6a5505792d8d081890fb8eb988539072b57f7a9e",
+  "development": {
+    "complete_pairs": 6,
+    "component_deltas": {
+      "carbon": -33.706893225578824,
+      "comfort_penalty": 69.16919465317909,
+      "energy_cost": -34.71286813284678
+    },
+    "normalized_components": {
+      "control": {
+        "carbon": 1968.5136533216973,
+        "comfort_penalty": 11.458315390171617,
+        "energy_cost": 1477.259480036319
+      },
+      "reward-dispatch": {
+        "carbon": 1934.8067600961185,
+        "comfort_penalty": 80.62751004335071,
+        "energy_cost": 1442.5466119034722
+      }
+    },
+    "official_scorer": {
+      "control": {
+        "local_proxy": 0.013426497220988856,
+        "scenario_count": 6,
+        "starter_score_rounded": 0.01343,
+        "status": "verified",
+        "unsupported_scenarios": []
+      },
+      "reward-dispatch": {
+        "local_proxy": 0.013963101488553986,
+        "scenario_count": 6,
+        "starter_score_rounded": 0.01396,
+        "status": "verified",
+        "unsupported_scenarios": []
+      }
+    },
+    "pairs": {
+      "building_train_1/atlanta_2": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 13469,
+            "guarded_steps": 0,
+            "runtime_seconds": 948.2257236999994,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 13435,
+            "guarded_steps": 0,
+            "runtime_seconds": 1482.7878751000007,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": -0.1263819080486428,
+          "comfort_penalty": 0.04752730082850576,
+          "energy_cost": -0.4155707434329088
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": -0.22090310175553896,
+            "comfort_penalty": 0.0,
+            "energy_cost": -0.09106804651673883
+          },
+          "occupied": {
+            "carbon": 0.09452119370689616,
+            "comfort_penalty": 0.04752730082850576,
+            "energy_cost": -0.32450269691616995
+          }
+        },
+        "delta_local_proxy": -9.244694463935409e-06,
+        "local_proxy": {
+          "control": 0.0026969891795534683,
+          "reward-dispatch": 0.002687744485089533
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 61.481532441684976,
+            "comfort_penalty": 0.037857374891245854,
+            "energy_cost": 54.9148279285364
+          },
+          "reward-dispatch": {
+            "carbon": 61.35515053363633,
+            "comfort_penalty": 0.08538467571975161,
+            "energy_cost": 54.49925718510349
+          }
+        },
+        "published_pid_local_proxy": 0.02565169079203134,
+        "relative_delta": -0.003427783297768383,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.05998557491693646,
+          "06": 0.04351029606186785,
+          "07": 0.003956503234803677,
+          "08": -0.06161334179341793,
+          "09": -0.026980097900377586,
+          "10": 0.004980963502021041,
+          "11": 0.0065337564738001674,
+          "12": 0.007425348099786788,
+          "13": 0.010472027701325715,
+          "14": 0.004807211167644709,
+          "15": 0.00460129912244156,
+          "16": 0.004311463504564017,
+          "17": 0.00773610221222043,
+          "18": 0.007738148677162826,
+          "19": 0.0024089051876217127,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      },
+      "building_train_1/fairbanks_1": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 14760,
+            "guarded_steps": 0,
+            "runtime_seconds": 946.1961041000004,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 14808,
+            "guarded_steps": 0,
+            "runtime_seconds": 1103.7962936999993,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": -30.20502525512711,
+          "comfort_penalty": 61.414526162461925,
+          "energy_cost": -26.552356806307216
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": -15.080061290093,
+            "comfort_penalty": 0.0,
+            "energy_cost": -10.778333569600363
+          },
+          "occupied": {
+            "carbon": -15.124963965034112,
+            "comfort_penalty": 61.414526162461925,
+            "energy_cost": -15.774023236706853
+          }
+        },
+        "delta_local_proxy": 0.0029510694430242707,
+        "local_proxy": {
+          "control": 0.042412084582602566,
+          "reward-dispatch": 0.04536315402562684
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 1282.79180836858,
+            "comfort_penalty": 10.296176658199329,
+            "energy_cost": 518.5217157151201
+          },
+          "reward-dispatch": {
+            "carbon": 1252.5867831134528,
+            "comfort_penalty": 71.71070282066125,
+            "energy_cost": 491.96935890881286
+          }
+        },
+        "published_pid_local_proxy": 0.1512796465821844,
+        "relative_delta": 0.06958086290893606,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.2834857380075846,
+          "04": -1.1388645862462,
+          "05": 5.249021124094725,
+          "06": -4.781266842037439,
+          "07": -4.274925943464041,
+          "08": -3.84285873650515,
+          "09": -3.3956532140728086,
+          "10": -2.868258554721251,
+          "11": -1.9384300322271883,
+          "12": -1.439593835384585,
+          "13": -1.5729870435316116,
+          "14": -1.2166410292265937,
+          "15": -1.0586491122376174,
+          "16": -0.8953198380768299,
+          "17": -1.3153339836280793,
+          "18": -1.1751546420855448,
+          "19": -0.12337229435797781,
+          "20": 0.007562837970908731,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      },
+      "building_train_1/phoenix_5": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 13720,
+            "guarded_steps": 0,
+            "runtime_seconds": 1022.3454324999993,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 13960,
+            "guarded_steps": 0,
+            "runtime_seconds": 1059.9849104999994,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": -0.9050280852243304,
+          "comfort_penalty": 2.2313835554446086,
+          "energy_cost": -3.840308530256152
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": 1.1091474844142795,
+            "comfort_penalty": 0.0,
+            "energy_cost": 5.076756002381444
+          },
+          "occupied": {
+            "carbon": -2.01417556963861,
+            "comfort_penalty": 2.2313835554446086,
+            "energy_cost": -8.917064532637596
+          }
+        },
+        "delta_local_proxy": 4.511144609380298e-05,
+        "local_proxy": {
+          "control": 0.014112973335108513,
+          "reward-dispatch": 0.014158084781202316
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 113.8178118057549,
+            "comfort_penalty": 0.4464088903168886,
+            "energy_cost": 494.5234097354114
+          },
+          "reward-dispatch": {
+            "carbon": 112.91278372053057,
+            "comfort_penalty": 2.677792445761497,
+            "energy_cost": 490.68310120515525
+          }
+        },
+        "published_pid_local_proxy": 0.1544051874646639,
+        "relative_delta": 0.00319645230120158,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": -0.2087557427585125,
+          "05": -1.0291995657607913,
+          "06": 0.40228405967354774,
+          "07": 0.12369765155017376,
+          "08": 0.08808028697967529,
+          "09": 0.050981149077415466,
+          "10": 0.02951953001320362,
+          "11": 0.022452931851148605,
+          "12": 0.0257283765822649,
+          "13": 0.026210876181721687,
+          "14": 0.007337389513850212,
+          "15": 0.012405797839164734,
+          "16": 0.03201129287481308,
+          "17": 0.016490451991558075,
+          "18": 0.010338876396417618,
+          "19": 0.0006537437438964844,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      },
+      "building_train_2/fairbanks_2": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 35280,
+            "guarded_steps": 0,
+            "runtime_seconds": 1839.3697907000005,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 35295,
+            "guarded_steps": 0,
+            "runtime_seconds": 1296.7664827999997,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": -3.692465353728039,
+          "comfort_penalty": 5.4349163665833125,
+          "energy_cost": -3.7915043712127954
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": -3.465170546929585,
+            "comfort_penalty": 0.0,
+            "energy_cost": -2.8199181479867548
+          },
+          "occupied": {
+            "carbon": -0.22729480679845437,
+            "comfort_penalty": 5.4349163665833125,
+            "energy_cost": -0.9715862232260406
+          }
+        },
+        "delta_local_proxy": 0.00020418470709652504,
+        "local_proxy": {
+          "control": 0.010240592951221835,
+          "reward-dispatch": 0.01044477765831836
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 315.9433157460444,
+            "comfort_penalty": 0.6219446691767523,
+            "energy_cost": 124.58446556718627
+          },
+          "reward-dispatch": {
+            "carbon": 312.25085039231635,
+            "comfort_penalty": 6.056861035760065,
+            "energy_cost": 120.79296119597348
+          }
+        },
+        "published_pid_local_proxy": 0.09329592781209739,
+        "relative_delta": 0.019938758240767962,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": -0.02962386462604627,
+          "04": 0.1000799173489213,
+          "05": 1.045924162492156,
+          "06": -1.170127640478313,
+          "07": -0.4488487839116715,
+          "08": -0.49730832676868886,
+          "09": -0.4459457785123959,
+          "10": -0.06783909653313458,
+          "11": -0.14965431299060583,
+          "12": -0.06200040644034743,
+          "13": 0.019839124637655914,
+          "14": 0.014011690684128553,
+          "15": -0.02743752719834447,
+          "16": -0.01906179590150714,
+          "17": -0.01403067260980606,
+          "18": -0.011265548411756754,
+          "19": -0.0008670100942254066,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      },
+      "building_train_4/denver_2": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 20617,
+            "guarded_steps": 0,
+            "runtime_seconds": 1247.6421297999996,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 20897,
+            "guarded_steps": 0,
+            "runtime_seconds": 1843.3873829000004,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": 1.2736325007281266,
+          "comfort_penalty": 0.03829080547893682,
+          "energy_cost": 0.12509819937258726
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": 3.7620265136356466,
+            "comfort_penalty": 0.0,
+            "energy_cost": 1.2875335591597832
+          },
+          "occupied": {
+            "carbon": -2.48839401290752,
+            "comfort_penalty": 0.03829080547893682,
+            "energy_cost": -1.162435359787196
+          }
+        },
+        "delta_local_proxy": 3.50371088327639e-05,
+        "local_proxy": {
+          "control": 0.0046364815111520265,
+          "reward-dispatch": 0.0046715186199847904
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 142.2594907231687,
+            "comfort_penalty": 0.03696285593377979,
+            "energy_cost": 57.92562201141118
+          },
+          "reward-dispatch": {
+            "carbon": 143.53312322389684,
+            "comfort_penalty": 0.07525366141271661,
+            "energy_cost": 58.050720210783766
+          }
+        },
+        "published_pid_local_proxy": 0.062342640006376425,
+        "relative_delta": 0.007556831349049942,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": -0.3767703110424918,
+          "05": -0.6386599309480516,
+          "06": 0.41037388052791357,
+          "07": 0.17089831549674273,
+          "08": 0.23753284302074462,
+          "09": -0.1203495105728507,
+          "10": -0.0037742425338365138,
+          "11": 0.0846922219498083,
+          "12": 0.020810949616134167,
+          "13": 0.010526423342525959,
+          "14": 0.001189513597637415,
+          "15": -0.01405721259652637,
+          "16": -0.017902532810694538,
+          "17": -0.03015119484916795,
+          "18": -0.0343667638808256,
+          "19": -0.002887696522520855,
+          "20": 0.000174627890373813,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      },
+      "building_train_4/singapore_3": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 19590,
+            "guarded_steps": 0,
+            "runtime_seconds": 1690.9680193999993,
+            "total_steps": 8640
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 8640,
+            "ahu_on_steps": 19590,
+            "guarded_steps": 0,
+            "runtime_seconds": 1295.5094593999993,
+            "total_steps": 8640
+          }
+        },
+        "component_deltas": {
+          "carbon": -0.05162512417882681,
+          "comfort_penalty": 0.0025504623818051186,
+          "energy_cost": -0.23822588101029396
+        },
+        "component_deltas_by_occupancy": {
+          "empty": {
+            "carbon": -0.03833240922540426,
+            "comfort_penalty": 0.0,
+            "energy_cost": -0.17561129480600357
+          },
+          "occupied": {
+            "carbon": -0.013292714953422546,
+            "comfort_penalty": 0.0025504623818051186,
+            "energy_cost": -0.06261458620429039
+          }
+        },
+        "delta_local_proxy": -6.532405192653801e-06,
+        "local_proxy": {
+          "control": 0.0064598617662947316,
+          "reward-dispatch": 0.006453329361102078
+        },
+        "normalized_components": {
+          "control": {
+            "carbon": 52.21969423646442,
+            "comfort_penalty": 0.01896494165362128,
+            "energy_cost": 226.7894390786537
+          },
+          "reward-dispatch": {
+            "carbon": 52.16806911228559,
+            "comfort_penalty": 0.0215154040354264,
+            "energy_cost": 226.5512131976434
+          }
+        },
+        "published_pid_local_proxy": 0.04490766863873585,
+        "relative_delta": -0.0010112298728647273,
+        "reward_deltas_by_local_hour": {
+          "00": 0.0,
+          "01": 0.0,
+          "02": 0.0,
+          "03": 0.0,
+          "04": 0.0,
+          "05": 0.039146521128714085,
+          "06": 0.01697151828557253,
+          "07": 0.0034730900079011917,
+          "08": 7.629580795764923e-05,
+          "09": -0.0007000770419836044,
+          "10": -0.0006451001390814781,
+          "11": -0.0005007060244679451,
+          "12": -0.0003982093185186386,
+          "13": -0.0003007715567946434,
+          "14": -0.00022581685334444046,
+          "15": -0.00016188900917768478,
+          "16": -0.00012483913451433182,
+          "17": -9.415578097105026e-05,
+          "18": -7.111579179763794e-05,
+          "19": -4.763714969158173e-06,
+          "20": 0.0,
+          "21": 0.0,
+          "22": 0.0,
+          "23": 0.0
+        }
+      }
+    },
+    "published_pid_reference": {
+      "local_proxy": 0.08864712688268155,
+      "scenario_count": 6
+    },
+    "status": "complete",
+    "steps_per_policy_per_case": 8640
+  },
+  "development_interruption": {
+    "conservative_elapsed_seconds": 1495.0,
+    "interrupted_attempt_started_at": "2026-12-06T17:58:43+00:00",
+    "next_budget_seconds": 9228.0,
+    "noticed_at": "2026-12-06T18:23:37.8576059+00:00",
+    "reason": "Execution session lost; prior runner and workers no longer present",
+    "smoke_seconds": 76.04700000000048
+  },
+  "energy_carbon_formula_combinations_checked": 192,
+  "extra_worker_measurements": [
+    {
+      "case": "building_train_4/singapore_3",
+      "finished_at": "2026-12-06T18:59:34+00:00",
+      "run_key": "4d1c8e02bcb67f44c6339e3d5afb43cdef5852b42060e1711cd2adce70482050",
+      "started_at": "2026-12-06T18:37:57+00:00",
+      "valid": true
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "finished_at": "2026-12-06T19:30:19+00:00",
+      "run_key": "9825fd5a48c5b20b944a60bfe85eacc018ac3f84c1a590486b9d260a10f69d9e",
+      "started_at": "2026-12-06T18:59:34+00:00",
+      "valid": true
+    }
+  ],
+  "repo_unit_tests_passed": 22,
+  "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+  "smoke": {
+    "complete_pairs": 2,
+    "pairs": {
+      "building_train_1/atlanta_2": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 288,
+            "ahu_on_steps": 24,
+            "guarded_steps": 0,
+            "runtime_seconds": 68.42692840000018,
+            "total_steps": 288
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 288,
+            "ahu_on_steps": 24,
+            "guarded_steps": 0,
+            "runtime_seconds": 59.194456100000025,
+            "total_steps": 288
+          }
+        }
+      },
+      "building_train_4/denver_2": {
+        "action_and_runtime": {
+          "control": {
+            "action_contract_passed": true,
+            "action_steps_checked": 288,
+            "ahu_on_steps": 108,
+            "guarded_steps": 0,
+            "runtime_seconds": 94.2808787999993,
+            "total_steps": 288
+          },
+          "reward-dispatch": {
+            "action_contract_passed": true,
+            "action_steps_checked": 288,
+            "ahu_on_steps": 108,
+            "guarded_steps": 0,
+            "runtime_seconds": 73.54437270000017,
+            "total_steps": 288
+          }
+        }
+      }
+    },
+    "status": "complete",
+    "steps_per_policy_per_case": 288
+  }
+}

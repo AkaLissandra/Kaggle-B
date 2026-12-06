@@ -1,0 +1,66 @@
+{
+  "candidates": {
+    "reward-dispatch": {
+      "class": "RewardDispatchPolicy",
+      "path": "research/policies/reward_dispatch.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "reward_dispatch_screen",
+  "hypothesis": "Reward-scaled ranking of the existing B0 AHU operating points lowers paired development local proxy by at least 1% against B0.",
+  "intervention": "Keep B0 observer, targets including preheat and occupancy release, operating grid, candidate temperature and energy estimates, early disengagement, tie rule and actuator mapping. Replace the ranking and OFF comparison with 0.6 times the sum of per-zone comfort loss divided by total controllable zones, plus 0.2 times normalized energy cost and 0.2 times normalized carbon emissions of fan plus chiller power and reheat watts as marginal gas. Use the B0 target bands as shaped comfort bands and uniform zone occupancy as a proxy. Comfort loss at deviation d is d/5 through 5 K, then 1+((d-5)/5)^2. Compute the normalizers using published 80 kW electricity and 205 kW gas reference power per AHU and the AHU count from metadata. Use public reward-model weekday electricity tariff and hourly carbon rates with the observation clock and a 16 cents/kWh tariff when weekday is unknown. Use the median of the published monthly gas tariff (7.225 USD per thousand cubic feet) because the observation contract supplies no month, and use the published gas emission factor. The constant tables are model parameters from the checked-in public starter kit. Holidays are approximated using weekday/weekend only; exclude pump/boiler standby and shared hydronic coupling from the dispatch surrogate. The policy reads no files, true per-zone occupancy, scenario identity, future observations or realized reward.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "B0 uses a fixed 1.9 electricity-to-reheat ratio and 30,000 W per zone-kelvin. The published regret uses separate normalized energy and carbon terms, hourly electricity factors, and an occupancy-averaged piecewise comfort shortfall. Round 009 saw energy and carbon move with dispatch but coupled several interventions. This round isolates the objective.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "reward_dispatch_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "One candidate and B0 as the only ablation. Two 288-step smoke pairs, then the same six development cases as round 009 (three buildings and five stations, with two heating-heavy Fairbanks cases) with 8,640 steps per policy. If eligible, confirm the frozen candidate on all ten default confirmation scenarios; otherwise close rejected and report negative results and any beneficial cases. Check action contract, fallback counts, reward components, and starter-kit scorer agreement. Use at most 10,800 seconds of runner wall time across stages with two workers initially, and preserve incomplete work as resumable.",
+  "wall_clock_budget_seconds": 10800
+}
