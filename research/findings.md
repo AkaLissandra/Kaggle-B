@@ -1,5 +1,13 @@
 # Sổ kết quả nghiên cứu
 
+## Thermal-v2 local — 07/12/2026
+
+Thí nghiệm mở rộng cohort giữ nguyên 13 feature, horizon 1.152 bước, seed 42, giới hạn fit 30.000 mẫu và hyperparameter Ridge/MLP. Thu thập đủ 10 ca train trên building 1/2 và 5 ca validation trên building 4, tổng cộng 1.023.500 mẫu; mọi action hợp lệ. Ba dataset trùng v1/v2 khớp toàn bộ các mảng dữ liệu. Cả 47 test cuối qua, và hai model NumPy xuất ra khớp sklearn với sai khác 0 trên mẫu kiểm tra export. [Design](training/thermal-v2/design.json) · [Kết quả](training/thermal-v1/outputs/thermal-v2/results.json)
+
+Trên cùng 5 ca validation, MAE vật lý là 0.004786523 K, Ridge v2 là 0.005017056 K (+4.82%), MLP v2 là 0.004250536 K (-11.20%). MLP v2 thắng vật lý cả 5/5 ca và giảm MAE 53.39% so với MLP v1 đóng băng trên đúng cohort mới; Ridge v2 giảm 21.21% so với Ridge v1 nhưng vẫn kém vật lý. Các phép so sánh này ủng hộ mở rộng cohort cho MLP trong phạm vi development; các mẫu zone-thời gian tương quan không cho phép tự suy ra ý nghĩa thống kê hoặc hiệu quả control.
+
+MLP qua gate trung bình nhưng không qua review theo mode: air_cooling tăng MAE 7.12% tại Denver (18.669 mẫu) và 12.99% tại Fairbanks (22.706 mẫu), vượt ngưỡng 5%. Coil_heating tại Atlanta/Singapore không có mẫu, ghi chưa đo. MLP chạm 60 epoch với cảnh báo chưa hội tụ. Quyết định `retain-physics-predictor`; không mở test dự phòng, không tích hợp dispatch, không có control/public score mới hoặc notebook dự thi. B0 vẫn là best_local. [Review và bằng chứng](training/thermal-v2/README.md)
+
 ## Vòng 0 · tái lập B0
 
 Policy `HeatBalanceDispatchPolicy` đã được trích nguyên từ notebook mẫu. SHA-256 của policy, notebook và starter kit nằm trong [baseline.json](baseline.json). Mốc public 0.00953 do nhóm cung cấp và đang chờ submission ref để đối chiếu.

@@ -1,5 +1,11 @@
 # Giả thuyết cần kiểm tra
 
+## Cập nhật thermal-v2 local — 07/12/2026
+
+Đã hoàn tất thí nghiệm mở rộng cohort: 1.023.500 mẫu từ 15 ca, fit 30.000 mẫu với seed 42. MLP giảm MAE validation 11.20% so với vật lý ở trung bình 5 ca và thắng 5/5, đồng thời giảm 53.39% so với MLP v1 trên cùng cohort. Ridge v2 kém vật lý 4.82%. MLP chưa qua gate theo mode: air_cooling tại Denver/Fairbanks tăng MAE 7.12%/12.99%; hai ca không có coil_heating vẫn chưa đo. Giữ B0 và chưa tích hợp predictor. [Kết quả đầy đủ](training/thermal-v2/README.md)
+
+Ưu tiên kế tiếp là design riêng để kiểm tra tính ổn định theo chế độ hoặc giới hạn correction bằng feature có sẵn. Không sửa gate hoặc hyperparameter của v2 sau khi xem validation; không mở test dự phòng khi chưa khóa được predictor đạt các kiểm tra. Hướng tree-residual có nhánh riêng được đặt trước, chưa train. Các ghi chú v1 bên dưới giữ lại để đối chiếu lịch sử.
+
 Ưu tiên hiện tại dùng kết quả ghép cặp với B0 và các chẩn đoán development. Dùng số đo mới nhất để chọn hướng trước mỗi vòng.
 
 ## Ưu tiên học máy từ 07/12/2026

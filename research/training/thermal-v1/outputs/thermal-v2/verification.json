@@ -1,0 +1,45 @@
+{
+  "all_action_contracts_passed": true,
+  "all_datasets_audited": true,
+  "all_rollout_steps": 1152,
+  "artifact_sha256": {
+    "mlp": "54e98e793136bb2d7188c14aa442dc27b9cc743aef1ff9bafb3d66b3bb923c0a",
+    "ridge": "1c4f0b068a5b7201676f7aad6d9d4353cb6f6c0b4ee0598b6fa00d87869e7080"
+  },
+  "best_local_unchanged": {
+    "local_proxy": 0.006686080491041967,
+    "policy": {
+      "class": "HeatBalanceDispatchPolicy",
+      "path": "research/policies/b0.py",
+      "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+    },
+    "round": "round-000",
+    "stage": "full"
+  },
+  "branch": "exp/thermal-v2",
+  "control_evaluated": false,
+  "dataset_count": 15,
+  "date": "2026-12-06T21:31:15+00:00",
+  "decision": "retain-physics-predictor",
+  "fit_rows_per_model": 30000,
+  "fresh_test_opened": false,
+  "full_input_and_source_hash_review": true,
+  "kaggle_notebook_exported": false,
+  "plot_visually_inspected": true,
+  "powershell_runner_syntax": "passed",
+  "review_sha256": "aa804de95fc1ee78dd7594b312413e575959b0b2c8530440c59c4d166eafd3a2",
+  "run_key": "e83051232f0ce973163994f5c62a893234fbceacda04a5c826a334bfd116d7fb",
+  "shared_v1_v2_datasets_bit_identical": 3,
+  "source_report_sha256": "144dd563621044f9f981bf2dfa224a8bf515537a5e0dec71bf78a37f3ca81d9e",
+  "status": "verified",
+  "train_rows": 713000,
+  "unit_tests": {
+    "count": 47,
+    "exit_code": 0,
+    "note": "PowerShell formats unittest stderr as NativeCommandError in the raw transcript; the unittest suite reported OK and its process exited zero.",
+    "raw_log": "final-tests.log",
+    "result": "OK",
+    "seconds": 111.879
+  },
+  "validation_rows": 310500
+}

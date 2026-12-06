@@ -10,7 +10,7 @@
       "output": "research/training/thermal-v1/outputs/thermal-v2",
       "data": ".research-cache/training/thermal-v1/thermal-v2",
       "models": ["ridge", "mlp"],
-      "status": "local collection running; one worker"
+      "status": "local collection, training and review complete; MLP mean MAE improves 11.20%, mode gate fails; retain physics"
     },
     "reward_dispatch": {
       "branch": "exp/reward-dispatch",

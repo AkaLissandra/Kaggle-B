@@ -1,5 +1,45 @@
 # Thiết kế thermal-v2: mở rộng độ phủ dữ liệu
 
+## Kết quả local đã hoàn tất
+
+Ngày 07/12/2026, đã thu thập đủ 15/15 scenario, mỗi ca 1.152 bước, tổng cộng **1.023.500 mẫu**: train 713.000 mẫu trên building 1/2, validation 310.500 mẫu trên building 4. Ridge và MLP dùng cùng 30.000 mẫu fit với seed 42; số mẫu được chọn từ từng scenario nằm trong báo cáo review. Ba dataset trùng v1/v2 giống hệt toàn bộ các mảng dữ liệu. Mọi ca đủ số bước và action contract, không có mẫu cảm biến bị loại.
+
+MAE dưới đây là trung bình có trọng số bằng nhau theo **cùng 5 scenario validation**. Đây là metric dự báo nhiệt, không phải điểm điều khiển hoặc điểm Kaggle.
+
+| Predictor | Mean MAE (K) | Thay đổi so với vật lý B0 |
+|---|---:|---:|
+| Vật lý B0 | 0.004786523 | Đối chứng dự báo |
+| Ridge v1 đóng băng | 0.006367310 | +33.03% |
+| Ridge v2 | 0.005017056 | +4.82% |
+| MLP v1 đóng băng | 0.009119769 | +90.53% |
+| MLP v2 | 0.004250536 | **-11.20%** |
+
+MLP v2 giảm MAE ở cả 5/5 scenario so với vật lý và giảm 53.39% so với MLP v1 trên cùng cohort mới. Ridge v2 giảm 21.21% so với Ridge v1 nhưng vẫn kém vật lý. Điều này ủng hộ việc mở rộng cohort cho cấu hình MLP đã chốt; không chứng minh tăng số mẫu fit hoặc tăng epoch có tác dụng, vì hai yếu tố đó được giữ cố định.
+
+MLP qua gate MAE trung bình 5% nhưng **chưa qua review theo mode**: `air_cooling` ở Denver tăng MAE 7.12% (18.669 mẫu), Fairbanks tăng 12.99% (22.706 mẫu), đều vượt mức thoái lui tối đa 5%. `coil_heating` ở Atlanta và Singapore không xuất hiện, được ghi là chưa đo thay vì pass. Quyết định vận hành là `retain-physics-predictor`; chưa tích hợp model, chưa sinh/mở tập test dự phòng, chưa có rollout control, chưa xuất notebook Kaggle. Đây là bằng chứng cải thiện dự báo có giới hạn, không phải cải thiện điều khiển.
+
+Tổng thời gian thu thập của 15 ca được lưu là khoảng **57.4 phút**; con số này không bao gồm phần chạy dở bị ngắt. Ridge fit 0.043 giây, MLP fit 18.34 giây, bao gồm kiểm tra xuất model. MLP chạm giới hạn 60 epoch với cảnh báo chưa hội tụ; không tự tăng epoch trong thí nghiệm này. Thời gian thực thi là quan sát trên máy local và có giai đoạn chạy kiểm tra song song, không phải benchmark riêng của policy. Cả 47 test cuối đều qua; sai khác giữa model NumPy xuất ra và sklearn bằng 0 trên tập kiểm tra export.
+
+Bằng chứng: [review](../thermal-v1/outputs/thermal-v2/review.json), [kết quả train](../thermal-v1/outputs/thermal-v2/results.json), [hình so sánh](../thermal-v1/outputs/thermal-v2/prediction_comparison.png), [tái lập dataset](../thermal-v1/outputs/thermal-v2/shared-case-reproducibility.json). Artifact MLP có SHA-256 `54e98e793136bb2d7188c14aa442dc27b9cc743aef1ff9bafb3d66b3bb923c0a`; Ridge `1c4f0b068a5b7201676f7aad6d9d4353cb6f6c0b4ee0598b6fa00d87869e7080`.
+
+Hướng tiếp theo cần design riêng: kiểm tra predictor theo chế độ hoặc cơ chế giới hạn correction có thể quan sát được, nhằm giữ cải thiện trung bình và giảm lỗi cooling ở hai ca đã xác định. Dùng số liệu hiện tại để đề xuất giả thuyết; không điều chỉnh model trên tập test dự phòng và không gán việc phối hợp model theo mode là đã xác nhận hiệu quả. Chưa thực hiện thí nghiệm mới.
+
+## Thực thi local ngày 07/12/2026
+
+Nhánh thực thi là `exp/thermal-v2`, một worker. Design được giữ nguyên; các ghi chú “chưa thu thập” ở phần thiết kế bên dưới là trạng thái lúc chốt design, không phải tiến độ hiện tại. Tiến độ thực nằm trong `../thermal-v1/outputs/thermal-v2/progress.json`.
+
+Do quyền đổi tên file của Windows tại thư mục output mặc định, kết quả v2 được lưu trong `../thermal-v1/outputs/thermal-v2/`, cache tại `.research-cache/training/thermal-v1/thermal-v2/`. Đây chỉ là nơi lưu; experiment ID và run key vẫn là thermal-v2, không trộn với dataset v1. `execution-notes.json` ghi lại sự cố và lần tiếp tục đã tái sử dụng ba dataset hoàn tất có provenance khớp.
+
+Chạy hoặc tiếp tục từ gốc repo bằng cùng môi trường đã kiểm tra:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_thermal_v2.ps1 -Python D:/ML/starter-kit/.venv/Scripts/python.exe
+```
+
+Lệnh trên kiểm tra và tái sử dụng dataset hoàn tất, chạy tuần tự phần còn thiếu, train hai model, rồi đối chiếu model v1/v2 bằng `research_lab.thermal_review` và tạo hình so sánh. Không chạy thêm lệnh này khi job hiện tại còn hoạt động; khóa thực thi sẽ ngăn hai tiến trình cùng ghi một thí nghiệm. Nếu bị ngắt giữa scenario, chỉ scenario chưa hoàn tất phải chạy lại.
+
+Phần review kiểm tra đúng cohort, hash nguồn/model/input/dataset, số bước và tính duy nhất của các cặp step-zone; đánh giá MAE trung bình với trọng số bằng nhau theo scenario; áp dụng ngưỡng lỗi theo mode và đánh dấu mode thiếu mẫu là chưa đo đủ. Báo cáo tổng hợp là `review.json` và `review.md`; `prediction_comparison.png` thể hiện so sánh dự báo. Chưa có phép đo điều khiển hay notebook dự thi từ thí nghiệm này.
+
 Trạng thái ngày 07/12/2026: **đã chốt thiết kế và kiểm tra cohort; chưa thu thập hoặc train v2**. Không chạy thêm rollout nặng khi agent reward-dispatch đang làm trên cùng máy.
 
 ## Bằng chứng từ v1

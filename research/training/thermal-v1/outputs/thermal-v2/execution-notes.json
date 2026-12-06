@@ -1,0 +1,19 @@
+{
+  "branch": "exp/thermal-v2",
+  "cloud_jobs_started": 0,
+  "control_evaluated": false,
+  "current_process_auto_review": false,
+  "data_directory": ".research-cache/training/thermal-v1/thermal-v2",
+  "next_after_current_process": "python -m research_lab.thermal_review --report research/training/thermal-v1/outputs/thermal-v2/results.json",
+  "original_design_unchanged": true,
+  "output_directory": "research/training/thermal-v1/outputs/thermal-v2",
+  "resume_command": "powershell -ExecutionPolicy Bypass -File scripts/run_thermal_v2.ps1 -Python D:/ML/starter-kit/.venv/Scripts/python.exe",
+  "resume_note": "The original process was no longer present when the local task resumed. Three completed datasets passed hash/run-key verification and were reused; the incomplete Phoenix case restarted.",
+  "review_completed": true,
+  "run_key": "e83051232f0ce973163994f5c62a893234fbceacda04a5c826a334bfd116d7fb",
+  "status": "complete",
+  "storage_reason": "The default thermal-v2 output directory lacks Windows rename/delete permission. Existing writable thermal-v1 output/cache parents are used as storage only; the experiment ID and run key remain thermal-v2.",
+  "test_opened": false,
+  "updated_at": "2026-12-06T21:31:15+00:00",
+  "workers": 1
+}

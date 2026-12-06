@@ -1,0 +1,10 @@
+{
+  "completed_cases": 15,
+  "decision": "retain-physics-predictor",
+  "expected_cases": 15,
+  "review": "review.json",
+  "run_key": "e83051232f0ce973163994f5c62a893234fbceacda04a5c826a334bfd116d7fb",
+  "status": "review-complete",
+  "updated_at": "2026-12-06T21:31:15+00:00",
+  "workers": 1
+}

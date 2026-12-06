@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "arrays_bit_identical": {
+        "persistence": true,
+        "physics": true,
+        "step": true,
+        "target": true,
+        "x": true,
+        "zone": true
+      },
+      "case": "building_train_1/fairbanks_1",
+      "rows": 44850,
+      "split": "train"
+    },
+    {
+      "arrays_bit_identical": {
+        "persistence": true,
+        "physics": true,
+        "step": true,
+        "target": true,
+        "x": true,
+        "zone": true
+      },
+      "case": "building_train_1/singapore_8",
+      "rows": 44850,
+      "split": "train"
+    },
+    {
+      "arrays_bit_identical": {
+        "persistence": true,
+        "physics": true,
+        "step": true,
+        "target": true,
+        "x": true,
+        "zone": true
+      },
+      "case": "building_train_4/atlanta_5",
+      "rows": 62100,
+      "split": "validation"
+    }
+  ],
+  "scope": "All overlapping v1/v2 cases; exact array comparison only, no fitting or model selection."
+}

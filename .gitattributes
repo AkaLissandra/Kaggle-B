@@ -2,3 +2,6 @@
 * text=auto
 research/policies/*.py text eol=lf
 research/policies/**/*.py text eol=lf
+research_lab/thermal*.py text eol=lf
+research/training/**/*.json text eol=lf
+research/training/**/*.py text eol=lf
