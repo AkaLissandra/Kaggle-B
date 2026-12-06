@@ -8,6 +8,8 @@
 
 ## Hướng đã thử
 
+**Dự báo gió hồi theo phương án và bổ sung điểm economizer, áp suất.** Proxy development giảm 0,10388% so với B0 trên sáu ca, thắng 5/6 nhưng dưới ngưỡng 1%. Mức giảm xuất hiện ở cả các ca sưởi và làm lạnh. Nếu thử lại, đo riêng điện quạt, điện làm lạnh và nhiệt sưởi lại trên vài cửa sổ có tải hỗn hợp để xác định phần đóng góp của từng thay đổi. Dùng số đo đó để quyết định có đáng mở rộng tìm kiếm điểm vận hành hay nên ưu tiên hướng khác. [Kết quả](rounds/round-009-flow-matched-dispatch/decision.json) · [Chẩn đoán](rounds/round-009-flow-matched-dispatch/validation.json)
+
 **Đổi giới hạn thời gian sưởi đón giờ làm.** Vòng 7 rút giới hạn từ 3 xuống 2,5 giờ. Hai ca Fairbanks cho kết quả trái chiều, proxy trung bình giảm 0,04566%. Vòng 8 cho phép nới giới hạn lên 3,5 giờ nếu bộ điều khiển thích nghi yêu cầu. Fairbanks-1 giảm 0,05076%, Atlanta hòa. Cần đo trên nhiều ca lạnh trước khi đề xuất đổi B0. [Vòng 7](rounds/round-007-morning-preheat/validation.json) · [Vòng 8](rounds/round-008-guarded-hvac/validation.json)
 
 **Điều chỉnh nhiệt độ nước theo tải khi trời ôn hòa.** Vòng 8 dùng ngưỡng nhiệt ngoài trời lọc 286,15 K và giới hạn tải bơm. Atlanta cải thiện 0,28045%, Fairbanks hòa vì không kích hoạt. Cần kiểm tra nhiều cửa sổ ôn hòa, đặc biệt các ca có sưởi buổi sáng, trước khi dùng cho đối chứng. [Vòng 8](rounds/round-008-guarded-hvac/validation.json)

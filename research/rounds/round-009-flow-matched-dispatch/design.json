@@ -1,0 +1,66 @@
+{
+  "candidates": {
+    "flow-matched-dispatch": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "flow_matched_dispatch_screen",
+  "hypothesis": "Accounting for the candidate's own return airflow and adding economizer and pressure operating points reduces paired local proxy by at least 1% against B0.",
+  "intervention": "Use the existing B0 thermal observer, comfort targets and water controller. Search B0 and intermediate pressure points plus recirculation fractions that place predicted mixed air at a supply target in economizer conditions. Refine candidate airflow and mixed temperature together and score commands under their own predicted return temperature. Use only current estimated zone temperatures, current outside air and B0 metadata.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "B0 computes mixed air with previous-step VAV flows, but the published simulator mixes return air with the new damper positions. B0 also searches a discrete recirculation grid and can buy mechanical cooling when an intermediate outdoor-air fraction would deliver similar supply air. Prior rounds found energy and carbon dominate the expensive Fairbanks case, and small timing or hydronic adjustments did not materially improve the development metric.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "flow_matched_dispatch_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Use a 90-minute wall-clock ceiling for the complete round. Run one candidate on six predeclared development cases spanning five climates and three development buildings. If it meets all gates, freeze the selected candidate before opening the ten-case default confirmation. Keep partial results resumable if time expires. Record diagnostics on selected intermediate settings and resolved return-temperature shifts. A lower local proxy does not predict the public score quantitatively.",
+  "wall_clock_budget_seconds": 5400
+}
