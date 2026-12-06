@@ -1,0 +1,201 @@
+{
+  "status": "planned-preflight-passed",
+  "train_cases": 10,
+  "validation_cases": 5,
+  "building_and_weather_windows_disjoint": true,
+  "v1_training_configuration_unchanged": true,
+  "legacy_artifact_hashes_valid": {
+    "ridge": true,
+    "mlp": true
+  },
+  "design_sha256": "279c35ad62f534b1acc27972a658a73c6d834b75491902f0b6e478cbb4d0b20a",
+  "diagnostics_sha256": "a39bb100c7aaed9f08ad09c9bcb36d914e29fbfb35031f9d80a9d327073a8e2a",
+  "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+  "b0_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "data_collection_started": false,
+  "test_opened": false,
+  "input_files_sha256": {
+    "building_train_1/atlanta_2": {
+      "config.gin": "702e6153c9d76cbd524143c6121ba2ef4837ea06518b20ff720dda675521c026",
+      "config.yaml": "72e303c2007f916f570efe3f641e150efeb9d1f971863a0ff6a0dd9f9bafdd47",
+      "floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3"
+    },
+    "building_train_1/denver_7": {
+      "config.gin": "fb5679ab0257192ef11829912bdb7c6d2183205f487e611ae7ee85a4e81dc272",
+      "config.yaml": "52970c124d14f4935a04f8c6ca5538e7b840e67e620cf9a0909627d029c2c163",
+      "floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3"
+    },
+    "building_train_1/fairbanks_1": {
+      "config.gin": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318",
+      "config.yaml": "6a3b7abb09cf6c1cfc31635d64c51fd9a9dd997d62b3efb77f5c2a51f1a9432e",
+      "floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3"
+    },
+    "building_train_1/phoenix_5": {
+      "config.gin": "dfaa4ef2a34123e9462dc29714b69f3f167e078383158ed9e6aa44070895eb28",
+      "config.yaml": "5cdc7acc65c9e20122b83ccdbff4ed97883de45c6bc7e07e5fc8188da18f5664",
+      "floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3"
+    },
+    "building_train_1/singapore_8": {
+      "config.gin": "8e093325de80b954430e413f461154d677a45193b92d2ed73e056b11014853be",
+      "config.yaml": "bffa6c55fa0d8c920be641c655194c8761db286a16bfd7b24511425c7ed1d608",
+      "floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3"
+    },
+    "building_train_2/atlanta_3": {
+      "config.gin": "0c5ed97140b8aecfecb6230d89d70ec48625bb57105092466c88fcb06d3d066b",
+      "config.yaml": "569ce36cc74aefe0ae0e2fd6ce6d5d5be8421a63ccd079880297716f2638a6ce",
+      "floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+      "zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8"
+    },
+    "building_train_2/denver_8": {
+      "config.gin": "c459507ecbe9ad5d348ec208e6c959bd95a3033a53a3c973407a891b855adce9",
+      "config.yaml": "aa4aaf0205ba38d87da7e863b1ed02ed743723fc28178de3e1962059db458bfb",
+      "floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+      "zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8"
+    },
+    "building_train_2/fairbanks_2": {
+      "config.gin": "1dfcf4e188a0e80d3665176b0c11238ce49602b17e043722a97d54919ea29dc8",
+      "config.yaml": "63df53339990f48404779c4e4b13921d468b8630a69859d1e56e64acb4f5c6dd",
+      "floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+      "zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8"
+    },
+    "building_train_2/phoenix_6": {
+      "config.gin": "aab09c309e8bcee0e113b7114b2b2848df9cd644818af20f50502a1baf63aafe",
+      "config.yaml": "878f39d6d42e23a750466a9f080a5613b7344a7a46ac6f1feffa6d40696839af",
+      "floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+      "zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8"
+    },
+    "building_train_2/singapore_1": {
+      "config.gin": "a259a6b3da0e352ec335d3bed7b65328ffb6341d0209629445e99f0138230253",
+      "config.yaml": "109b63a0ee3120cd92442a1088eae215ba6003bd32211e39dcca6363375a3d38",
+      "floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+      "zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8"
+    },
+    "building_train_4/atlanta_5": {
+      "config.gin": "c9d500b878eb6e94b68768eced69358ccf23028632d94bc650b78bb782b78d51",
+      "config.yaml": "6d680962ba6b633253c361c102e72c848746d177a9d24f0fed20e31eb697df26",
+      "floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c"
+    },
+    "building_train_4/denver_2": {
+      "config.gin": "9e0ad79fd478cdeba7e551f386c38756d974802e3e91fa8a1092c5a8c6f17c88",
+      "config.yaml": "e4955767e80d3d4d35d4559784314b55664b70d05a60050059b211eb974de5f8",
+      "floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c"
+    },
+    "building_train_4/fairbanks_4": {
+      "config.gin": "fa09d934f9fabc25ef27eae94ca8b2cf5fc40fac7056da2416d7b9660ed16999",
+      "config.yaml": "851bc7999e5ac7bd6da37b9a8883cc0948645c299d29164aa88f21c78f9fd645",
+      "floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c"
+    },
+    "building_train_4/phoenix_8": {
+      "config.gin": "494c124b48a0261a5a468adae014c5ad20222a88527cff13fc4e257a79de07a3",
+      "config.yaml": "b239f03030aeca7e93d7baef50546ce89c5aa30d32f196b7d83dc2f25ae725f2",
+      "floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c"
+    },
+    "building_train_4/singapore_3": {
+      "config.gin": "a8e54e62a9df08d0428d41abdbb15ed0037230d746d5ab85b5e8568010dfe6ea",
+      "config.yaml": "6c1ac1e1dbc63dbc5ef0741e4794ac2ec7e704919f480c30920302b9557fd2be",
+      "floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c"
+    }
+  },
+  "weather_provenance": {
+    "building_train_1/atlanta_2": {
+      "sha256": "955cf7430f9fca59f5ac0938c5c26a8fe834e8c020ce95ac24f3b8470382696c",
+      "station": "atlanta-hartsfield-jackson.intl.ap",
+      "data_start": "2023-03-05T06:00:00+00:00",
+      "data_end": "2023-04-04T06:00:00+00:00"
+    },
+    "building_train_1/denver_7": {
+      "sha256": "e5034fc70e17fd1b246a3be9cd977fc97749c62513e33a745e93de8b88f3ddfe",
+      "station": "denver.intl.ap",
+      "data_start": "2023-09-24T06:00:00+00:00",
+      "data_end": "2023-10-24T06:00:00+00:00"
+    },
+    "building_train_1/fairbanks_1": {
+      "sha256": "8d4d3ce00237a0fd4e74053b903941c04595f871bc1bb46cffe70a3377712f7b",
+      "station": "fairbanks.intl.ap",
+      "data_start": "2023-01-01T06:00:00+00:00",
+      "data_end": "2023-01-31T06:00:00+00:00"
+    },
+    "building_train_1/phoenix_5": {
+      "sha256": "85385aa7f05be8a73e32fbac19e755e7b13761062afe718aa6c74e1260d284ac",
+      "station": "phoenix-sky.harbor.intl.ap",
+      "data_start": "2023-07-16T06:00:00+00:00",
+      "data_end": "2023-08-15T06:00:00+00:00"
+    },
+    "building_train_1/singapore_8": {
+      "sha256": "d177b262b2e1d7c66f66dc0d707850880fdec8fdd3d014bb2b86baee59aadcf5",
+      "station": "singapore-changi.intl.ap",
+      "data_start": "2023-11-26T06:00:00+00:00",
+      "data_end": "2023-12-26T06:00:00+00:00"
+    },
+    "building_train_2/atlanta_3": {
+      "sha256": "955cf7430f9fca59f5ac0938c5c26a8fe834e8c020ce95ac24f3b8470382696c",
+      "station": "atlanta-hartsfield-jackson.intl.ap",
+      "data_start": "2023-04-16T06:00:00+00:00",
+      "data_end": "2023-05-16T06:00:00+00:00"
+    },
+    "building_train_2/denver_8": {
+      "sha256": "e5034fc70e17fd1b246a3be9cd977fc97749c62513e33a745e93de8b88f3ddfe",
+      "station": "denver.intl.ap",
+      "data_start": "2023-11-05T06:00:00+00:00",
+      "data_end": "2023-12-05T06:00:00+00:00"
+    },
+    "building_train_2/fairbanks_2": {
+      "sha256": "8d4d3ce00237a0fd4e74053b903941c04595f871bc1bb46cffe70a3377712f7b",
+      "station": "fairbanks.intl.ap",
+      "data_start": "2023-02-12T06:00:00+00:00",
+      "data_end": "2023-03-14T06:00:00+00:00"
+    },
+    "building_train_2/phoenix_6": {
+      "sha256": "85385aa7f05be8a73e32fbac19e755e7b13761062afe718aa6c74e1260d284ac",
+      "station": "phoenix-sky.harbor.intl.ap",
+      "data_start": "2023-08-27T06:00:00+00:00",
+      "data_end": "2023-09-26T06:00:00+00:00"
+    },
+    "building_train_2/singapore_1": {
+      "sha256": "d177b262b2e1d7c66f66dc0d707850880fdec8fdd3d014bb2b86baee59aadcf5",
+      "station": "singapore-changi.intl.ap",
+      "data_start": "2023-02-05T06:00:00+00:00",
+      "data_end": "2023-03-07T06:00:00+00:00"
+    },
+    "building_train_4/atlanta_5": {
+      "sha256": "955cf7430f9fca59f5ac0938c5c26a8fe834e8c020ce95ac24f3b8470382696c",
+      "station": "atlanta-hartsfield-jackson.intl.ap",
+      "data_start": "2023-07-09T06:00:00+00:00",
+      "data_end": "2023-08-08T06:00:00+00:00"
+    },
+    "building_train_4/denver_2": {
+      "sha256": "e5034fc70e17fd1b246a3be9cd977fc97749c62513e33a745e93de8b88f3ddfe",
+      "station": "denver.intl.ap",
+      "data_start": "2023-02-26T06:00:00+00:00",
+      "data_end": "2023-03-28T06:00:00+00:00"
+    },
+    "building_train_4/fairbanks_4": {
+      "sha256": "8d4d3ce00237a0fd4e74053b903941c04595f871bc1bb46cffe70a3377712f7b",
+      "station": "fairbanks.intl.ap",
+      "data_start": "2023-05-07T06:00:00+00:00",
+      "data_end": "2023-06-06T06:00:00+00:00"
+    },
+    "building_train_4/phoenix_8": {
+      "sha256": "85385aa7f05be8a73e32fbac19e755e7b13761062afe718aa6c74e1260d284ac",
+      "station": "phoenix-sky.harbor.intl.ap",
+      "data_start": "2023-11-19T06:00:00+00:00",
+      "data_end": "2023-12-19T06:00:00+00:00"
+    },
+    "building_train_4/singapore_3": {
+      "sha256": "d177b262b2e1d7c66f66dc0d707850880fdec8fdd3d014bb2b86baee59aadcf5",
+      "station": "singapore-changi.intl.ap",
+      "data_start": "2023-04-30T06:00:00+00:00",
+      "data_end": "2023-05-30T06:00:00+00:00"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "thermal-v2",
+  "date": "2026-12-07",
+  "status": "planned; not collected or trained",
+  "stage": "prediction-development",
+  "hypothesis": "Training the unchanged residual models on multiple buildings and all five climates improves transfer to the separate validation building and reduces the idle/cooling error imbalance observed in thermal-v1.",
+  "evidence": {
+    "source": "../thermal-v1/outputs/diagnostics/diagnostics.json",
+    "validation_idle_fraction": 0.5739130434782609,
+    "mlp_idle_relative_mae_change": 0.557264685565549,
+    "mlp_air_cooling_relative_mae_change": -0.13347038342981388,
+    "validation_outside_train_ranges_fraction": 0.06621578099838969,
+    "interpretation": "MLP regression is concentrated in idle rows and also occurs inside training feature ranges. These observations motivate a data-coverage experiment, not a causal conclusion."
+  },
+  "control": "Unchanged B0 observer physics, plus persistence and the frozen thermal-v1 predictors as prediction references.",
+  "intervention": "Expand the training cohort only. Keep the 13-feature definition, per-scenario horizon, 30000-row fit budget, random seed, Ridge/MLP hyperparameters and correction bound fixed relative to thermal-v1.",
+  "target": "Next received zone temperature minus the B0 prediction before assimilation, aligned with applied[-2].",
+  "train": [
+    "building_train_1/atlanta_2", "building_train_1/denver_7", "building_train_1/fairbanks_1", "building_train_1/phoenix_5", "building_train_1/singapore_8",
+    "building_train_2/atlanta_3", "building_train_2/denver_8", "building_train_2/fairbanks_2", "building_train_2/phoenix_6", "building_train_2/singapore_1"
+  ],
+  "validation": [
+    "building_train_4/atlanta_5", "building_train_4/denver_2", "building_train_4/fairbanks_4", "building_train_4/phoenix_8", "building_train_4/singapore_3"
+  ],
+  "steps_per_scenario": 1152,
+  "random_seed": 42,
+  "models": {
+    "ridge": {"alpha": 10.0},
+    "mlp": {"hidden_layer_sizes": [32, 16], "alpha": 0.001, "max_iter": 60, "batch_size": 256, "learning_rate_init": 0.001}
+  },
+  "max_training_rows": 30000,
+  "residual_clip_kelvin": 1.0,
+  "min_relative_mae_improvement": 0.05,
+  "primary_metric": "Equal-weight mean per-scenario validation MAE; no row-weighted replacement of this aggregate.",
+  "additional_acceptance_review": {
+    "maximum_major_mode_relative_mae_regression": 0.05,
+    "minimum_mode_rows": 100,
+    "review": "Inspect idle, coil_heating and air_cooling on each validation scenario. A mode absent or below the row threshold is unmeasured, not passed. These checks require the diagnostics report and manual review; thermal.py currently enforces only the mean-MAE gate."
+  },
+  "coverage_ablation": {
+    "required": "Evaluate thermal-v1 frozen predictors on the exact same new validation datasets before attributing a gain to broader training data.",
+    "ridge": {"path": "research/training/thermal-v1/outputs/artifacts/ridge.json", "sha256": "6a4f7f77c15153220234b75e44a66a121a294f686e3b794b1a7a0ac38ae90bc5"},
+    "mlp": {"path": "research/training/thermal-v1/outputs/artifacts/mlp.json", "sha256": "55ba2b0e80f0e3ab8bb99a4cb7e5809a5f2c31c7c8f2a8f0f74742ea8a88811b"}
+  },
+  "fresh_test_reservation": {
+    "status": "reserved only; not generated, scored or opened",
+    "building_seed_candidates_in_order": [1301, 1302, 1303, 1304],
+    "selection_rule": "Use the first two seeds passing the unchanged public generator's layout constraints. If fewer than two pass, stop and revise the design before evaluating models.",
+    "weather_strips": ["atlanta_4", "denver_1", "fairbanks_3", "phoenix_2", "singapore_2"],
+    "steps": 8640,
+    "unlock": "Freeze exactly one selected predictor and its checksum after development; record generated configs and verify weather-window separation before test. Do not tune from test results."
+  },
+  "execution": {
+    "rollouts_started_this_turn": 0,
+    "workers": 1,
+    "scheduling": "Schedule heavy collection after the active reward-dispatch agent run, or use a separate machine/runtime.",
+    "preflight": "Recheck cohort inputs, baseline/code/environment hashes, artifact references and reserved seed collisions immediately before execution.",
+    "resume": "The existing collector resumes within an experiment ID. It does not automatically reuse thermal-v1 datasets under thermal-v2; do not claim cross-experiment reuse without matching all provenance."
+  },
+  "deferred_hypotheses": [
+    "Regime-specific models or reduced idle correction, motivated by the v1 diagnostics, must be a separate ablation/design.",
+    "Changing loss, epochs, feature schema or sample budget requires a new predeclared experiment rather than changing this data-coverage test."
+  ],
+  "stop": "No policy integration, promotion or Kaggle submission based on prediction metrics alone. Full paired control evaluation remains a separate stage."
+}

@@ -9,3 +9,6 @@
 __pycache__/
 *.lock.research
 /research/rounds/*/exports/
+/research/training/thermal-v1/diagnostics/.writing-*
+/research/training/thermal-v2/outputs/
+/research/training/thermal-v1/outputs/thermal-v2/execution.lock

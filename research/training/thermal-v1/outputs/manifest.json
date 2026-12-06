@@ -1,0 +1,163 @@
+{
+  "b0_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "code_sha256": "ccb4f8999583d126ee4c1cc03801a3b168811ecfa277b6f304831bcdb50da185",
+  "data_directory": ".research-cache/training/thermal-v1",
+  "design": {
+    "alignment": "Match B0's delayed observation convention: previous reading and applied[-2], before _observe updates load, noise or gain.",
+    "control": "Unchanged HeatBalanceDispatchPolicy; its online observer is the physics prediction baseline.",
+    "date": "2026-12-07",
+    "features": "Shared per-zone numeric thermal state and known applied action; no building ID, weather ID, seed or target temperature reading.",
+    "hypothesis": "A model fitted to development trajectories can reduce B0 thermal prediction error on a different development building.",
+    "id": "thermal-v1",
+    "interpretation": "Validation is development evidence, not an untouched test. Original B0 full results already covered all shipped buildings. No leaderboard or control improvement may be inferred from this pilot.",
+    "max_training_rows": 30000,
+    "min_relative_mae_improvement": 0.05,
+    "models": {
+      "mlp": {
+        "alpha": 0.001,
+        "batch_size": 256,
+        "hidden_layer_sizes": [
+          32,
+          16
+        ],
+        "learning_rate_init": 0.001,
+        "max_iter": 60
+      },
+      "ridge": {
+        "alpha": 10.0
+      }
+    },
+    "next_gate": "Freeze a selected predictor, integrate it as a separate candidate, then use paired 8640-step control evaluation and fresh generated test buildings before promotion.",
+    "prediction_gate": "At least 5% lower mean scenario MAE than the physics baseline; report RMSE and per-scenario regressions as well.",
+    "random_seed": 42,
+    "residual_clip_kelvin": 1.0,
+    "stage": "prediction-pilot",
+    "steps_per_scenario": 1152,
+    "stop": "Complete one prediction pilot; retain negative results. Do not change best_local or submit to Kaggle.",
+    "target": "Next received zone temperature minus the B0 prediction made before assimilating that temperature.",
+    "train": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/singapore_8"
+    ],
+    "validation": [
+      "building_train_4/atlanta_5"
+    ]
+  },
+  "design_sha256": "f224d4efb19be531769d6ccc1d4d48ac4e23611d907867ff85ee5cf39a23eea1",
+  "environment": {
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "numeric_threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "packages": {
+      "absl-py": "1.4.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "distro": "1.9.0",
+      "farama-notifications": "0.0.6",
+      "fonttools": "4.69.1",
+      "gin-config": "0.5.0",
+      "google-auth": "2.47.0",
+      "google-genai": "1.68.0",
+      "gymnasium": "1.2.0",
+      "h11": "0.16.0",
+      "holidays": "0.95",
+      "httpcore": "1.0.9",
+      "httpx": "0.29.0",
+      "idna": "3.20",
+      "imageio": "2.37.3",
+      "importlib-resources": "7.1.0",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "llvmlite": "0.43.0",
+      "matplotlib": "3.10.0",
+      "numba": "0.60.0",
+      "numpy": "2.0.2",
+      "opencv-python": "4.13.0.92",
+      "packaging": "26.4",
+      "pandas": "2.3.3",
+      "pillow": "11.3.0",
+      "pip": "26.3",
+      "plotly": "5.24.1",
+      "protobuf": "5.29.5",
+      "pyasn1": "0.6.5",
+      "pyasn1-modules": "0.4.2",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2025.2",
+      "pyyaml": "6.0.3",
+      "requests": "2.34.2",
+      "rsa": "4.9.1",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "seaborn": "0.13.2",
+      "six": "1.17.0",
+      "smart-buildings-competition": "0.1.0",
+      "sniffio": "1.3.1",
+      "tenacity": "9.1.4",
+      "threadpoolctl": "3.8.0",
+      "tqdm": "4.67.3",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.0",
+      "websockets": "16.1.1"
+    },
+    "python": "3.12.15",
+    "system": "Windows"
+  },
+  "features": [
+    "temperature_c",
+    "physics_delta_k",
+    "mass_gap_k",
+    "gain_times_area",
+    "load_w_m2",
+    "mode_gain_w_m2",
+    "air_conductance_w_m2k",
+    "supply_minus_zone_k",
+    "coil_w_m2",
+    "mass_coupling_w_m2k",
+    "log_area_m2",
+    "observer_noise_k",
+    "comfort_mode"
+  ],
+  "id": "thermal-v1",
+  "inputs": {
+    "building_train_1/fairbanks_1": {
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/fairbanks_1/config.gin": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/fairbanks_1/config.yaml": "6a3b7abb09cf6c1cfc31635d64c51fd9a9dd997d62b3efb77f5c2a51f1a9432e",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/fairbanks_1/floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/fairbanks_1/zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3",
+      "starter-kit/smart_buildings/weather/csv/fairbanks.csv": "8d4d3ce00237a0fd4e74053b903941c04595f871bc1bb46cffe70a3377712f7b"
+    },
+    "building_train_1/singapore_8": {
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/singapore_8/config.gin": "8e093325de80b954430e413f461154d677a45193b92d2ed73e056b11014853be",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/singapore_8/config.yaml": "bffa6c55fa0d8c920be641c655194c8761db286a16bfd7b24511425c7ed1d608",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/singapore_8/floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+      "starter-kit/smart_buildings/training_scenarios/building_train_1/singapore_8/zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3",
+      "starter-kit/smart_buildings/weather/csv/singapore.csv": "d177b262b2e1d7c66f66dc0d707850880fdec8fdd3d014bb2b86baee59aadcf5"
+    },
+    "building_train_4/atlanta_5": {
+      "starter-kit/smart_buildings/training_scenarios/building_train_4/atlanta_5/config.gin": "c9d500b878eb6e94b68768eced69358ccf23028632d94bc650b78bb782b78d51",
+      "starter-kit/smart_buildings/training_scenarios/building_train_4/atlanta_5/config.yaml": "6d680962ba6b633253c361c102e72c848746d177a9d24f0fed20e31eb697df26",
+      "starter-kit/smart_buildings/training_scenarios/building_train_4/atlanta_5/floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+      "starter-kit/smart_buildings/training_scenarios/building_train_4/atlanta_5/zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c",
+      "starter-kit/smart_buildings/weather/csv/atlanta.csv": "955cf7430f9fca59f5ac0938c5c26a8fe834e8c020ce95ac24f3b8470382696c"
+    }
+  },
+  "run_key": "f39144d84f675a05c02f8cb136a30708cd3641cd03b306f88631d61cdda12aba",
+  "schema_version": 1,
+  "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+}

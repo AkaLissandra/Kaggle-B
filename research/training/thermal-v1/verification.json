@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "command": "python -m unittest discover -s tests -v",
+  "python": "3.12.15",
+  "status": "passed",
+  "tests": 27,
+  "elapsed_seconds": 32.004,
+  "coverage": [
+    "Existing Kaggle export/submission identity safeguards",
+    "Existing round resume and measurement requirements",
+    "Scenario building and weather-window isolation",
+    "Existing scoring contract",
+    "Thermal action-delay alignment and feature causality",
+    "Training-only scaling, fixed-seed fitting and NumPy export parity",
+    "Dataset nonfinite checks and cached split integrity"
+  ],
+  "execution_note": "Windows temporary-file operations required running tests outside the sandbox with a project-local temp directory.",
+  "integration_checks": {
+    "dataset_hashes_valid": true,
+    "model_hashes_identical_after_resume": true,
+    "metrics_identical_after_resume": true,
+    "b0_preserved": true,
+    "official_starter_preserved": true,
+    "best_local_unchanged": true
+  },
+  "collected_rows": 151800
+}

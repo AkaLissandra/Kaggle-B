@@ -1,0 +1,426 @@
+{
+  "reviewed_at_utc": "2026-12-06T20:14:24.037947+00:00",
+  "source_worktree": "C:\\Users\\tuanl\\.codex\\worktrees\\reward-dispatch\\Kaggle-B",
+  "round": "round-011-reward-dispatch",
+  "verification": {
+    "design_hash": "passed",
+    "simulator_adapter_policy_scenario_hashes": "passed",
+    "environment_matches_current": "passed",
+    "smoke_development_environment_equal": "passed",
+    "raw_run_keys_exact_coverage_full_steps_actions": "passed",
+    "guarded_fallbacks": "zero",
+    "recomputed_comparison_equals_recorded_decision": true,
+    "power_coefficient_combinations_checked_against_public_cost_apis": 192,
+    "power_coefficient_max_absolute_error": 4.235164736271502e-22,
+    "gas_price_check_scope": "Published median approximation; not all actual monthly tariffs.",
+    "fresh_rollouts": false
+  },
+  "episodes": [
+    {
+      "policy": "control",
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "control",
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "control",
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "control",
+      "scenario": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "control",
+      "scenario": "building_train_4/denver_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "control",
+      "scenario": "building_train_4/singapore_3",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_1/atlanta_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_1/phoenix_5",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_2/fairbanks_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_4/denver_2",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    },
+    {
+      "policy": "reward-dispatch",
+      "scenario": "building_train_4/singapore_3",
+      "steps": 8640,
+      "action_steps_checked": 8640,
+      "guarded_fields": {}
+    }
+  ],
+  "comparison": {
+    "stage": "development",
+    "scored": true,
+    "steps": 8640,
+    "scenario_count": 6,
+    "policies": {
+      "control": {
+        "local_proxy": 0.013426497220988856,
+        "scenario_count": 6,
+        "scenario_scores": {
+          "building_train_1/atlanta_2": 0.0026969891795534683,
+          "building_train_1/fairbanks_1": 0.042412084582602566,
+          "building_train_1/phoenix_5": 0.014112973335108513,
+          "building_train_2/fairbanks_2": 0.010240592951221835,
+          "building_train_4/denver_2": 0.0046364815111520265,
+          "building_train_4/singapore_3": 0.0064598617662947316
+        },
+        "by_building": {
+          "building_train_1": {
+            "scenario_count": 3,
+            "local_proxy": 0.01974068236575485
+          },
+          "building_train_2": {
+            "scenario_count": 1,
+            "local_proxy": 0.010240592951221835
+          },
+          "building_train_4": {
+            "scenario_count": 2,
+            "local_proxy": 0.005548171638723379
+          }
+        },
+        "by_weather_station": {
+          "atlanta-hartsfield-jackson.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.0026969891795534683
+          },
+          "denver.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.0046364815111520265
+          },
+          "fairbanks.intl.ap": {
+            "scenario_count": 2,
+            "local_proxy": 0.0263263387669122
+          },
+          "phoenix-sky.harbor.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.014112973335108513
+          },
+          "singapore-changi.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.0064598617662947316
+          }
+        },
+        "total_runtime_seconds": 7694.747200199999,
+        "reward_components": {
+          "normalized_carbon_emission": 1968.5136533216973,
+          "normalized_energy_cost": 1477.259480036319,
+          "normalized_productivity_regret": -11.458315390171617
+        },
+        "reward_component_scenario_counts": {
+          "normalized_carbon_emission": 6,
+          "normalized_energy_cost": 6,
+          "normalized_productivity_regret": 6
+        },
+        "official_scorer_check": {
+          "status": "verified",
+          "scenario_count": 6,
+          "unsupported_scenarios": [],
+          "local_proxy": 0.013426497220988856,
+          "starter_score_rounded": 0.01343
+        }
+      },
+      "reward-dispatch": {
+        "local_proxy": 0.013963101488553986,
+        "scenario_count": 6,
+        "scenario_scores": {
+          "building_train_1/atlanta_2": 0.002687744485089533,
+          "building_train_1/fairbanks_1": 0.04536315402562684,
+          "building_train_1/phoenix_5": 0.014158084781202316,
+          "building_train_2/fairbanks_2": 0.01044477765831836,
+          "building_train_4/denver_2": 0.0046715186199847904,
+          "building_train_4/singapore_3": 0.006453329361102078
+        },
+        "by_building": {
+          "building_train_1": {
+            "scenario_count": 3,
+            "local_proxy": 0.020736327763972894
+          },
+          "building_train_2": {
+            "scenario_count": 1,
+            "local_proxy": 0.01044477765831836
+          },
+          "building_train_4": {
+            "scenario_count": 2,
+            "local_proxy": 0.005562423990543434
+          }
+        },
+        "by_weather_station": {
+          "atlanta-hartsfield-jackson.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.002687744485089533
+          },
+          "denver.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.0046715186199847904
+          },
+          "fairbanks.intl.ap": {
+            "scenario_count": 2,
+            "local_proxy": 0.0279039658419726
+          },
+          "phoenix-sky.harbor.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.014158084781202316
+          },
+          "singapore-changi.intl.ap": {
+            "scenario_count": 1,
+            "local_proxy": 0.006453329361102078
+          }
+        },
+        "total_runtime_seconds": 8082.232404399999,
+        "reward_components": {
+          "normalized_carbon_emission": 1934.8067600961185,
+          "normalized_energy_cost": 1442.5466119034722,
+          "normalized_productivity_regret": -80.62751004335071
+        },
+        "reward_component_scenario_counts": {
+          "normalized_carbon_emission": 6,
+          "normalized_energy_cost": 6,
+          "normalized_productivity_regret": 6
+        },
+        "control_local_proxy": 0.013426497220988856,
+        "delta_absolute": 0.0005366042675651293,
+        "improvement_relative": -0.039966065514562304,
+        "wins": 2,
+        "ties": 0,
+        "losses": 4,
+        "worst_scenarios": [
+          {
+            "scenario_id": "building_train_1/fairbanks_1",
+            "local_proxy": 0.04536315402562684,
+            "control_local_proxy": 0.042412084582602566,
+            "delta_absolute": 0.0029510694430242707
+          },
+          {
+            "scenario_id": "building_train_2/fairbanks_2",
+            "local_proxy": 0.01044477765831836,
+            "control_local_proxy": 0.010240592951221835,
+            "delta_absolute": 0.00020418470709652504
+          },
+          {
+            "scenario_id": "building_train_1/phoenix_5",
+            "local_proxy": 0.014158084781202316,
+            "control_local_proxy": 0.014112973335108513,
+            "delta_absolute": 4.511144609380298e-05
+          },
+          {
+            "scenario_id": "building_train_4/denver_2",
+            "local_proxy": 0.0046715186199847904,
+            "control_local_proxy": 0.0046364815111520265,
+            "delta_absolute": 3.50371088327639e-05
+          },
+          {
+            "scenario_id": "building_train_4/singapore_3",
+            "local_proxy": 0.006453329361102078,
+            "control_local_proxy": 0.0064598617662947316,
+            "delta_absolute": -6.532405192653801e-06
+          }
+        ],
+        "worst_scenario_regression": 0.0029510694430242707,
+        "worst_relative_group_regression": 0.05992580620603462,
+        "zero_control_group_regression": false,
+        "group_regressions": {
+          "by_building": {
+            "building_train_1": {
+              "scenario_count": 3,
+              "local_proxy": 0.020736327763972894,
+              "control_local_proxy": 0.01974068236575485,
+              "delta_absolute": 0.0009956453982180452,
+              "relative_regression": 0.050436219973086706
+            },
+            "building_train_2": {
+              "scenario_count": 1,
+              "local_proxy": 0.01044477765831836,
+              "control_local_proxy": 0.010240592951221835,
+              "delta_absolute": 0.00020418470709652504,
+              "relative_regression": 0.019938758240767997
+            },
+            "building_train_4": {
+              "scenario_count": 2,
+              "local_proxy": 0.005562423990543434,
+              "control_local_proxy": 0.005548171638723379,
+              "delta_absolute": 1.4252351820055048e-05,
+              "relative_regression": 0.0025688375825616092
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "scenario_count": 1,
+              "local_proxy": 0.002687744485089533,
+              "control_local_proxy": 0.0026969891795534683,
+              "delta_absolute": -9.244694463935409e-06,
+              "relative_regression": -0.003427783297768374
+            },
+            "denver.intl.ap": {
+              "scenario_count": 1,
+              "local_proxy": 0.0046715186199847904,
+              "control_local_proxy": 0.0046364815111520265,
+              "delta_absolute": 3.50371088327639e-05,
+              "relative_regression": 0.007556831349049902
+            },
+            "fairbanks.intl.ap": {
+              "scenario_count": 2,
+              "local_proxy": 0.0279039658419726,
+              "control_local_proxy": 0.0263263387669122,
+              "delta_absolute": 0.001577627075060397,
+              "relative_regression": 0.05992580620603462
+            },
+            "phoenix-sky.harbor.intl.ap": {
+              "scenario_count": 1,
+              "local_proxy": 0.014158084781202316,
+              "control_local_proxy": 0.014112973335108513,
+              "delta_absolute": 4.511144609380298e-05,
+              "relative_regression": 0.0031964523012014976
+            },
+            "singapore-changi.intl.ap": {
+              "scenario_count": 1,
+              "local_proxy": 0.006453329361102078,
+              "control_local_proxy": 0.0064598617662947316,
+              "delta_absolute": -6.532405192653801e-06,
+              "relative_regression": -0.0010112298728647067
+            }
+          }
+        },
+        "control_total_runtime_seconds": 7694.747200199999,
+        "control_reward_components": {
+          "normalized_carbon_emission": 1968.5136533216973,
+          "normalized_energy_cost": 1477.259480036319,
+          "normalized_productivity_regret": -11.458315390171617
+        },
+        "control_reward_component_scenario_counts": {
+          "normalized_carbon_emission": 6,
+          "normalized_energy_cost": 6,
+          "normalized_productivity_regret": 6
+        },
+        "official_scorer_check": {
+          "status": "verified",
+          "scenario_count": 6,
+          "unsupported_scenarios": [],
+          "local_proxy": 0.013963101488553986,
+          "starter_score_rounded": 0.01396
+        },
+        "eligible": false,
+        "vs_b0": "same as control"
+      }
+    }
+  },
+  "input_json_sha256": {
+    "research\\rounds\\round-011-reward-dispatch\\decision.json": "9aef30f5992056738d709b5d2b65cfc437b0cba13db6cce525f9efa5351a014b",
+    "research\\rounds\\round-011-reward-dispatch\\design.json": "f96ebed927be12292dda9f0a11532497380d59633a6c41a09683fef120f98158",
+    "research\\rounds\\round-011-reward-dispatch\\manifest.json": "49d44b63472943ae0ebdac9bf18b3f4f51e2ff9697fea8fbdc6b7a61bc495567",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_1\\atlanta_2.json": "f230caf7b6104b790485529ac4b2b6aa0be3d389c1952ce18d9b956e145de68c",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_1\\fairbanks_1.json": "154b95b46faac84d67ed33fe1669f9e48e5db83429085b8663d7c6eda4a6fb22",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_1\\phoenix_5.json": "6d982ff78311751b50884690b7f55574164510be18c497ade3f4f4b3cee9ceb6",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_2\\fairbanks_2.json": "b4a32d94d88df1e23d68575cf81834db3751fbbd2d563a1ab7747a83c6822103",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_4\\denver_2.json": "25bf415acd695c0331319fe1a3d786843871bd6590e5f3b8e58acbf34b78f625",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\control\\building_train_4\\singapore_3.json": "ebd984039d36520fed9188883ac3cf6dc658db727812632510fc1716b7ff091b",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_1\\atlanta_2.json": "9956d8c090891bdd641485a0b583db9cd111523ac25d6199b9b3601bbe0ada03",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_1\\fairbanks_1.json": "a4ab2b83db19ec37c0441e938860909c3082fb0867318e11f055ee278830b2dc",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_1\\phoenix_5.json": "e117b8ff1d5daec13772393fcbc3aa96ddee5cc00e8d7f4a283f871fd6362fc4",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_2\\fairbanks_2.json": "4509d3519231d5df3d96949d2cf1804ec00f2b09d794ab20ba7277ac5ae57d19",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_4\\denver_2.json": "f06c185150d6223cb4097b4154c18f12f0e9323602996a7026397b715ae3f129",
+    "research\\rounds\\round-011-reward-dispatch\\results\\development\\reward-dispatch\\building_train_4\\singapore_3.json": "06a2bd4397a340317bc7237169b952cf23fa39173d163c883ab517217d2b549c",
+    "research\\rounds\\round-011-reward-dispatch\\results\\smoke\\control\\building_train_1\\atlanta_2.json": "0559f7611ae4843725365495c85c259bd935c414f5d434ecb7cb27b5b09a462d",
+    "research\\rounds\\round-011-reward-dispatch\\results\\smoke\\control\\building_train_4\\denver_2.json": "95f311cded0d3ff085691c9c20e5a31c5ac2f509aaaf8c8cab9852cbac047282",
+    "research\\rounds\\round-011-reward-dispatch\\results\\smoke\\reward-dispatch\\building_train_1\\atlanta_2.json": "b4876bab4451e57578c2d5debca396e7b2e902b6c3340e9e6c417f711c9622f8",
+    "research\\rounds\\round-011-reward-dispatch\\results\\smoke\\reward-dispatch\\building_train_4\\denver_2.json": "70359848acad0c85ddc3cf215ff497acade97faf87988719873ad365cd48ee6f",
+    "research\\rounds\\round-011-reward-dispatch\\validation.json": "1ee3788d6a2f16bcdc2145dd85ed3a585bcc431e40367f615f6ff7092f1f774b"
+  },
+  "source_commit": "e56420cd10282540791a49d8eb9dcfeb651daa37",
+  "unit_test_rerun": {
+    "command": "python -X utf8 -m unittest discover -s tests",
+    "working_directory": "C:\\Users\\tuanl\\.codex\\worktrees\\reward-dispatch\\Kaggle-B",
+    "tests_run": 22,
+    "elapsed_seconds": 17.694,
+    "result": "OK",
+    "execution_note": "Original sandbox attempt encountered temporary-directory permission errors and was stopped; rerun outside sandbox passed."
+  },
+  "assessment": {
+    "verdict": "Reject reward-dispatch v1 for promotion/submission; retain B0.",
+    "scope": "Six paired development scenarios, 8640 steps per episode. No fresh simulator rollouts during review; raw records, input hashes, public scorer, formulas and tests were rechecked.",
+    "relative_proxy_regression_percent": 3.9966065514562303,
+    "gates": {
+      "minimum_relative_improvement": {
+        "required": 0.01,
+        "actual": -0.039966065514562304,
+        "passed": false
+      },
+      "maximum_relative_group_regression": {
+        "allowed": 0.05,
+        "actual": 0.05992580620603462,
+        "passed": false
+      },
+      "maximum_absolute_scenario_regression": {
+        "allowed": 0.001,
+        "actual": 0.0029510694430242707,
+        "passed": false
+      }
+    },
+    "explanation": "Across the same six cases the weighted comfort penalty increases by 41.5015168 while weighted energy and carbon penalties decrease by only 13.6839523 combined. Fairbanks-1 accounts for most regression. Lower effective comfort weighting and an approximate one-step objective are plausible mechanisms; these records alone do not isolate causal effects of each approximation.",
+    "limitations": [
+      "Confirmation remains unopened (0/10); no verified Kaggle public score.",
+      "The 192 formula checks use the documented median-gas approximation; they do not validate equality to all actual monthly tariffs or true per-zone occupancy weighting.",
+      "Recorded wall-clock runtimes were affected by concurrent workers; their ratio is not an isolated policy speed benchmark.",
+      "This change adjusts dispatch costs and does not train a new learned model.",
+      "Thermal predictor MAE and reward-dispatch control proxy are different metrics; no three-way control comparison is available."
+    ],
+    "next_steps": [
+      "Keep both negative results and provenance for the coursework report.",
+      "Prioritize broader thermal training/validation before another costly full control rollout.",
+      "If revisiting reward costs, freeze a new experiment that protects comfort during occupied periods and preheating, with one clearly isolated intervention; do not select a winner only on the two improved cases."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "repository": "https://github.com/AkaLissandra/Kaggle-B",
+  "shared_base": "exp/thermal-residual",
+  "directions": {
+    "thermal": {
+      "branch": "exp/thermal-v2",
+      "worktree": "D:/ML/Kaggle-B",
+      "experiment": "research/training/thermal-v2/design.json",
+      "output": "research/training/thermal-v1/outputs/thermal-v2",
+      "data": ".research-cache/training/thermal-v1/thermal-v2",
+      "models": ["ridge", "mlp"],
+      "status": "local collection running; one worker"
+    },
+    "reward_dispatch": {
+      "branch": "exp/reward-dispatch",
+      "worktree": "C:/Users/tuanl/.codex/worktrees/reward-dispatch/Kaggle-B",
+      "status": "completed; round-011 rejected at development",
+      "commit": "e56420cd10282540791a49d8eb9dcfeb651daa37"
+    },
+    "tree_residual": {
+      "branch": "exp/tree-residual",
+      "status": "reserved; requires a separate design before training",
+      "worktree": null
+    }
+  },
+  "baseline": "B0 remains unchanged; best_local is not updated by prediction experiments.",
+  "remote_published": false
+}

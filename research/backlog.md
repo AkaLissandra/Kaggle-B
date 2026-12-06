@@ -2,6 +2,12 @@
 
 Ưu tiên hiện tại dùng kết quả ghép cặp với B0 và các chẩn đoán development. Dùng số đo mới nhất để chọn hướng trước mỗi vòng.
 
+## Ưu tiên học máy từ 07/12/2026
+
+Pilot [thermal-v1](training/thermal-v1/REPORT.md) đã train Ridge và MLP trên 30.000 mẫu từ hai ca của building 1. Ridge giảm MAE validation 2,19%, chưa đạt ngưỡng 5%; MLP giảm MAE train 47,43% nhưng tăng MAE validation 20,28%. Không thay B0 hoặc `best_local`.
+
+Ưu tiên tiếp theo là mở rộng dữ liệu train sang nhiều building/khí hậu, kiểm tra phân phối feature và lỗi theo chế độ HVAC, rồi chốt design mới trước khi thay model hoặc hyperparameter. Dùng validation theo building và giữ tập test sinh mới ngoài việc lựa chọn. MLP chạm giới hạn 60 epoch với cảnh báo chưa hội tụ; chưa đủ bằng chứng để kết luận tăng epoch sẽ cải thiện chuyển giao. Chỉ tích hợp predictor vào dispatch sau khi có bằng chứng dự báo vững hơn. Các ý tưởng điều khiển bên dưới vẫn là backlog đối chứng, chưa bị xóa.
+
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
 | --- | --- | --- | --- | --- |
 | 1 | Kiểm tra khi nào việc nhả vùng theo tín hiệu nhiệt làm tăng phạt tiện nghi đủ lớn để bù chi phí HVAC của việc giữ mục tiêu comfort. | Bắt đầu từ ca thắng `building_train_2/denver_8` và ca thoái lui `building_train_1/fairbanks_1`. Dùng số đo tổng hợp được cấp phép theo cửa sổ quanh lúc nhả vùng để đối chiếu độ lệch tín hiệu nhiệt, phạt tiện nghi, năng lượng và phát thải. Tìm mẫu lặp lại trên các ca development khác trước khi chọn điều kiện thử. | Xác định điều kiện quan sát được có thể giữ mục tiêu comfort một cách chọn lọc. | Chẩn đoán development trước. Chỉ thử biến thể nếu thấy hiệu ứng lặp lại trên nhiều ca. |

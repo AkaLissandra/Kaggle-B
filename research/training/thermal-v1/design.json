@@ -1,0 +1,25 @@
+{
+  "id": "thermal-v1",
+  "date": "2026-12-07",
+  "stage": "prediction-pilot",
+  "hypothesis": "A model fitted to development trajectories can reduce B0 thermal prediction error on a different development building.",
+  "control": "Unchanged HeatBalanceDispatchPolicy; its online observer is the physics prediction baseline.",
+  "target": "Next received zone temperature minus the B0 prediction made before assimilating that temperature.",
+  "alignment": "Match B0's delayed observation convention: previous reading and applied[-2], before _observe updates load, noise or gain.",
+  "features": "Shared per-zone numeric thermal state and known applied action; no building ID, weather ID, seed or target temperature reading.",
+  "train": ["building_train_1/fairbanks_1", "building_train_1/singapore_8"],
+  "validation": ["building_train_4/atlanta_5"],
+  "steps_per_scenario": 1152,
+  "random_seed": 42,
+  "models": {
+    "ridge": {"alpha": 10.0},
+    "mlp": {"hidden_layer_sizes": [32, 16], "alpha": 0.001, "max_iter": 60, "batch_size": 256, "learning_rate_init": 0.001}
+  },
+  "max_training_rows": 30000,
+  "min_relative_mae_improvement": 0.05,
+  "residual_clip_kelvin": 1.0,
+  "prediction_gate": "At least 5% lower mean scenario MAE than the physics baseline; report RMSE and per-scenario regressions as well.",
+  "interpretation": "Validation is development evidence, not an untouched test. Original B0 full results already covered all shipped buildings. No leaderboard or control improvement may be inferred from this pilot.",
+  "next_gate": "Freeze a selected predictor, integrate it as a separate candidate, then use paired 8640-step control evaluation and fresh generated test buildings before promotion.",
+  "stop": "Complete one prediction pilot; retain negative results. Do not change best_local or submit to Kaggle."
+}

@@ -127,21 +127,8 @@ def execute(args):
     from . import kaggle
 
     if command == "export":
-        manifest = rounds.load_round(args.round)
-        name = "control" if manifest["baseline"] else args.candidate or manifest.get("confirmation_candidate")
-        frozen = manifest["policies"].get(name)
-        if not frozen:
-            raise ValueError("Select a measured candidate with --candidate")
-        if not manifest["baseline"]:
-            decision = read_json(rounds.location(args.round) / "decision.json")
-            if decision["status"] != "accepted" or decision["candidate"] != name:
-                raise ValueError("Export requires the accepted candidate for this round")
-        source = ROOT / frozen["path"]
-        if file_digest(source) != frozen["sha256"]:
-            raise ValueError("Frozen policy source no longer matches the measured hash")
-        output = args.output or rounds.location(args.round) / "exports" / f"{name}.ipynb"
-        result = kaggle.export_notebook(project.NOTEBOOK, source, frozen["class"], output)
-        return {**result, "path": relative(output)}, 0
+        from .release_gate import export
+        return export(args.round, args.candidate, args.output), 0
     if command == "submission-message":
         exported = kaggle.validate_export(args.notebook)
         return kaggle.submission_message(exported["policy_sha256"], args.kernel, args.version), 0

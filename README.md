@@ -1,5 +1,17 @@
 # Smart Buildings Research
 
+Từ ngày **07/12/2026**, đây là dự án chính thức của nhóm trong workspace, tại
+`D:/ML/Kaggle-B`. Hướng phát triển chính là **huấn luyện mô hình dự báo nhiệt/sai số
+của mô hình vật lý và kết hợp với bộ dispatch B0**. Kế hoạch và thiết kế thử nghiệm
+nằm trong [research/training](research/training/README.md). B0 và starter kit được
+giữ làm đối chứng. Pilot đầu tiên đã train Ridge/MLP và có
+[báo cáo kết quả](research/training/thermal-v1/REPORT.md); chưa thay `best_local`.
+
+Bản local được lấy từ `AkaLissandra/Kaggle-B`, commit
+`ab4bda9a0bcc71a29db40422287fc47e5a4f8449`. Git đã được kết nối với
+`origin = https://github.com/AkaLissandra/Kaggle-B.git`; nhánh `main` theo dõi
+`origin/main`. Các thay đổi hướng phát triển ML hiện nằm ở local, chưa commit/push.
+
 Quy trình nghiên cứu cho cuộc thi [NeurIPS Smart Buildings](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview). Mục tiêu public score **nhỏ hơn 0.00953**. Nhóm cung cấp mốc này và repo lưu nguồn `team_reported` trong [baseline.json](research/baseline.json).
 
 Sau khi thiết lập, mở Codex tại thư mục gốc và gửi **“Nghiên cứu vòng tiếp theo”**. Codex tra cứu hồ sơ, đặt giả thuyết, sửa policy, chạy đo ghép cặp và cập nhật kết luận. Hướng dẫn nằm ở [AGENTS.md](AGENTS.md) và [protocol](research/protocol.md). Chia sẻ manifest và kết quả nhỏ qua repo nội bộ để phiên Codex mới tiếp tục được.

@@ -1,0 +1,12 @@
+{
+  "stage": "exploratory-diagnostics",
+  "source": "outputs/results.json",
+  "refit_models": false,
+  "minimum_group_rows": 100,
+  "feature_range_tolerance": 0.000001,
+  "groups": ["zone", "decision_hour", "episode_day", "comfort_mode", "hvac_mode", "support"],
+  "clock": "Decision-local wall time = rollout reset_timestamp + step index * 300 seconds. This is not a reconstructed sensor acquisition timestamp.",
+  "hvac_mode": "Applied air conductance <= 1e-8 and coil <= 1e-6: idle; otherwise coil > 1e-6: coil_heating; otherwise supply-minus-zone below -0.001 K: air_cooling, above 0.001 K: air_warming; else neutral_ventilation.",
+  "support": "A row is outside the full training range if any numeric feature lies outside its training min/max, with tolerance 1e-6. This is a descriptive check, not a calibrated uncertainty estimate.",
+  "interpretation": "Existing validation is used for diagnosis and next-design selection. Associations with feature shift or HVAC mode are not causal proof. No additional training, rollout or policy promotion."
+}
