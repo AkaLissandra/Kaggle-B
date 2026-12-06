@@ -1,0 +1,164 @@
+{
+  "candidate": "longer-cold-preheat",
+  "date": "2026-12-05T19:05:34+00:00",
+  "reason": "Chưa đạt tiêu chí đã chốt ở development",
+  "round": "round-008-guarded-hvac",
+  "scores": {
+    "development": {
+      "policies": {
+        "control": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.022554536881078016,
+              "scenario_count": 2
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.0026969891795534683,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.042412084582602566,
+              "scenario_count": 1
+            }
+          },
+          "local_proxy": 0.022554536881078016,
+          "official_scorer_check": {
+            "local_proxy": 0.022554536881078016,
+            "scenario_count": 2,
+            "starter_score_rounded": 0.02255,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1344.273340810265,
+            "normalized_energy_cost": 573.4365436436565,
+            "normalized_productivity_regret": -10.334034033090575
+          },
+          "scenario_count": 2,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026969891795534683,
+            "building_train_1/fairbanks_1": 0.042412084582602566
+          },
+          "total_runtime_seconds": 1065.2715407
+        },
+        "longer-cold-preheat": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.022543771898050912,
+              "scenario_count": 2
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.0026969891795534683,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.04239055461654836,
+              "scenario_count": 1
+            }
+          },
+          "control_local_proxy": 0.022554536881078016,
+          "control_reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "control_reward_components": {
+            "normalized_carbon_emission": 1344.273340810265,
+            "normalized_energy_cost": 573.4365436436565,
+            "normalized_productivity_regret": -10.334034033090575
+          },
+          "control_total_runtime_seconds": 1065.2715407,
+          "delta_absolute": -1.0764983027104075e-05,
+          "eligible": false,
+          "group_regressions": {
+            "by_building": {
+              "building_train_1": {
+                "control_local_proxy": 0.022554536881078016,
+                "delta_absolute": -1.0764983027104075e-05,
+                "local_proxy": 0.022543771898050912,
+                "relative_regression": -0.0004772868130196585,
+                "scenario_count": 2
+              }
+            },
+            "by_weather_station": {
+              "atlanta-hartsfield-jackson.intl.ap": {
+                "control_local_proxy": 0.0026969891795534683,
+                "delta_absolute": 0.0,
+                "local_proxy": 0.0026969891795534683,
+                "relative_regression": 0.0,
+                "scenario_count": 1
+              },
+              "fairbanks.intl.ap": {
+                "control_local_proxy": 0.042412084582602566,
+                "delta_absolute": -2.152996605420815e-05,
+                "local_proxy": 0.04239055461654836,
+                "relative_regression": -0.0005076375345870111,
+                "scenario_count": 1
+              }
+            }
+          },
+          "improvement_relative": 0.0004772868130196585,
+          "local_proxy": 0.022543771898050912,
+          "losses": 0,
+          "official_scorer_check": {
+            "local_proxy": 0.022543771898050912,
+            "scenario_count": 2,
+            "starter_score_rounded": 0.02254,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1347.5348232140532,
+            "normalized_energy_cost": 574.487414617608,
+            "normalized_productivity_regret": -8.586551445921941
+          },
+          "scenario_count": 2,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026969891795534683,
+            "building_train_1/fairbanks_1": 0.04239055461654836
+          },
+          "ties": 1,
+          "total_runtime_seconds": 1878.1371121000002,
+          "vs_b0": "same as control",
+          "wins": 1,
+          "worst_relative_group_regression": 0.0,
+          "worst_scenario_regression": 0.0,
+          "worst_scenarios": [
+            {
+              "control_local_proxy": 0.0026969891795534683,
+              "delta_absolute": 0.0,
+              "local_proxy": 0.0026969891795534683,
+              "scenario_id": "building_train_1/atlanta_2"
+            },
+            {
+              "control_local_proxy": 0.042412084582602566,
+              "delta_absolute": -2.152996605420815e-05,
+              "local_proxy": 0.04239055461654836,
+              "scenario_id": "building_train_1/fairbanks_1"
+            }
+          ],
+          "zero_control_group_regression": false
+        }
+      },
+      "scenario_count": 2,
+      "scored": true,
+      "stage": "development",
+      "steps": 8640
+    }
+  },
+  "status": "rejected"
+}

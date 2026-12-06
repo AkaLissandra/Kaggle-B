@@ -1,0 +1,363 @@
+{
+  "activation": {
+    "longer-cold-preheat": {
+      "building_train_1/atlanta_2": 0,
+      "building_train_1/fairbanks_1": 89
+    },
+    "mild-weather-water-reset": {
+      "building_train_1/atlanta_2": 5876,
+      "building_train_1/fairbanks_1": 0
+    }
+  },
+  "development": {
+    "policies": {
+      "control": {
+        "by_building": {
+          "building_train_1": {
+            "local_proxy": 0.022554536881078016,
+            "scenario_count": 2
+          }
+        },
+        "by_weather_station": {
+          "atlanta-hartsfield-jackson.intl.ap": {
+            "local_proxy": 0.0026969891795534683,
+            "scenario_count": 1
+          },
+          "fairbanks.intl.ap": {
+            "local_proxy": 0.042412084582602566,
+            "scenario_count": 1
+          }
+        },
+        "local_proxy": 0.022554536881078016,
+        "official_scorer_check": {
+          "local_proxy": 0.022554536881078016,
+          "scenario_count": 2,
+          "starter_score_rounded": 0.02255,
+          "status": "verified",
+          "unsupported_scenarios": []
+        },
+        "reward_component_scenario_counts": {
+          "normalized_carbon_emission": 2,
+          "normalized_energy_cost": 2,
+          "normalized_productivity_regret": 2
+        },
+        "reward_components": {
+          "normalized_carbon_emission": 1344.273340810265,
+          "normalized_energy_cost": 573.4365436436565,
+          "normalized_productivity_regret": -10.334034033090575
+        },
+        "scenario_count": 2,
+        "scenario_scores": {
+          "building_train_1/atlanta_2": 0.0026969891795534683,
+          "building_train_1/fairbanks_1": 0.042412084582602566
+        },
+        "total_runtime_seconds": 1065.2715407
+      },
+      "longer-cold-preheat": {
+        "by_building": {
+          "building_train_1": {
+            "local_proxy": 0.022543771898050912,
+            "scenario_count": 2
+          }
+        },
+        "by_weather_station": {
+          "atlanta-hartsfield-jackson.intl.ap": {
+            "local_proxy": 0.0026969891795534683,
+            "scenario_count": 1
+          },
+          "fairbanks.intl.ap": {
+            "local_proxy": 0.04239055461654836,
+            "scenario_count": 1
+          }
+        },
+        "control_local_proxy": 0.022554536881078016,
+        "control_reward_component_scenario_counts": {
+          "normalized_carbon_emission": 2,
+          "normalized_energy_cost": 2,
+          "normalized_productivity_regret": 2
+        },
+        "control_reward_components": {
+          "normalized_carbon_emission": 1344.273340810265,
+          "normalized_energy_cost": 573.4365436436565,
+          "normalized_productivity_regret": -10.334034033090575
+        },
+        "control_total_runtime_seconds": 1065.2715407,
+        "delta_absolute": -1.0764983027104075e-05,
+        "eligible": false,
+        "group_regressions": {
+          "by_building": {
+            "building_train_1": {
+              "control_local_proxy": 0.022554536881078016,
+              "delta_absolute": -1.0764983027104075e-05,
+              "local_proxy": 0.022543771898050912,
+              "relative_regression": -0.0004772868130196585,
+              "scenario_count": 2
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "control_local_proxy": 0.0026969891795534683,
+              "delta_absolute": 0.0,
+              "local_proxy": 0.0026969891795534683,
+              "relative_regression": 0.0,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "control_local_proxy": 0.042412084582602566,
+              "delta_absolute": -2.152996605420815e-05,
+              "local_proxy": 0.04239055461654836,
+              "relative_regression": -0.0005076375345870111,
+              "scenario_count": 1
+            }
+          }
+        },
+        "improvement_relative": 0.0004772868130196585,
+        "local_proxy": 0.022543771898050912,
+        "losses": 0,
+        "official_scorer_check": {
+          "local_proxy": 0.022543771898050912,
+          "scenario_count": 2,
+          "starter_score_rounded": 0.02254,
+          "status": "verified",
+          "unsupported_scenarios": []
+        },
+        "reward_component_scenario_counts": {
+          "normalized_carbon_emission": 2,
+          "normalized_energy_cost": 2,
+          "normalized_productivity_regret": 2
+        },
+        "reward_components": {
+          "normalized_carbon_emission": 1347.5348232140532,
+          "normalized_energy_cost": 574.487414617608,
+          "normalized_productivity_regret": -8.586551445921941
+        },
+        "scenario_count": 2,
+        "scenario_scores": {
+          "building_train_1/atlanta_2": 0.0026969891795534683,
+          "building_train_1/fairbanks_1": 0.04239055461654836
+        },
+        "ties": 1,
+        "total_runtime_seconds": 1878.1371121000002,
+        "vs_b0": "same as control",
+        "wins": 1,
+        "worst_relative_group_regression": 0.0,
+        "worst_scenario_regression": 0.0,
+        "worst_scenarios": [
+          {
+            "control_local_proxy": 0.0026969891795534683,
+            "delta_absolute": 0.0,
+            "local_proxy": 0.0026969891795534683,
+            "scenario_id": "building_train_1/atlanta_2"
+          },
+          {
+            "control_local_proxy": 0.042412084582602566,
+            "delta_absolute": -2.152996605420815e-05,
+            "local_proxy": 0.04239055461654836,
+            "scenario_id": "building_train_1/fairbanks_1"
+          }
+        ],
+        "zero_control_group_regression": false
+      },
+      "mild-weather-water-reset": {
+        "by_building": {
+          "building_train_1": {
+            "local_proxy": 0.022550754976095242,
+            "scenario_count": 2
+          }
+        },
+        "by_weather_station": {
+          "atlanta-hartsfield-jackson.intl.ap": {
+            "local_proxy": 0.0026894253695879207,
+            "scenario_count": 1
+          },
+          "fairbanks.intl.ap": {
+            "local_proxy": 0.042412084582602566,
+            "scenario_count": 1
+          }
+        },
+        "control_local_proxy": 0.022554536881078016,
+        "control_reward_component_scenario_counts": {
+          "normalized_carbon_emission": 2,
+          "normalized_energy_cost": 2,
+          "normalized_productivity_regret": 2
+        },
+        "control_reward_components": {
+          "normalized_carbon_emission": 1344.273340810265,
+          "normalized_energy_cost": 573.4365436436565,
+          "normalized_productivity_regret": -10.334034033090575
+        },
+        "control_total_runtime_seconds": 1065.2715407,
+        "delta_absolute": -3.781904982774059e-06,
+        "eligible": false,
+        "group_regressions": {
+          "by_building": {
+            "building_train_1": {
+              "control_local_proxy": 0.022554536881078016,
+              "delta_absolute": -3.781904982774059e-06,
+              "local_proxy": 0.022550754976095242,
+              "relative_regression": -0.00016767823709769292,
+              "scenario_count": 2
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "control_local_proxy": 0.0026969891795534683,
+              "delta_absolute": -7.563809965547685e-06,
+              "local_proxy": 0.0026894253695879207,
+              "relative_regression": -0.0028045384916227213,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "control_local_proxy": 0.042412084582602566,
+              "delta_absolute": 0.0,
+              "local_proxy": 0.042412084582602566,
+              "relative_regression": 0.0,
+              "scenario_count": 1
+            }
+          }
+        },
+        "improvement_relative": 0.00016767823709769292,
+        "local_proxy": 0.022550754976095242,
+        "losses": 0,
+        "official_scorer_check": {
+          "local_proxy": 0.022550754976095242,
+          "scenario_count": 2,
+          "starter_score_rounded": 0.02255,
+          "status": "verified",
+          "unsupported_scenarios": []
+        },
+        "reward_component_scenario_counts": {
+          "normalized_carbon_emission": 2,
+          "normalized_energy_cost": 2,
+          "normalized_productivity_regret": 2
+        },
+        "reward_components": {
+          "normalized_carbon_emission": 1344.0104209795882,
+          "normalized_energy_cost": 573.3724097100194,
+          "normalized_productivity_regret": -10.334133099842802
+        },
+        "scenario_count": 2,
+        "scenario_scores": {
+          "building_train_1/atlanta_2": 0.0026894253695879207,
+          "building_train_1/fairbanks_1": 0.042412084582602566
+        },
+        "ties": 1,
+        "total_runtime_seconds": 1884.3030301999988,
+        "vs_b0": "same as control",
+        "wins": 1,
+        "worst_relative_group_regression": 0.0,
+        "worst_scenario_regression": 0.0,
+        "worst_scenarios": [
+          {
+            "control_local_proxy": 0.042412084582602566,
+            "delta_absolute": 0.0,
+            "local_proxy": 0.042412084582602566,
+            "scenario_id": "building_train_1/fairbanks_1"
+          },
+          {
+            "control_local_proxy": 0.0026969891795534683,
+            "delta_absolute": -7.563809965547685e-06,
+            "local_proxy": 0.0026894253695879207,
+            "scenario_id": "building_train_1/atlanta_2"
+          }
+        ],
+        "zero_control_group_regression": false
+      }
+    },
+    "scenario_count": 2,
+    "scored": true,
+    "stage": "development",
+    "steps": 8640
+  },
+  "manual_submission_order": [
+    "longer-cold-preheat",
+    "mild-weather-water-reset"
+  ],
+  "notebooks": {
+    "longer-cold-preheat": {
+      "competition": "neurips-2026-smart-buildings",
+      "competition_id": 157303,
+      "gateway_execution": "unverified",
+      "internet_enabled": false,
+      "kaggle_runtime_seconds": null,
+      "notebook": "longer-cold-preheat.ipynb",
+      "notebook_sha256": "d0bf92d5e43316cd6f55a11fadd9b4eebb3eae28eb72b6b58ada7d2562d7f13f",
+      "output_file": null,
+      "policy_class": "LongerColdPreheatPolicy",
+      "policy_sha256": "90aec30185b98b9d5bee652d06c39900ce6f6f05755f46890f90b2112e35a717",
+      "runtime_limit_hours": 9,
+      "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+    },
+    "mild-weather-water-reset": {
+      "competition": "neurips-2026-smart-buildings",
+      "competition_id": 157303,
+      "gateway_execution": "unverified",
+      "internet_enabled": false,
+      "kaggle_runtime_seconds": null,
+      "notebook": "mild-weather-water-reset.ipynb",
+      "notebook_sha256": "0524ab9860bacb4f27411b494a6f0619ee821bd50a0208732b1beb05245500e7",
+      "output_file": null,
+      "policy_class": "MildWeatherWaterResetPolicy",
+      "policy_sha256": "ddfca6c8071e3175d22d7c3e79397d29fc1257a408f8a67782f79baab3e9c400",
+      "runtime_limit_hours": 9,
+      "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+    }
+  },
+  "public_score": null,
+  "smoke": {
+    "policies": {
+      "control": {
+        "building_train_1/atlanta_2": {
+          "action_contract_passed": true,
+          "action_steps_checked": 288,
+          "runtime_seconds": 25.196999499999947,
+          "topology": {
+            "continuous_actions": 92,
+            "discrete_actions": 5,
+            "num_ahus": 4,
+            "num_floors": 3,
+            "num_zones": 39
+          },
+          "total_reward": -0.024215917044784874,
+          "total_steps": 288
+        }
+      },
+      "longer-cold-preheat": {
+        "building_train_1/atlanta_2": {
+          "action_contract_passed": true,
+          "action_steps_checked": 288,
+          "runtime_seconds": 30.64201469999989,
+          "topology": {
+            "continuous_actions": 92,
+            "discrete_actions": 5,
+            "num_ahus": 4,
+            "num_floors": 3,
+            "num_zones": 39
+          },
+          "total_reward": -0.024215917044784874,
+          "total_steps": 288
+        }
+      },
+      "mild-weather-water-reset": {
+        "building_train_1/atlanta_2": {
+          "action_contract_passed": true,
+          "action_steps_checked": 288,
+          "runtime_seconds": 30.828848299999663,
+          "topology": {
+            "continuous_actions": 92,
+            "discrete_actions": 5,
+            "num_ahus": 4,
+            "num_floors": 3,
+            "num_zones": 39
+          },
+          "total_reward": -0.002494662709068507,
+          "total_steps": 288
+        }
+      }
+    },
+    "scenario_count": 1,
+    "scored": false,
+    "stage": "smoke",
+    "steps": 288
+  }
+}

@@ -72,3 +72,29 @@ Ngưỡng mới bác 855/6.745 sự kiện đã qua các điều kiện B0 trên
 Local proxy của cả hai policy là **0.006535843584** (chênh lệch **0%**). Cả 20 ca trùng reward tổng và các thành phần tiện nghi, chi phí năng lượng, phát thải. Mức thoái lui lớn nhất theo ca và theo nhóm đều bằng 0. Scorer starter kit xác nhận đủ 20 ca cho mỗi policy. Quyết định `rejected` ở development vì trượt ngưỡng cải thiện 1%. B0 tiếp tục là `best_local`. Confirmation chưa mở (0/10), ứng viên chưa có public score và sổ Kaggle không có submission chờ. [Quyết định](rounds/round-004-water-temperature-observer/decision.json) · [Báo cáo](rounds/round-004-water-temperature-observer/report.md)
 
 Design đã suy ra sai rằng cảm biến bị thiếu từ nội dung `config.gin`. Môi trường đưa trường `hws_supply_water_temperature_sensor` vào observation từ danh sách trường của thiết bị. Ứng viên dùng số đo trực tiếp ở cả **172.800/172.800 bước development** và cả 576 bước smoke. Nhánh ước tính có 0 lần kích hoạt, nên phép đo này xác định mức tác động trên interface hiện tại. Độ chính xác khi thực sự thiếu cảm biến vẫn chưa được đo trong mô phỏng. [Chẩn đoán](rounds/round-004-water-temperature-observer/validation.json)
+
+## Vòng 5 · Tính điện bơm và điều chỉnh nhiệt độ nước theo tải
+
+Hai ứng viên cho yêu cầu nộp thủ công được so sánh với B0 trên **6 scenario thuộc 5 trạm thời tiết**, mỗi episode đủ 8.640 bước. Tập chọn có hai ca Fairbanks để kiểm tra tải sưởi. Mọi action qua kiểm tra giao diện, không có bước dùng action dự phòng do lỗi. Scorer starter kit đối chiếu đủ 6 ca cho mỗi policy. B0 đạt **0.012044568547** trên tập này. [Design](rounds/round-005-manual-hydronics/design.json) · [Kết quả](rounds/round-005-manual-hydronics/validation.json)
+
+`pump-aware-dispatch` thêm điện bơm dự báo vào hàm chọn điểm vận hành AHU. Local proxy **0.012044643094** (+0,00062%), thắng 1 ca, hòa 4 và thua 1. `demand-water-reset` thêm điều chỉnh nhiệt độ nước theo tải gần đây. Local proxy **0.012047945018** (+0,02803%), thắng 1 ca, hòa 2 và thua 3. Ứng viên thứ hai giảm 1,16% ở Atlanta nhưng tăng 0,78% ở Denver. Ở Denver, tổng reward lúc 05:00–05:59 giảm 1,1636 điểm, trong khi tổng reward ở 11:00 và 12:00 tăng 0,7059 điểm. Tổng phạt tiện nghi tăng ở cả hai ứng viên khi cộng trên 6 ca. [Kết quả từng scenario](rounds/round-005-manual-hydronics/results/development)
+
+Quyết định `rejected` ở development. Cả hai bản xuất được kiểm tra hash và cấu hình offline. Confirmation chưa mở (0/10) và chưa có public score cho hai ứng viên. [Quyết định](rounds/round-005-manual-hydronics/decision.json) · [Manifest](rounds/round-005-manual-hydronics/manifest.json)
+
+## Vòng 6 · Giới hạn nhiệt nước khi tải sưởi thấp
+
+`low-load-water-hold` chỉ giới hạn setpoint nước ở 315 K sau 90 phút đầu giờ tiện nghi, khi ngoài trời từ 283,15 K và áp suất bơm dự báo ở 315 K không quá 1 bar trong bốn bước liên tiếp. Hai cặp smoke đủ 288 bước. Cả hai cặp development đủ 8.640 bước, không có action dự phòng do lỗi, và scorer starter kit đối chiếu đủ hai ca. Đây là hai ca đã dùng chẩn đoán ở vòng 5. [Design](rounds/round-006-water-hold/design.json) · [Kết quả](rounds/round-006-water-hold/validation.json)
+
+B0 đạt **0.003666735345** và ứng viên đạt **0.003666876075** (+0,00384%). Atlanta giảm 0,0133% với 583 bước hạ setpoint. Denver tăng 0,0138% với 1.171 bước hạ setpoint. Quyết định `rejected`. Confirmation chưa mở (0/10) và chưa có public score. [Quyết định](rounds/round-006-water-hold/decision.json)
+
+## Vòng 7 · Rút ngắn sưởi đón giờ làm
+
+`shorter-morning-preheat` giới hạn thời gian chuẩn bị ở 2,5 giờ khi sưởi chi phối. Hai cặp Fairbanks đủ 288 bước smoke và 8.640 bước development mỗi policy. B0 đạt **0.026326338767** và ứng viên đạt **0.026314317780** (giảm 0,04566%). `fairbanks_1` tăng 0,16664% với 119 bước hoãn sưởi, còn `fairbanks_2` giảm 0,92492% với 150 bước hoãn sưởi. Worker riêng ghi kết quả `fairbanks_2` theo fingerprint đã đóng băng. Lệnh `resume` xác nhận và dùng lại đủ bốn kết quả ghép cặp. Scorer starter kit đối chiếu cả hai ca. Quyết định `rejected` vì dưới ngưỡng 1%. Confirmation chưa mở (0/10) và chưa có public score. [Design](rounds/round-007-morning-preheat/design.json) · [Kết quả](rounds/round-007-morning-preheat/validation.json) · [Quyết định](rounds/round-007-morning-preheat/decision.json)
+
+## Vòng 8 · Nới giới hạn sưởi khi tải lạnh hoặc điều chỉnh nước khi trời ôn hòa
+
+Cả hai ứng viên qua smoke Atlanta ở 288 bước và development ghép cặp với B0 trên **hai scenario** Atlanta và Fairbanks, đủ 8.640 bước mỗi policy. Mọi action qua kiểm tra giao diện, không có bước dùng action dự phòng do lỗi. Scorer starter kit đối chiếu đủ hai ca. B0 đạt **0.022554536881** trên tập chọn theo chẩn đoán của các vòng trước. [Design](rounds/round-008-guarded-hvac/design.json) · [Kết quả](rounds/round-008-guarded-hvac/validation.json)
+
+`longer-cold-preheat` cho phép thêm tối đa 30 phút khi sưởi chi phối và bộ điều khiển thích nghi yêu cầu thời gian chuẩn bị dài hơn. Proxy đạt **0.022543771898** (giảm **0,04773%**), với Atlanta hòa và Fairbanks giảm 0,05076% sau 89 bước mở rộng thời gian sưởi. `mild-weather-water-reset` điều chỉnh nhiệt độ nước khi nhiệt độ ngoài trời lọc theo thời gian đạt 286,15 K và tải bơm dưới ngưỡng. Proxy đạt **0.022550754976** (giảm **0,01677%**), với Fairbanks hòa và Atlanta giảm 0,28045% sau 5.876 bước dùng quy tắc điều chỉnh. [Kết quả từng scenario](rounds/round-008-guarded-hvac/results/development)
+
+Cả hai dưới ngưỡng 1% để mở confirmation. Quyết định của vòng là `rejected` cho việc nghiệm thu nội bộ. Hai notebook thủ công được xuất từ đúng hash đã đo và kiểm tra cấu hình offline. Ưu tiên thử `longer-cold-preheat` theo proxy trên cặp này. Confirmation chưa mở (0/10), và hai notebook chưa chạy gateway Kaggle hay có public score. [Quyết định](rounds/round-008-guarded-hvac/decision.json) · [Báo cáo xác minh notebook](rounds/round-008-guarded-hvac/validation.json)

@@ -1,0 +1,57 @@
+{
+  "candidates": {
+    "low-load-water-hold": {
+      "class": "LowLoadWaterHoldPolicy",
+      "path": "research/policies/low_load_water_hold.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "water_hold_pilot",
+  "hypothesis": "Holding a 315 K water target only during sustained light reheat in mild daytime conditions reduces boiler charging versus B0.",
+  "intervention": "Keep B0 dispatch. Allow a lower water setpoint during comfort mode after the first 90 minutes, when outdoor air is at least 283.15 K and the predicted head at 315 K stays below 1 bar over four consecutive steps.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Demand water reset reduced cost in Atlanta but increased cost around 05:00 in Denver. A restricted reset preserves B0 during morning recovery and whenever the estimated pump head at the lower water temperature is material.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "water_hold_pilot": [
+        "building_train_1/atlanta_2",
+        "building_train_4/denver_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run both pilot cases as paired smoke and full episodes. This follow-up checks manual submission suitability on two scenarios already used diagnostically. No promotion or automatic submission from that comparison."
+}

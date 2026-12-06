@@ -8,6 +8,14 @@
 
 ## Hướng đã thử
 
+**Đổi giới hạn thời gian sưởi đón giờ làm.** Vòng 7 rút giới hạn từ 3 xuống 2,5 giờ. Hai ca Fairbanks cho kết quả trái chiều, proxy trung bình giảm 0,04566%. Vòng 8 cho phép nới giới hạn lên 3,5 giờ nếu bộ điều khiển thích nghi yêu cầu. Fairbanks-1 giảm 0,05076%, Atlanta hòa. Cần đo trên nhiều ca lạnh trước khi đề xuất đổi B0. [Vòng 7](rounds/round-007-morning-preheat/validation.json) · [Vòng 8](rounds/round-008-guarded-hvac/validation.json)
+
+**Điều chỉnh nhiệt độ nước theo tải khi trời ôn hòa.** Vòng 8 dùng ngưỡng nhiệt ngoài trời lọc 286,15 K và giới hạn tải bơm. Atlanta cải thiện 0,28045%, Fairbanks hòa vì không kích hoạt. Cần kiểm tra nhiều cửa sổ ôn hòa, đặc biệt các ca có sưởi buổi sáng, trước khi dùng cho đối chứng. [Vòng 8](rounds/round-008-guarded-hvac/validation.json)
+
+**Hạ nhiệt nước có điều kiện sau giờ phục hồi.** Vòng 6 giới hạn setpoint ở 315 K khi thời tiết ôn hòa và tải bơm dự báo thấp. Trên hai ca Atlanta và Denver đã dùng chẩn đoán, proxy trung bình tăng 0,00384%. Chỉ thử lại khi phân tích được phần điện bơm và nhiệt nạp bồn theo cửa sổ có tải nhẹ. [Vòng 6](rounds/round-006-water-hold/validation.json)
+
+**Tính điện bơm trong dispatch và điều chỉnh nhiệt độ nước theo tải.** Vòng 5 đo 6 ca thuộc 5 trạm thời tiết. Proxy tăng 0,00062% khi thêm chi phí bơm và tăng 0,02803% khi thêm cả nhiệt độ nước động. Nhiệt độ động thắng ở Atlanta nhưng thoái lui nhiều nhất ở Denver, trong đó phần lớn mức giảm reward theo giờ tập trung lúc 05:00–05:59. Vòng 6 kiểm tra quy tắc giới hạn hạ nhiệt nước trong tải nhẹ, sau giai đoạn phục hồi đầu giờ. [Vòng 5](rounds/round-005-manual-hydronics/validation.json) · [Design vòng 6](rounds/round-006-water-hold/design.json)
+
 **Ước tính nhiệt độ nước nóng khi thiếu cảm biến.** Vòng 4 bác ứng viên sau 20 cặp development với 6 worker. Cả 20 ca hòa và local proxy chênh 0%. Metadata lúc chạy cung cấp số đo trực tiếp ở cả 172.800 bước development, nên nhánh ước tính không kích hoạt. Chỉ thử lại trên một tập hợp lệ có ca thực sự thiếu cảm biến, sau khi kiểm tra các trường observation tại interface lúc chạy và xác nhận nhánh ước tính được sử dụng trong smoke. [Báo cáo](rounds/round-004-water-temperature-observer/report.md) · [Chẩn đoán](rounds/round-004-water-temperature-observer/validation.json)
 
 **Siết ngưỡng gán lượt rời đi theo vùng.** Vòng 3 bác ngưỡng cố định 0,25 người sau 20 cặp development. Local proxy tăng 0,06976% và ứng viên thua 19/20 ca. Số lượt vùng-bước nhả comfort giảm 15,59%. Phạt tiện nghi giảm khi cộng trên 20 ca, với phần giảm tập trung ở một ca Denver, trong khi chi phí năng lượng và phát thải tăng. Chỉ thử lại biến thể ngưỡng khi có bằng chứng về điều kiện quan sát được giúp nhận ra các ca có lợi trên nhiều tòa nhà. [Báo cáo](rounds/round-003-occupancy-confidence/report.md) · [Chẩn đoán](rounds/round-003-occupancy-confidence/validation.json)

@@ -1,0 +1,69 @@
+{
+  "candidates": {
+    "demand-water-reset": {
+      "class": "DemandWaterResetPolicy",
+      "path": "research/policies/demand_water_reset.py"
+    },
+    "pump-aware-dispatch": {
+      "class": "PumpAwareDispatchPolicy",
+      "path": "research/policies/pump_aware_dispatch.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "manual_notebook_screen",
+  "hypothesis": "Charging for hydronic pump power in AHU dispatch reduces the full-episode local proxy against B0. Resetting water temperature by recent reheat demand may reduce it further.",
+  "intervention": "Compare pump-aware AHU dispatch and the same dispatch with demand-based water temperature reset. Use a six-case development screen spanning all five weather stations, including two Fairbanks loads, before ranking two offline notebooks for manual submission.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Pump electricity grows with both head and flow. B0 ranks air-side commands without this electricity and uses two fixed active water temperatures. Both interventions use public plant equations and observations available at decision time.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "manual_notebook_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_2/phoenix_6",
+        "building_train_4/denver_2",
+        "building_train_5/singapore_4"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_4/denver_2",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Complete the paired 288-step smoke and six paired 8640-step development episodes per candidate. Confirmation of at most one eligible candidate is required for promotion, and the two requested manual notebooks are experimental. No automatic submission."
+}

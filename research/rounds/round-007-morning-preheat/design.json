@@ -1,0 +1,57 @@
+{
+  "candidates": {
+    "shorter-morning-preheat": {
+      "class": "ShorterMorningPreheatPolicy",
+      "path": "research/policies/shorter_morning_preheat.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "morning_heat_pilot",
+  "hypothesis": "Cap cold morning preheating at 2.5 hours to reduce occupied-day energy cost without spending the full 3 hour B0 horizon.",
+  "intervention": "Shorten only the heating-dominated recovery lead from 3.0 hours to 2.5 hours. Preserve B0 for cooling recovery and all occupied control. Evaluate the two Fairbanks development cases already used for diagnosis.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "B0's Fairbanks-1 pre-occupancy hours use approximately 86 reward points in energy and carbon, while cumulative comfort penalty is much smaller. This trial changes only runs where the baseline saturates its three-hour heating lead.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "morning_heat_pilot": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2"
+    ],
+    "smoke": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2"
+    ]
+  },
+  "stop": "Evaluate two paired smoke and complete episodes. Rank any manual notebook using the paired case outcomes. Leave promotion to a broader assessment."
+}

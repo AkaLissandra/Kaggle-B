@@ -1,0 +1,164 @@
+{
+  "candidate": "shorter-morning-preheat",
+  "date": "2026-12-05T19:05:27+00:00",
+  "reason": "Chưa đạt tiêu chí đã chốt ở development",
+  "round": "round-007-morning-preheat",
+  "scores": {
+    "development": {
+      "policies": {
+        "control": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.042412084582602566,
+              "scenario_count": 1
+            },
+            "building_train_2": {
+              "local_proxy": 0.010240592951221835,
+              "scenario_count": 1
+            }
+          },
+          "by_weather_station": {
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.0263263387669122,
+              "scenario_count": 2
+            }
+          },
+          "local_proxy": 0.0263263387669122,
+          "official_scorer_check": {
+            "local_proxy": 0.0263263387669122,
+            "scenario_count": 2,
+            "starter_score_rounded": 0.02633,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1598.7351241146243,
+            "normalized_energy_cost": 643.1061812823064,
+            "normalized_productivity_regret": -10.918121327376081
+          },
+          "scenario_count": 2,
+          "scenario_scores": {
+            "building_train_1/fairbanks_1": 0.042412084582602566,
+            "building_train_2/fairbanks_2": 0.010240592951221835
+          },
+          "total_runtime_seconds": 1900.2825791
+        },
+        "shorter-morning-preheat": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.042482760320182125,
+              "scenario_count": 1
+            },
+            "building_train_2": {
+              "local_proxy": 0.010145875239771208,
+              "scenario_count": 1
+            }
+          },
+          "by_weather_station": {
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.026314317779976667,
+              "scenario_count": 2
+            }
+          },
+          "control_local_proxy": 0.0263263387669122,
+          "control_reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "control_reward_components": {
+            "normalized_carbon_emission": 1598.7351241146243,
+            "normalized_energy_cost": 643.1061812823064,
+            "normalized_productivity_regret": -10.918121327376081
+          },
+          "control_total_runtime_seconds": 1900.2825791,
+          "delta_absolute": -1.2020986935534772e-05,
+          "eligible": false,
+          "group_regressions": {
+            "by_building": {
+              "building_train_1": {
+                "control_local_proxy": 0.042412084582602566,
+                "delta_absolute": 7.067573757955914e-05,
+                "local_proxy": 0.042482760320182125,
+                "relative_regression": 0.0016664056547824183,
+                "scenario_count": 1
+              },
+              "building_train_2": {
+                "control_local_proxy": 0.010240592951221835,
+                "delta_absolute": -9.471771145062695e-05,
+                "local_proxy": 0.010145875239771208,
+                "relative_regression": -0.00924924092792165,
+                "scenario_count": 1
+              }
+            },
+            "by_weather_station": {
+              "fairbanks.intl.ap": {
+                "control_local_proxy": 0.0263263387669122,
+                "delta_absolute": -1.2020986935534772e-05,
+                "local_proxy": 0.026314317779976667,
+                "relative_regression": -0.0004566144590771254,
+                "scenario_count": 2
+              }
+            }
+          },
+          "improvement_relative": 0.0004566144590771254,
+          "local_proxy": 0.026314317779976667,
+          "losses": 1,
+          "official_scorer_check": {
+            "local_proxy": 0.026314317779976667,
+            "scenario_count": 2,
+            "starter_score_rounded": 0.02631,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 2,
+            "normalized_energy_cost": 2,
+            "normalized_productivity_regret": 2
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1591.3117586477747,
+            "normalized_energy_cost": 640.9213378576424,
+            "normalized_productivity_regret": -13.774652636266069
+          },
+          "scenario_count": 2,
+          "scenario_scores": {
+            "building_train_1/fairbanks_1": 0.042482760320182125,
+            "building_train_2/fairbanks_2": 0.010145875239771208
+          },
+          "ties": 0,
+          "total_runtime_seconds": 2475.1629682000003,
+          "vs_b0": "same as control",
+          "wins": 1,
+          "worst_relative_group_regression": 0.0016664056547824183,
+          "worst_scenario_regression": 7.067573757955914e-05,
+          "worst_scenarios": [
+            {
+              "control_local_proxy": 0.042412084582602566,
+              "delta_absolute": 7.067573757955914e-05,
+              "local_proxy": 0.042482760320182125,
+              "scenario_id": "building_train_1/fairbanks_1"
+            },
+            {
+              "control_local_proxy": 0.010240592951221835,
+              "delta_absolute": -9.471771145062695e-05,
+              "local_proxy": 0.010145875239771208,
+              "scenario_id": "building_train_2/fairbanks_2"
+            }
+          ],
+          "zero_control_group_regression": false
+        }
+      },
+      "scenario_count": 2,
+      "scored": true,
+      "stage": "development",
+      "steps": 8640
+    }
+  },
+  "status": "rejected"
+}
