@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "supply-refinement": {
+      "class": "SupplyRefinementPolicy",
+      "path": "research/policies/supply_refinement.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "design_basis": "Round 010 found at most 0.001405 K of mixed-air error at economizer selections in a 1,152-step sample and changed 32 of 117,358 active AHU decisions. Its V1 reference reported no extra economizer selections at Singapore, the only V1 regression versus B0. Test residual cooling at regular grid winners on the same six predeclared scenarios instead of retuning the existing economizer points. The six cover five stations and three buildings, and the B0 gates are carried forward unchanged. This intervention is a single fixed-airflow refinement; diagnostics distinguish heating and cooling cost contributions but no additional ablation is planned.",
+  "development_reference": {
+    "candidate": "flow-matched-dispatch",
+    "round": "round-009-flow-matched-dispatch",
+    "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22",
+    "stage": "development"
+  },
+  "development_split": "supply_refinement_screen",
+  "diagnostics": "On the candidate trajectory, tally regular winners with modeled positive mechanical cooling, feasible refined commands, selected refinements, original modeled chiller load, and same-state fan, mechanical cooling, reheat and worst per-zone comfort changes. Compare realized local proxy and reward components on complete paired episodes. Same-state modeled deltas measure opportunity, with realized results controlling the decision.",
+  "hypothesis": "A continuous supply-temperature refinement of regular V1 cooling commands reduces paired local proxy versus V1 and by at least 1% versus B0 without exceeding the registered regression limits.",
+  "intervention": "Keep V1 dispatch and refine only active regular grid winners with positive mechanical cooling. Hold pressure and zone airflow fixed. Raise supply up to the lowest zone limit, preserving each zone's predicted upper-band shortfall, and cap it at the warmest attainable mixture and the existing 305 K setpoint bound. Compare V1 recirculation, full outdoor air when feasible, and the recirculation that reaches the target without mechanical cooling when feasible. Recompute thermal state, coil duty, fan, chiller and V1 cost for the refined command. Use it only when modeled per-zone upper and lower shortfalls do not increase beyond 1e-9 K and total modeled cost falls by more than 1e-9 W.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "V1 searches discrete supply temperatures. A regular grid winner can use mechanical cooling even when its airflow would keep every zone within the predicted cooling limit at a warmer supply temperature. Raising supply can reduce mechanical cooling and terminal reheat at that decision. Holding flow fixed also lets the policy evaluate the tradeoff between outdoor air, fan power and mechanical cooling at the measured operating point.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "development_seconds": 3900,
+    "max_workers": 6,
+    "smoke_seconds": 300,
+    "wall_clock_seconds": 7200
+  },
+  "scenario_config": {
+    "splits": {
+      "supply_refinement_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run one candidate through smoke and the registered development screen. Verify B0 and V1 reference fingerprints before comparisons. Open confirmation only if B0 development gates pass, after freezing the candidate. Decide and export if accepted. If runtime budget expires with missing measurements, retain the partial artifacts and record the command to resume."
+}
