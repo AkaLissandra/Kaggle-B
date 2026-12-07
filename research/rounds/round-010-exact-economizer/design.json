@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "exact-economizer": {
+      "class": "ExactEconomizerPolicy",
+      "path": "research/policies/exact_economizer.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "design_basis": "Round 009 selected 2,526 additional economizer points in 117,358 active AHU decisions, including 970 in Atlanta and 1,545 in Denver. Singapore had no such points and was the only regression. The six registered development scenarios include both climates with substantial economizer use and the prior regression; matching the complete V1 set avoids selecting cases based on this round's outcomes. The B0 promotion gates are retained from round 009.",
+  "development_reference": {
+    "candidate": "flow-matched-dispatch",
+    "round": "round-009-flow-matched-dispatch",
+    "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22",
+    "stage": "development"
+  },
+  "development_split": "exact_economizer_screen",
+  "diagnostics": "Probe the first 1,152 steps of V1 in Atlanta, Denver and Singapore for mixed-air residuals and modeled fan, mechanical cooling, reheat and comfort. In the paired development screen, record normalized energy, carbon and comfort and the new option's selections, modeled residual and energy components. Use the 8,640-step scores for decisions.",
+  "hypothesis": "Adding self-consistent economizer options to Flow Matched Dispatch V1 reduces the paired local proxy versus V1 and reduces it by at least 1% versus B0.",
+  "intervention": "Retain the full V1 grid and scoring. For each V1 economizer pressure and target, evaluate the VAV flows assuming supply equals the target. Add that option if the return temperature from those flows can reach the target within the existing recirculation bound. Compute recirculation from those same flows, and score fan, chiller, reheat and comfort with the existing objective. Retain the V1 choice if the new option ties within 1e-9 modeled watts. Keep identical thermal estimation, setpoints, water control and action encoding.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "V1 sets economizer recirculation from the first VAV-flow estimate and then changes the dampers. Its final flow-weighted return temperature can shift the mixture above the supply target and invoke mechanical cooling, or below it and increase reheat. For a feasible economizer operating point, the VAV flows at the target supply determine the return temperature, which determines the recirculation needed to reach that supply.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "development_seconds": 3900,
+    "max_workers": 6,
+    "smoke_seconds": 300,
+    "wall_clock_seconds": 7200
+  },
+  "scenario_config": {
+    "splits": {
+      "exact_economizer_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Within the 7,200-second rollout budget, run one candidate on the six predeclared development scenarios. Reuse B0 and V1 only after matching scenario, seed, steps, simulator, adapter, environment and data fingerprints. Open the ten held-out confirmation scenarios only if the candidate passes the B0 gates, with its source frozen before confirmation. Decide and export only if accepted. If the budget expires with missing results, retain them and record the resume command. Report the incremental comparison against V1 and the official B0 decision separately."
+}
