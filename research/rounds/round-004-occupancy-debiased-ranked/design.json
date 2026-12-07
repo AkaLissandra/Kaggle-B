@@ -1,0 +1,89 @@
+{
+  "ablation": {
+    "changed": "_sense() occupancy departure inference (occ_bias, occ_cool, Bayesian scale prior, active thermal-shock guard, competitive ranked assignment with c=1 cap)",
+    "control": "b0 (HeatBalanceDispatchPolicy)",
+    "unchanged": "All thermal identification (_observe), comfort/preconditioning/setback targets (_targets), AHU dispatch (_dispatch), hot-water loop control (_decide), and action encoding."
+  },
+  "candidates": {
+    "occupancy-debiased-ranked": {
+      "class": "DebiasedRankedDispatchPolicy",
+      "path": "research/policies/occupancy_debiased_ranked.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "development",
+  "diagnostics": [
+    "occupancy_departures_seen",
+    "occupancy_departures_credited",
+    "occupancy_released_zone_steps",
+    "occupancy_signature",
+    "occupancy_shock_aborts",
+    "occupancy_ahu_on_steps",
+    "occupancy_ahu_off_steps",
+    "occupancy_shortfall_k"
+  ],
+  "hypothesis": "Replacing B0's outlier-biased signature wait and rigid all-or-nothing departure gate with a causally debiased, Bayesian-anchored, competitive ranked departure estimator recovers missed empty-zone setbacks across both capacity=1 and capacity=2 buildings, cutting HVAC energy and carbon cost enough to improve the 20-scenario development local proxy by at least 1.0% without inducing false-release comfort regressions (>0.001 scenario or >5% group regression).",
+  "intervention": "Create self-contained policy DebiasedRankedDispatchPolicy in research/policies/occupancy_debiased_ranked.py derived cleanly from B0, modifying only occupancy inference (_sense and associated occ_bias/occ_cool reset and diagnostics) while keeping _observe, _targets, _dispatch, _decide, comfort bounds, and setback constants identical to B0.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Diagnostic traces across B0 show 62% to 92% of real occupant departures go uncredited (especially on Days 1-3 before 8 isolated samples collect, on multi-departure steps in 54-85 zone capacity=2 buildings where two independent missed detections compound into <8% room release, and when persistent thermal ramp lag creates false departure blips on perimeter zones). Causally tracking quiet-step per-zone innovation drift bias (occ_bias) and post-credit residual decay (occ_cool), stabilizing scale with a physical prior (SIG_PRIOR=0.95, W=4), gating global thermal shocks on active zones, and greedily crediting unambiguous single departures clearing global noise and the (moved+1)-th competitor floor separates real step departures from continuous thermal drift.",
+  "min_relative_improvement": 0.01,
+  "planned_workers": 3,
+  "stage_budget_seconds": {
+    "confirmation": 7200,
+    "development": 7200,
+    "smoke": 600
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/denver_7",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_1/singapore_8",
+      "building_train_2/atlanta_3",
+      "building_train_2/denver_8",
+      "building_train_2/fairbanks_2",
+      "building_train_2/phoenix_6",
+      "building_train_2/singapore_1",
+      "building_train_4/atlanta_5",
+      "building_train_4/denver_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/phoenix_8",
+      "building_train_4/singapore_3",
+      "building_train_5/atlanta_6",
+      "building_train_5/denver_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1",
+      "building_train_5/singapore_4"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Stop and reject if development fails min_relative_improvement=0.01, exceeds max_relative_group_regression=0.05, or exceeds max_scenario_regression=0.001, or if confirmation fails the same criteria; close cleanly with --inconclusive if runtime budget prevents finishing full paired 8640-step runs.",
+  "threshold_rationale": "Matches Rounds 1-3 gates (1% minimum relative proxy gain, 5% max group regression, 0.001 max single-scenario proxy regression) across all 20 development scenarios before touching held-out confirmation."
+}
