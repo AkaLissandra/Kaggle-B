@@ -1,0 +1,16 @@
+{
+  "candidate": "flow-matched-dispatch",
+  "competition": "neurips-2026-smart-buildings",
+  "evidence": "user_provided_kaggle_notebook_screenshot",
+  "export_notebook": "research/rounds/round-009-flow-matched-dispatch/exports/flow-matched-dispatch.ipynb",
+  "export_notebook_sha256": "052bd2f42e237c566a29f2943a0391cc078abffa3efbbd611175f5b4d5ca6af8",
+  "kaggle_runtime_seconds": 805,
+  "notebook_slug": "flow-matched-dispatch",
+  "notebook_version": 1,
+  "policy_class": "FlowMatchedDispatchPolicy",
+  "policy_sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22",
+  "reported_date": "2026-12-07",
+  "score": 0.00952,
+  "source": "team_reported",
+  "submission_ref": null
+}
