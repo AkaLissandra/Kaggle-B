@@ -1,0 +1,237 @@
+{
+  "baseline": {
+    "class": "EmptyMorningHeatPolicy",
+    "name": "baseline",
+    "path": "research/policies/empty_morning_heat.py",
+    "sha256": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52"
+  },
+  "baseline_reused_from_round_016": [
+    "building_train_1/fairbanks_1",
+    "building_train_4/denver_2"
+  ],
+  "candidate": {
+    "class": "HeatingLookaheadPolicy",
+    "name": "candidate",
+    "path": "research/rounds/round-017-cloud-heating-lookahead/heating_lookahead.py",
+    "sha256": "214cc2d34247121b8859bd9d8baf0b24a49cceb9941334eb9d74a0ef44f64368"
+  },
+  "comparison": {
+    "by_building": {
+      "building_train_1": {
+        "local_proxy": 0.04214217365090378,
+        "scenario_count": 1
+      },
+      "building_train_4": {
+        "local_proxy": 0.004970498498289965,
+        "scenario_count": 1
+      },
+      "building_train_5": {
+        "local_proxy": 0.0020002651784276773,
+        "scenario_count": 1
+      }
+    },
+    "by_weather_station": {
+      "denver.intl.ap": {
+        "local_proxy": 0.004970498498289965,
+        "scenario_count": 1
+      },
+      "fairbanks.intl.ap": {
+        "local_proxy": 0.04214217365090378,
+        "scenario_count": 1
+      },
+      "phoenix-sky.harbor.intl.ap": {
+        "local_proxy": 0.0020002651784276773,
+        "scenario_count": 1
+      }
+    },
+    "control_local_proxy": 0.016300958667393586,
+    "control_reward_component_scenario_counts": {
+      "normalized_carbon_emission": 3,
+      "normalized_energy_cost": 3,
+      "normalized_productivity_regret": 3
+    },
+    "control_reward_components": {
+      "normalized_carbon_emission": 1474.9217745587812,
+      "normalized_energy_cost": 606.7426684366692,
+      "normalized_productivity_regret": -10.313266661252783
+    },
+    "control_total_runtime_seconds": 2318.2802762030005,
+    "delta_absolute": 7.002044181355499e-05,
+    "group_regressions": {
+      "by_building": {
+        "building_train_1": {
+          "control_local_proxy": 0.042338479808557636,
+          "delta_absolute": -0.0001963061576538555,
+          "local_proxy": 0.04214217365090378,
+          "relative_regression": -0.004636589658898836,
+          "scenario_count": 1
+        },
+        "building_train_4": {
+          "control_local_proxy": 0.004629686834035359,
+          "delta_absolute": 0.00034081166425460607,
+          "local_proxy": 0.004970498498289965,
+          "relative_regression": 0.07361440988818363,
+          "scenario_count": 1
+        },
+        "building_train_5": {
+          "control_local_proxy": 0.0019347093595877562,
+          "delta_absolute": 6.555581883992113e-05,
+          "local_proxy": 0.0020002651784276773,
+          "relative_regression": 0.03388406559106615,
+          "scenario_count": 1
+        }
+      },
+      "by_weather_station": {
+        "denver.intl.ap": {
+          "control_local_proxy": 0.004629686834035359,
+          "delta_absolute": 0.00034081166425460607,
+          "local_proxy": 0.004970498498289965,
+          "relative_regression": 0.07361440988818363,
+          "scenario_count": 1
+        },
+        "fairbanks.intl.ap": {
+          "control_local_proxy": 0.042338479808557636,
+          "delta_absolute": -0.0001963061576538555,
+          "local_proxy": 0.04214217365090378,
+          "relative_regression": -0.004636589658898836,
+          "scenario_count": 1
+        },
+        "phoenix-sky.harbor.intl.ap": {
+          "control_local_proxy": 0.0019347093595877562,
+          "delta_absolute": 6.555581883992113e-05,
+          "local_proxy": 0.0020002651784276773,
+          "relative_regression": 0.03388406559106615,
+          "scenario_count": 1
+        }
+      }
+    },
+    "improvement_relative": -0.004295479992450701,
+    "local_proxy": 0.01637097910920714,
+    "losses": 2,
+    "official_scorer_check": {
+      "local_proxy": 0.01637097910920714,
+      "scenario_count": 3,
+      "starter_score_rounded": 0.01637,
+      "status": "verified",
+      "unsupported_scenarios": []
+    },
+    "reward_component_scenario_counts": {
+      "normalized_carbon_emission": 3,
+      "normalized_energy_cost": 3,
+      "normalized_productivity_regret": 3
+    },
+    "reward_components": {
+      "normalized_carbon_emission": 1481.2754960285965,
+      "normalized_energy_cost": 607.5100054794202,
+      "normalized_productivity_regret": -10.964463459472881
+    },
+    "scenario_count": 3,
+    "scenario_scores": {
+      "building_train_1/fairbanks_1": 0.04214217365090378,
+      "building_train_4/denver_2": 0.004970498498289965,
+      "building_train_5/phoenix_1": 0.0020002651784276773
+    },
+    "ties": 0,
+    "total_runtime_seconds": 1957.010258029999,
+    "wins": 1,
+    "worst_relative_group_regression": 0.07361440988818363,
+    "worst_scenario_regression": 0.00034081166425460607,
+    "worst_scenarios": [
+      {
+        "control_local_proxy": 0.004629686834035359,
+        "delta_absolute": 0.00034081166425460607,
+        "local_proxy": 0.004970498498289965,
+        "scenario_id": "building_train_4/denver_2"
+      },
+      {
+        "control_local_proxy": 0.0019347093595877562,
+        "delta_absolute": 6.555581883992113e-05,
+        "local_proxy": 0.0020002651784276773,
+        "scenario_id": "building_train_5/phoenix_1"
+      },
+      {
+        "control_local_proxy": 0.042338479808557636,
+        "delta_absolute": -0.0001963061576538555,
+        "local_proxy": 0.04214217365090378,
+        "scenario_id": "building_train_1/fairbanks_1"
+      }
+    ],
+    "zero_control_group_regression": false
+  },
+  "provenance": {
+    "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+    "environment": {
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "numeric_threads": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "packages": {
+        "absl-py": "1.4.0",
+        "annotated-types": "0.8.0",
+        "anyio": "4.14.2",
+        "certifi": "2026.7.22",
+        "charset-normalizer": "3.4.9",
+        "cloudpickle": "3.1.2",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "distro": "1.9.0",
+        "farama-notifications": "0.0.6",
+        "fonttools": "4.63.0",
+        "gin-config": "0.5.0",
+        "google-auth": "2.47.0",
+        "google-genai": "1.68.0",
+        "gymnasium": "1.2.0",
+        "h11": "0.16.0",
+        "holidays": "0.95",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.18",
+        "imageio": "2.37.3",
+        "importlib-resources": "7.1.0",
+        "joblib": "1.5.3",
+        "kiwisolver": "1.5.0",
+        "llvmlite": "0.43.0",
+        "matplotlib": "3.10.0",
+        "numba": "0.60.0",
+        "numpy": "2.0.2",
+        "opencv-python": "4.13.0.92",
+        "packaging": "26.2",
+        "pandas": "2.3.3",
+        "pillow": "11.3.0",
+        "plotly": "5.24.1",
+        "protobuf": "5.29.5",
+        "pyasn1": "0.6.4",
+        "pyasn1-modules": "0.4.2",
+        "pydantic": "2.13.4",
+        "pydantic-core": "2.46.4",
+        "pyparsing": "3.3.2",
+        "python-dateutil": "2.9.0.post0",
+        "pytz": "2025.2",
+        "pyyaml": "6.0.3",
+        "requests": "2.34.2",
+        "rsa": "4.9.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "seaborn": "0.13.2",
+        "six": "1.17.0",
+        "sniffio": "1.3.1",
+        "tenacity": "9.1.4",
+        "threadpoolctl": "3.6.0",
+        "tqdm": "4.67.3",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.2",
+        "tzdata": "2026.3",
+        "urllib3": "2.7.0",
+        "websockets": "16.1.1"
+      },
+      "python": "3.12.14",
+      "system": "Linux"
+    },
+    "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+  },
+  "strategy": "slow"
+}
