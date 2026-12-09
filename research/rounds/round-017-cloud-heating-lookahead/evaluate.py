@@ -24,12 +24,20 @@ def action_check(result):
         raise ValueError("Incomplete or invalid full episode")
 
 
-def measure(case, policy, signature):
-    output = FOLDER / "results" / policy["name"] / case["building"] / (case["weather"] + ".json")
+def measure(case, policy, signature, folder):
+    relative_result = Path("results") / policy["name"] / case["building"] / (case["weather"] + ".json")
+    output = folder / relative_result
     if output.exists():
         previous = read_json(output)
         if previous["signature"] == signature:
             action_check(previous["result"])
+            return previous["result"]
+    previous_branch = FOLDER / relative_result
+    if folder != FOLDER and policy["name"] == "baseline" and previous_branch.exists():
+        previous = read_json(previous_branch)
+        if previous["signature"] == signature:
+            action_check(previous["result"])
+            atomic_json(output, previous)
             return previous["result"]
     path = ROOT / policy["path"]
     if file_digest(path) != policy["sha256"]:
@@ -61,13 +69,13 @@ def compatible_previous(cases, baseline, provenance):
     return matched
 
 
-def main():
-    config = read_json(FOLDER / "design.json")
-    selected = read_json(FOLDER / "screen.json")["chosen"]
+def main(folder=FOLDER):
+    config = read_json(folder / "design.json")
+    selected = read_json(folder / "screen.json")["chosen"]
     if selected is None:
         raise SystemExit("The held-out screen did not nominate a full-episode candidate.")
     baseline = {"name": "baseline", **config["baseline"]}
-    candidate_source = FOLDER / "heating_lookahead.py"
+    candidate_source = folder / "heating_lookahead.py"
     candidate = {"name": "candidate", "path": candidate_source.relative_to(ROOT).as_posix(),
                  "class": "HeatingLookaheadPolicy", "sha256": file_digest(candidate_source)}
     cases = [rounds._scenario_record(case) for case in load_scenarios(
@@ -91,7 +99,7 @@ def main():
                     continue
                 signature = object_digest({**provenance, "input": case["input_sha256"], "seed": case["seed"],
                                            "steps": COMPLETE_STEPS, "policy": policy})
-                pending[pool.submit(measure, case, policy, signature)] = name, case["id"]
+                pending[pool.submit(measure, case, policy, signature, folder)] = name, case["id"]
         for job in as_completed(pending):
             name, case = pending[job]
             measured[name][case] = job.result()
@@ -101,11 +109,11 @@ def main():
     evidence = {"strategy": selected, "provenance": provenance, "candidate": candidate,
                 "baseline": baseline, "baseline_reused_from_round_016": reused, "comparison": result}
     if result["delta_absolute"] < 0.0:
-        notebook = FOLDER / "heating-lookahead.ipynb"
+        notebook = folder / "heating-lookahead.ipynb"
         evidence["notebook"] = kaggle.export_notebook(project.NOTEBOOK, candidate_source, candidate["class"], notebook)
         assert evidence["notebook"]["policy_sha256"] == candidate["sha256"]
         print(f"Kaggle notebook: {notebook}", flush=True)
-    atomic_json(FOLDER / "development.json", evidence)
+    atomic_json(folder / "development.json", evidence)
     print(json.dumps({key: result[key] for key in
                       ("local_proxy", "control_local_proxy", "improvement_relative", "wins", "ties", "losses")}),
           flush=True)
