@@ -1,0 +1,380 @@
+{
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "runtime_seconds": 96.58008954600018,
+      "scenario": "building_train_1/fairbanks_1",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "c66967aeea13f2656a33c1b8e5af1227bc9273c4f25aabef152f7908075daedb",
+        "input_sha256": "38b579660a34b915d940e6c43d05af9fbce23ab843fa88bf2c87a7ae3c26b347",
+        "policies": {
+          "empty-morning-heat": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_productivity_regret_on_ordinary_window": 0.05,
+          "maximum_relative_regression_on_ordinary_window": 0.005,
+          "maximum_relative_regression_on_vacant_window": 0.001,
+          "minimum_relative_improvement_on_one_vacant_window": 0.002,
+          "minutes_from_comfort_start": -5,
+          "steps_per_branch": 24,
+          "windows": {
+            "building_train_1/fairbanks_1": {
+              "ordinary_day_offsets": [
+                2,
+                3
+              ],
+              "vacant_day_offsets": [
+                1
+              ]
+            },
+            "building_train_2/fairbanks_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": [
+                8
+              ]
+            },
+            "building_train_4/denver_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": []
+            }
+          }
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+        "snapshot_support_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef"
+      },
+      "windows": [
+        {
+          "boost_zone_steps": 0,
+          "kind": "vacant",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0928699344899915,
+          "relief_zone_steps": 273,
+          "reward": -0.924202254449483,
+          "reward_component_delta": {
+            "normalized_carbon_emission": -0.3336688429117203,
+            "normalized_energy_cost": -0.13941996544599533,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.09461774677038193,
+          "start": "2023-01-02T05:55:00",
+          "steps": 24,
+          "trace_sha256": "311b5ae5dcba43cfba5d4675e97b6293fc8cefdda85694026b2e52c94de393f5",
+          "v1_identical_replay_sha256": "06184f54c9703d467b0021efa8672f371d5b4d9abe93d87ebb297f505f76e89f",
+          "v1_reward": -1.018820001219865,
+          "zones_adjusted": 39
+        },
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -2.7487514093518257,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-01-03T05:55:00",
+          "steps": 24,
+          "trace_sha256": "d904448404daf92a58cfafeff89ebe855dbfa316fff119a439660909e7be7dcd",
+          "v1_identical_replay_sha256": "d904448404daf92a58cfafeff89ebe855dbfa316fff119a439660909e7be7dcd",
+          "v1_reward": -2.7487514093518257,
+          "zones_adjusted": 0
+        },
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -4.003653094172478,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-01-04T05:55:00",
+          "steps": 24,
+          "trace_sha256": "3bc5e9347fb8395d1c35e8a84f38c36c26c2124ba50107a50260c48b71786eea",
+          "v1_identical_replay_sha256": "3bc5e9347fb8395d1c35e8a84f38c36c26c2124ba50107a50260c48b71786eea",
+          "v1_reward": -4.003653094172478,
+          "zones_adjusted": 0
+        }
+      ]
+    },
+    "building_train_2/fairbanks_2": {
+      "runtime_seconds": 343.1825944540001,
+      "scenario": "building_train_2/fairbanks_2",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "c66967aeea13f2656a33c1b8e5af1227bc9273c4f25aabef152f7908075daedb",
+        "input_sha256": "3b956d9c9bc877d67335310a8fac26dd7e69bc93fb0a45c114944356aa7f829c",
+        "policies": {
+          "empty-morning-heat": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_productivity_regret_on_ordinary_window": 0.05,
+          "maximum_relative_regression_on_ordinary_window": 0.005,
+          "maximum_relative_regression_on_vacant_window": 0.001,
+          "minimum_relative_improvement_on_one_vacant_window": 0.002,
+          "minutes_from_comfort_start": -5,
+          "steps_per_branch": 24,
+          "windows": {
+            "building_train_1/fairbanks_1": {
+              "ordinary_day_offsets": [
+                2,
+                3
+              ],
+              "vacant_day_offsets": [
+                1
+              ]
+            },
+            "building_train_2/fairbanks_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": [
+                8
+              ]
+            },
+            "building_train_4/denver_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": []
+            }
+          }
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+        "snapshot_support_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef"
+      },
+      "windows": [
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -1.9682839401066303,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-02-13T05:55:00",
+          "steps": 24,
+          "trace_sha256": "697a48146fde031a3cf045ec1d96cdbda300b464190e65c8c9039ace6df0a2f8",
+          "v1_identical_replay_sha256": "697a48146fde031a3cf045ec1d96cdbda300b464190e65c8c9039ace6df0a2f8",
+          "v1_reward": -1.9682839401066303,
+          "zones_adjusted": 0
+        },
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -1.710458155721426,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-02-14T05:55:00",
+          "steps": 24,
+          "trace_sha256": "b6798c93dc67adc682b8705ba7fd4635d895afc18573643f937d38dc8c9f7747",
+          "v1_identical_replay_sha256": "b6798c93dc67adc682b8705ba7fd4635d895afc18573643f937d38dc8c9f7747",
+          "v1_reward": -1.710458155721426,
+          "zones_adjusted": 0
+        },
+        {
+          "boost_zone_steps": 0,
+          "kind": "vacant",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0621159627331612,
+          "relief_zone_steps": 595,
+          "reward": -1.343763414566638,
+          "reward_component_delta": {
+            "normalized_carbon_emission": -0.3078225255012512,
+            "normalized_energy_cost": -0.13716403394937515,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.08899731189012527,
+          "start": "2023-02-20T05:55:00",
+          "steps": 24,
+          "trace_sha256": "a8bd8d7bce463cf1aba5b73363988ce3600a89005eadfb6f319cc8c867f4f25e",
+          "v1_identical_replay_sha256": "1b1bcf6f9371ee65aab749c3a7d4c240d83a67c894d4fa243ad71b660ef3f393",
+          "v1_reward": -1.4327607264567632,
+          "zones_adjusted": 85
+        }
+      ]
+    },
+    "building_train_4/denver_2": {
+      "runtime_seconds": 90.59180688100014,
+      "scenario": "building_train_4/denver_2",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "c66967aeea13f2656a33c1b8e5af1227bc9273c4f25aabef152f7908075daedb",
+        "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc",
+        "policies": {
+          "empty-morning-heat": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_productivity_regret_on_ordinary_window": 0.05,
+          "maximum_relative_regression_on_ordinary_window": 0.005,
+          "maximum_relative_regression_on_vacant_window": 0.001,
+          "minimum_relative_improvement_on_one_vacant_window": 0.002,
+          "minutes_from_comfort_start": -5,
+          "steps_per_branch": 24,
+          "windows": {
+            "building_train_1/fairbanks_1": {
+              "ordinary_day_offsets": [
+                2,
+                3
+              ],
+              "vacant_day_offsets": [
+                1
+              ]
+            },
+            "building_train_2/fairbanks_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": [
+                8
+              ]
+            },
+            "building_train_4/denver_2": {
+              "ordinary_day_offsets": [
+                1,
+                2
+              ],
+              "vacant_day_offsets": []
+            }
+          }
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+        "snapshot_support_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef"
+      },
+      "windows": [
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -0.9829074312001467,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-02-27T05:55:00",
+          "steps": 24,
+          "trace_sha256": "07d46caeb6c4c69577ced062e093b66ebc66de9ff44de1f09348b0095d38809f",
+          "v1_identical_replay_sha256": "07d46caeb6c4c69577ced062e093b66ebc66de9ff44de1f09348b0095d38809f",
+          "v1_reward": -0.9829074312001467,
+          "zones_adjusted": 0
+        },
+        {
+          "boost_zone_steps": 0,
+          "kind": "ordinary",
+          "occupied_deviation_delta_adjusted_zones": 0.0,
+          "occupied_deviation_delta_other_zones": 0.0,
+          "relative_reward_improvement": 0.0,
+          "relief_zone_steps": 0,
+          "reward": -0.39531695656478405,
+          "reward_component_delta": {
+            "normalized_carbon_emission": 0.0,
+            "normalized_energy_cost": 0.0,
+            "normalized_productivity_regret": 0.0
+          },
+          "reward_gain": 0.0,
+          "start": "2023-02-28T05:55:00",
+          "steps": 24,
+          "trace_sha256": "7dbf488b1d504bf530355ca49ef990ce85c888af4056c58e6afcbe387cda5ad4",
+          "v1_identical_replay_sha256": "7dbf488b1d504bf530355ca49ef990ce85c888af4056c58e6afcbe387cda5ad4",
+          "v1_reward": -0.39531695656478405,
+          "zones_adjusted": 0
+        }
+      ]
+    }
+  },
+  "ordinary_pass": true,
+  "passed": true,
+  "provenance": {
+    "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+    "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+    "harness_sha256": "c66967aeea13f2656a33c1b8e5af1227bc9273c4f25aabef152f7908075daedb",
+    "policies": {
+      "empty-morning-heat": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52",
+      "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    },
+    "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75",
+    "snapshot_support_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef"
+  },
+  "settings": {
+    "maximum_productivity_regret_on_ordinary_window": 0.05,
+    "maximum_relative_regression_on_ordinary_window": 0.005,
+    "maximum_relative_regression_on_vacant_window": 0.001,
+    "minimum_relative_improvement_on_one_vacant_window": 0.002,
+    "minutes_from_comfort_start": -5,
+    "steps_per_branch": 24,
+    "windows": {
+      "building_train_1/fairbanks_1": {
+        "ordinary_day_offsets": [
+          2,
+          3
+        ],
+        "vacant_day_offsets": [
+          1
+        ]
+      },
+      "building_train_2/fairbanks_2": {
+        "ordinary_day_offsets": [
+          1,
+          2
+        ],
+        "vacant_day_offsets": [
+          8
+        ]
+      },
+      "building_train_4/denver_2": {
+        "ordinary_day_offsets": [
+          1,
+          2
+        ],
+        "vacant_day_offsets": []
+      }
+    }
+  },
+  "vacant_pass": true
+}

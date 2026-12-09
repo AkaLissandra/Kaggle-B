@@ -148,3 +148,7 @@ Mô hình logistic đã fit trên 13.797 lượt vùng-bước thuộc hai tòa 
 ## Vòng 15 · Phân bổ nhiệt theo vùng vào đầu giờ
 
 Trên 18 cửa sổ ghép cặp 60 phút với V1, giảm biên sưởi ở vùng tự giữ nhiệt tăng reward cao nhất 0,00849%, còn chuyển một phần nhiệt sang vùng dễ hụt tiện nghi tăng tối đa 0,00279%. Cả hai trượt ngưỡng chẩn đoán 0,02% ở ít nhất hai ca. Vòng đóng trước development. [Báo cáo](rounds/round-015-cloud-morning-heat/report.md) · [Kết quả theo cửa sổ](rounds/round-015-cloud-morning-heat/snapshot-screen.json)
+
+## Vòng 16 · Hạ sàn sưởi có giới hạn khi chưa có người vào
+
+Quy tắc dùng chuỗi headcount đang quan sát để hạ sàn nhiệt tạm thời trong giờ tiện nghi đầu tiên khi trời lạnh. Hai cửa sổ sáng vắng tăng reward 9,29% và 6,21% so với V1. Sáu cửa sổ ngày làm việc giữ nguyên action và reward. Đối chứng Cloud trên ba ca đủ 8.640 bước giảm local proxy từ **0,019096386117** của B0 và **0,019076568508** của V1 xuống **0,019061335011**, cải thiện tương ứng **0,184%** và **0,080%**. Ứng viên thắng cả ba ca so với B0, và thắng hai ca Fairbanks, hòa Denver-2 so với V1. Fairbanks-1 giảm phạt năng lượng và carbon so với V1, đồng thời phạt tiện nghi tăng nhẹ. Mức giảm proxy so với B0 dưới ngưỡng mở confirmation 1%. Đã xác thực notebook offline khớp hash policy để chấm thủ công trên Kaggle. [Báo cáo](rounds/round-016-cloud-empty-morning-heat/report.md) · [Kết quả](rounds/round-016-cloud-empty-morning-heat/development-comparison.json)

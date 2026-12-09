@@ -8,6 +8,10 @@
 
 ## Hướng đã thử
 
+**Giảm sưởi trong giờ đầu khi bộ đếm liên tục ghi nhận tòa nhà trống.** Vòng 16 giảm proxy 0,184% so với B0 và 0,080% so với V1 trên ba ca đầy đủ. Quy tắc cải thiện cả hai ca Fairbanks so với V1 và hòa Denver-2. Mức giảm dưới ngưỡng confirmation 1%, đã xuất notebook để chấm Kaggle thủ công. [Vòng 16](rounds/round-016-cloud-empty-morning-heat/report.md)
+
+**Giảm biên sưởi ở vùng dự báo tự giữ nhiệt và cấp lại phần nhiệt tiết kiệm.** Vòng 15 đo 18 cửa sổ 60 phút từ cùng trạng thái V1. Reward tăng cao nhất 0,00849%, dưới ngưỡng chẩn đoán, nên vòng dừng trước development. [Vòng 15](rounds/round-015-cloud-morning-heat/report.md)
+
 **Phân loại occupancy theo vùng gần biên tiện nghi.** Vòng 13 có 0/16.093 lượt vùng còn người trong nhóm V1 đã nới dải ở bốn ca train. Vòng 14 fit logistic trên các vùng V1 vẫn giữ tiện nghi. Precision trên hai ca holdout đạt 55,09% và 62,63%, dưới ngưỡng 95%. Cả hai vòng dừng trước đánh giá điều khiển. [Vòng 13](rounds/round-013-cloud-occupancy-risk/report.md) · [Vòng 14](rounds/round-014-cloud-vacancy/report.md)
 
 **Điều chỉnh đồng thời nhiệt độ gió cấp và lưu lượng từng vùng.** Vòng 12 xét 4.944 lượt làm lạnh cơ học trên quỹ đạo V1 trong mẫu 1.152 bước mỗi ca. Phoenix-5 và Singapore-3 giảm chi phí dự báo lần lượt 0,0000925% và 0,00663%. Mẫu Atlanta-2 có 0 lượt làm lạnh cơ học. Có 0/3 ca đạt ngưỡng mở development, vòng đóng `inconclusive` và chưa có local proxy. Chỉ thử lại nếu chẩn đoán trên nhiều cửa sổ có làm lạnh cơ học cho thấy mức tiết kiệm đáng kể sau khi tính điện quạt, điện làm lạnh và nhiệt sưởi lại. [Quyết định](rounds/round-012-joint-cooling/decision.json) · [Chẩn đoán](rounds/round-012-joint-cooling/shadow-screen.json)
