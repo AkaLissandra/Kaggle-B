@@ -1,0 +1,46 @@
+{
+  "chosen": "slow",
+  "relative_gains": {
+    "baseline": 0.0,
+    "fast": -0.002418798134725785,
+    "learned": 0.038154487286908664,
+    "prioritize": 0.002840356632610959,
+    "slow": 0.038154487286908664
+  },
+  "scenarios": {
+    "building_train_4/denver_2": {
+      "baseline_penalty": 3.45309992384864,
+      "gains": {
+        "baseline": 0.0,
+        "fast": 0.004479188231925946,
+        "learned": 0.14267397444928065,
+        "prioritize": 0.020543058089970145,
+        "slow": 0.14267397444928065
+      },
+      "learned_picks": {
+        "baseline": 0,
+        "fast": 0,
+        "prioritize": 0,
+        "slow": 9
+      },
+      "oracle_gain": 0.19043415755731985
+    },
+    "building_train_5/phoenix_1": {
+      "baseline_penalty": 0.7159565577167086,
+      "gains": {
+        "baseline": 0.0,
+        "fast": -0.014563294273102656,
+        "learned": 0.016394238075008616,
+        "prioritize": -0.008701450860826299,
+        "slow": 0.016394238075008616
+      },
+      "learned_picks": {
+        "baseline": 0,
+        "fast": 0,
+        "prioritize": 0,
+        "slow": 9
+      },
+      "oracle_gain": 0.016394238075008616
+    }
+  }
+}

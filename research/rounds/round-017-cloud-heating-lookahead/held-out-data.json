@@ -1,0 +1,588 @@
+[
+  {
+    "features": [
+      "minutes_to_comfort",
+      "outside_k",
+      "mean_deficit_k",
+      "max_deficit_k",
+      "fraction_below_comfort",
+      "mean_recent_reheat_w_per_m2"
+    ],
+    "rows": [
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.06745772302383557,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.02970306560746394,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.02662886666075792,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "ccc4f395807242aa7b45227bb4cf1b9be722f5c35026dd4c8e1e043b4826983a",
+        "features": [
+          90.0,
+          269.8500061035156,
+          4.07397856535735,
+          12.38427734375,
+          0.9074074074074074,
+          0.0
+        ],
+        "reference": -0.4336109167779796,
+        "start": "2023-02-27T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.04768311604857445,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0433083102107048,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.030197910964488983,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "bb9f50d2626461d8ea2c1ec8e1e662055d2670a849e636f6fd9ed3c99baf1327",
+        "features": [
+          60.0,
+          269.8500061035156,
+          2.885327374493634,
+          9.3653564453125,
+          0.9074074074074074,
+          24.194763601504853
+        ],
+        "reference": -0.8166090659797192,
+        "start": "2023-02-27T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.014847341924905777,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.007770061492919922,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.00495624914765358,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "1096a6c36a7fba0094eea3dfe4a904dfca1ac5a0ba4a001799dd13ac018e9060",
+        "features": [
+          30.0,
+          270.6499938964844,
+          1.2861706769024883,
+          4.8162841796875,
+          0.8518518518518519,
+          47.36727595066002
+        ],
+        "reference": -0.8021655976772308,
+        "start": "2023-02-27T05:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.003814234398305416,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.013827191134623718,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.014330774945847224,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "92b16bfd410c966d7f6fbf4e31549cede954d0ca5a28e9aba5c7fe4520624c36",
+        "features": [
+          90.0,
+          274.8500061035156,
+          1.6603314435040508,
+          8.317138671875,
+          0.6111111111111112,
+          0.0
+        ],
+        "reference": -0.11184649355709553,
+        "start": "2023-02-28T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.018215293064713478,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.021712849753384944,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.023284350427275058,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "19955590efbcfd9c41418f58be824b71c1fd22a2421550b197172339f206dbdd",
+        "features": [
+          60.0,
+          274.75,
+          1.7336278844762731,
+          8.532440185546875,
+          0.6111111111111112,
+          6.203078305147353
+        ],
+        "reference": -0.2783764870837331,
+        "start": "2023-02-28T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.007481634616851807,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.003388887271285057,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0029921699315309525,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "9496ba60eb706c1df93cdbb425f015e329b103a0434010111d33de2d3fa5c178",
+        "features": [
+          30.0,
+          274.70001220703125,
+          0.7810290301287616,
+          4.215118408203125,
+          0.6111111111111112,
+          19.271634935447604
+        ],
+        "reference": -0.29529036208987236,
+        "start": "2023-02-28T05:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.0040735481306910515,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.015349216570029967,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": 0.014059040462598205,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "0fe5b3187b12754e21e9df126206ce2039d2fc5d33ab2992f2744548c8497085",
+        "features": [
+          90.0,
+          272.95001220703125,
+          1.7298137523509838,
+          9.165069580078125,
+          0.5555555555555556,
+          0.0
+        ],
+        "reference": -0.11382944695651531,
+        "start": "2023-03-01T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": -0.019237530417740345,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.018875571178796235,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.016867650927451905,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "616d8e46fe890f6679329254c5eb9e0f8221c7a843590305b2831c75063eb168",
+        "features": [
+          60.0,
+          273.45001220703125,
+          1.8043879756221064,
+          9.386810302734375,
+          0.5555555555555556,
+          6.562402868356196
+        ],
+        "reference": -0.2867171401157975,
+        "start": "2023-03-01T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": -0.0016613863408565521,
+            "productivity_delta": -0.015839787753066048
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0027703046798706055,
+            "productivity_delta": 0.0015293376054614782
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.002745993435382843,
+            "productivity_delta": 0.0009664578828960657
+          }
+        ],
+        "baseline_replay_sha256": "edd294352c47499e7de53348fd18f561b0d187f158c24862e35cf7190b7fa229",
+        "features": [
+          30.0,
+          272.75,
+          0.7953615541811343,
+          4.353790283203125,
+          0.5555555555555556,
+          20.454588007901613
+        ],
+        "reference": -0.3146544136106968,
+        "start": "2023-03-01T05:30:00"
+      }
+    ],
+    "runtime_seconds": 309.21038855000006,
+    "scenario": "building_train_4/denver_2",
+    "signature": {
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "experiment_sha256": "d8729f892d60e2a21123d558a847192afdfeb5d928df18b25de19908ebebf092",
+      "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc"
+    }
+  },
+  {
+    "features": [
+      "minutes_to_comfort",
+      "outside_k",
+      "mean_deficit_k",
+      "max_deficit_k",
+      "fraction_below_comfort",
+      "mean_recent_reheat_w_per_m2"
+    ],
+    "rows": [
+      {
+        "arms": [
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "949f2f585bede5efaaf1853258ec9cbf373ff5c0685cedac6f7c1c7164d048ef",
+        "features": [
+          90.0,
+          284.8500061035156,
+          1.5015849825702137,
+          3.611328125,
+          0.810126582278481,
+          0.0
+        ],
+        "reference": -0.00038895857869647443,
+        "start": "2023-01-30T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.0026277914585079998,
+            "productivity_delta": -0.00023018971842247993
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0037698607484344393,
+            "productivity_delta": 0.0001482282386859879
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.002178656606702134,
+            "productivity_delta": 0.0001482282386859879
+          }
+        ],
+        "baseline_replay_sha256": "73b0b263011b83007f0edc1ab518a9896ae156891566eda0dd387ea0db406a40",
+        "features": [
+          60.0,
+          284.8500061035156,
+          1.5415008158623418,
+          3.691314697265625,
+          0.810126582278481,
+          0.0
+        ],
+        "reference": -0.11689573255716823,
+        "start": "2023-01-30T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.007535834796726704,
+            "productivity_delta": -0.007913157860457432
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.004985984414815903,
+            "productivity_delta": 0.0001482282386859879
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.00341662485152483,
+            "productivity_delta": -0.0014020647067809477
+          }
+        ],
+        "baseline_replay_sha256": "4f9f9c3d43b45c116dab0fbc8a82b2c344a3eb22903116562060d12cd917ee4e",
+        "features": [
+          30.0,
+          283.45001220703125,
+          1.5838294693186312,
+          3.777099609375,
+          0.810126582278481,
+          10.647028632371002
+        ],
+        "reference": -0.20203707180917263,
+        "start": "2023-01-30T05:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "706894286444ccf2b6461f38ae2176c51c8775847ff85d78b3fb134f0bbe5ba3",
+        "features": [
+          90.0,
+          281.45001220703125,
+          0.7778022862687896,
+          2.951141357421875,
+          0.5316455696202531,
+          0.0
+        ],
+        "reference": 0.0,
+        "start": "2023-01-31T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "4700357217796798048b58485b1e361c6d9f31bd22aca81a66570d41b30dc0c2",
+        "features": [
+          60.0,
+          281.45001220703125,
+          0.8416921881180776,
+          3.115203857421875,
+          0.5316455696202531,
+          0.0
+        ],
+        "reference": -0.07582448702305555,
+        "start": "2023-01-31T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.003538471180945635,
+            "productivity_delta": -0.008096720441244543
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0028372639790177345,
+            "productivity_delta": 0.001265665632672608
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0012767259031534195,
+            "productivity_delta": 0.0013551837764680386
+          }
+        ],
+        "baseline_replay_sha256": "6f2a2d54330faa5afd9c555b0da09ae48b2825411cc8348a659ae9e8f9b7cacd",
+        "features": [
+          30.0,
+          281.20001220703125,
+          0.9040171949169303,
+          3.274017333984375,
+          0.5443037974683544,
+          0.0
+        ],
+        "reference": -0.12846164591610432,
+        "start": "2023-01-31T05:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "299d19e6dc5c5fae24cab46defc53aa64d91664e8ea1ad22a682e30c08e6ee9a",
+        "features": [
+          90.0,
+          279.5,
+          0.6641552116297469,
+          2.880462646484375,
+          0.4810126582278481,
+          0.0
+        ],
+        "reference": 0.0,
+        "start": "2023-02-01T04:30:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          },
+          {
+            "changed_trajectory": false,
+            "gain": 0.0,
+            "productivity_delta": 0.0
+          }
+        ],
+        "baseline_replay_sha256": "2b9efb91a202f9a033dd75a8d8a71387fe6fd13605c6d01c4f1bd894214a83da",
+        "features": [
+          60.0,
+          279.3500061035156,
+          0.7434394933000396,
+          3.096893310546875,
+          0.4936708860759494,
+          0.0
+        ],
+        "reference": -0.07125067431479692,
+        "start": "2023-02-01T05:00:00"
+      },
+      {
+        "arms": [
+          {
+            "changed_trajectory": true,
+            "gain": 0.0026921406388282776,
+            "productivity_delta": -0.008208889630623162
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0029701851308345795,
+            "productivity_delta": 0.0006507872603833675
+          },
+          {
+            "changed_trajectory": true,
+            "gain": -0.0018294434994459152,
+            "productivity_delta": 0.0001914977328851819
+          }
+        ],
+        "baseline_replay_sha256": "b67a8b2562bdd9a92be227a0d9845eb68f02d022b4813ecc405174c79bb5e320",
+        "features": [
+          30.0,
+          279.3500061035156,
+          0.8233603948279272,
+          3.306671142578125,
+          0.5189873417721519,
+          0.0
+        ],
+        "reference": -0.1210979875177145,
+        "start": "2023-02-01T05:30:00"
+      }
+    ],
+    "runtime_seconds": 312.69538480899973,
+    "scenario": "building_train_5/phoenix_1",
+    "signature": {
+      "days": [
+        1,
+        2,
+        3
+      ],
+      "experiment_sha256": "d8729f892d60e2a21123d558a847192afdfeb5d928df18b25de19908ebebf092",
+      "input_sha256": "589638526e5835533828e3f1cd675878530f9f7e251d01f8ac04cac7a98ccd9f"
+    }
+  }
+]
