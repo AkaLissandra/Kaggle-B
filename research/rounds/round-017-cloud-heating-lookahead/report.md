@@ -14,4 +14,15 @@ Ridge chọn giảm nhịp sưởi ở 18/18 cửa sổ holdout. Vì kết quả
 
 ## Đánh giá đủ episode
 
-Đã mở đối chứng đủ 8.640 bước trên Fairbanks-1, Denver-2 và Phoenix-1. Hai episode baseline Fairbanks-1 và Denver-2 khớp fingerprint với vòng 016. Kết quả mới sẽ được lưu theo từng episode. [Lệnh tiếp tục](README.md)
+Đã đo đủ 8.640 bước mỗi policy trên Fairbanks-1, Denver-2 và Phoenix-1. Hai episode baseline Fairbanks-1 và Denver-2 khớp fingerprint với vòng 016. Mọi action đều qua kiểm tra và scorer starter kit đối chiếu đủ ba ca. [Kết quả đầy đủ](development.json)
+
+| Ca | Baseline vòng 016 | Ứng viên | Mức cải thiện |
+| --- | ---: | ---: | ---: |
+| Fairbanks-1 | 0,042338480 | 0,042142174 | +0,464% |
+| Denver-2 | 0,004629687 | 0,004970498 | −7,361% |
+| Phoenix-1 | 0,001934709 | 0,002000265 | −3,388% |
+| Trung bình | 0,016300959 | 0,016370979 | **−0,430%** |
+
+Trên Denver-2, hệ số điều chỉnh thời lượng preheat cuối episode là 4,0 ở ứng viên và 0,65 ở baseline. Phần reward giảm tập trung trước 05:00. Tổng phạt năng lượng và carbon tăng đủ để làm xấu điểm cả ca. Điều này phù hợp với khả năng những lần sưởi chậm làm lịch tự chỉnh kéo dài ở các ngày tiếp theo. Phép đo cửa sổ cần đi kèm đối chứng nhiều ngày để phát hiện tác động này. [Denver-2](results/candidate/building_train_4/denver_2.json)
+
+Vòng dừng với kết quả dưới baseline. Đã đăng ký biến thể chỉ hạ nhịp sưởi ở mốc 90 phút để kiểm tra khả năng giữ lợi ích sớm và giảm tác động lên vòng phản hồi thời lượng sưởi. [Vòng 018](../round-018-cloud-early-heating/design.json)
