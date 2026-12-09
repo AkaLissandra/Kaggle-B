@@ -12,5 +12,6 @@ __pycache__/
 /research/training/thermal-v1/diagnostics/.writing-*
 /research/training/thermal-v2/outputs/
 /research/training/thermal-v1/outputs/thermal-v2/execution.lock
+/research/training/thermal-v1/outputs/thermal-v3/execution.lock
 /error.log
 /research/coordination/.writing-*

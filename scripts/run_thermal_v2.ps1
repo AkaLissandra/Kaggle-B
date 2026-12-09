@@ -27,8 +27,6 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Collection/training failed. Completed datasets remain available for verified resume.' }
         & $Python -X utf8 -m research_lab.thermal_review --report "$thermalOutput/results.json"
         if ($LASTEXITCODE -ne 0) { throw 'Prediction review failed; inspect the traceback before interpreting results.' }
-        & $Python -X utf8 scripts/plot_thermal_review.py "$thermalOutput/review.json"
-        if ($LASTEXITCODE -ne 0) { throw 'Plot generation failed; JSON results are still preserved.' }
     } finally {
         foreach ($thermalName in $thermalPrevious.Keys) {
             [Environment]::SetEnvironmentVariable($thermalName, $thermalPrevious[$thermalName], 'Process')

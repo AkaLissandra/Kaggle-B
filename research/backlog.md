@@ -1,5 +1,9 @@
 # Giả thuyết cần kiểm tra
 
+## Sau thermal v3 — 09/12/2026
+
+Gate idle/heating chưa chuyển tốt sang hai ca mới của building 5; vấn đề mới nằm ở dự báo idle, dù nhánh gia nhiệt vẫn có tín hiệu cải thiện. Không sửa gate hoặc ngưỡng của v3 từ chính cohort vừa mở. Lượt tiếp theo cần giả thuyết và tập kiểm tra riêng để xử lý khả năng chuyển giữa building; chưa chạy thêm control hoặc train mới. Số liệu chỉ lưu tại [báo cáo v3](training/thermal-v3/README.md).
+
 ## Cập nhật thermal-v2 local — 07/12/2026
 
 Đã hoàn tất thí nghiệm mở rộng cohort: 1.023.500 mẫu từ 15 ca, fit 30.000 mẫu với seed 42. MLP giảm MAE validation 11.20% so với vật lý ở trung bình 5 ca và thắng 5/5, đồng thời giảm 53.39% so với MLP v1 trên cùng cohort. Ridge v2 kém vật lý 4.82%. MLP chưa qua gate theo mode: air_cooling tại Denver/Fairbanks tăng MAE 7.12%/12.99%; hai ca không có coil_heating vẫn chưa đo. Giữ B0 và chưa tích hợp predictor. [Kết quả đầy đủ](training/thermal-v2/README.md)

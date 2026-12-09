@@ -1,5 +1,9 @@
 # Sổ kết quả nghiên cứu
 
+## Thermal v3 theo chế độ — 09/12/2026
+
+Đã hoàn tất kiểm tra gate quanh MLP v2 đóng băng. Phương án đạt trên cohort cũ nhưng không đạt trên hai ca mới của building 5; dừng trước rollout control, giữ B0 và không xuất notebook. Báo cáo số liệu tổng hợp duy nhất của lượt này ở [thermal-v3/README.md](training/thermal-v3/README.md). Kết quả v2 bên dưới được giữ nguyên để đối chiếu lịch sử.
+
 ## Thermal-v2 local — 07/12/2026
 
 Thí nghiệm mở rộng cohort giữ nguyên 13 feature, horizon 1.152 bước, seed 42, giới hạn fit 30.000 mẫu và hyperparameter Ridge/MLP. Thu thập đủ 10 ca train trên building 1/2 và 5 ca validation trên building 4, tổng cộng 1.023.500 mẫu; mọi action hợp lệ. Ba dataset trùng v1/v2 khớp toàn bộ các mảng dữ liệu. Cả 47 test cuối qua, và hai model NumPy xuất ra khớp sklearn với sai khác 0 trên mẫu kiểm tra export. [Design](training/thermal-v2/design.json) · [Kết quả](training/thermal-v1/outputs/thermal-v2/results.json)

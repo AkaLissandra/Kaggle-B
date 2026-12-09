@@ -6,11 +6,12 @@
     "thermal": {
       "branch": "exp/thermal-v2",
       "worktree": "D:/ML/Kaggle-B",
-      "experiment": "research/training/thermal-v2/design.json",
-      "output": "research/training/thermal-v1/outputs/thermal-v2",
-      "data": ".research-cache/training/thermal-v1/thermal-v2",
+      "experiment": "research/training/thermal-v3/design.json",
+      "output": "research/training/thermal-v1/outputs/thermal-v3",
+      "data": ".research-cache/training/thermal-v1/thermal-v3",
       "models": ["ridge", "mlp"],
-      "status": "local collection, training and review complete; MLP mean MAE improves 11.20%, mode gate fails; retain physics"
+      "status": "thermal v3 complete; cached prediction gate passed, prospective building-5 gate failed; retain physics; control not run",
+      "report": "research/training/thermal-v3/README.md"
     },
     "reward_dispatch": {
       "branch": "exp/reward-dispatch",

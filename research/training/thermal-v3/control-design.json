@@ -1,0 +1,32 @@
+{
+  "hypothesis": "The frozen MLP v2 with a causal idle/heating gate improves B0 control when used only in the delayed-temperature observation bridge.",
+  "mechanism": "A more accurate bridge estimate changes the temperature supplied to the unchanged B0 targets and dispatch. Cooling, warming and neutral ventilation predictions fall back exactly to B0 physics.",
+  "intervention": "Correct only the bridge prediction in _decide; preserve _observe identification/innovation equations, occupancy sensing, dispatch grid/cost and action mapping. Embed the exact trained artifact and fixed gate in one standalone policy file.",
+  "stop": "Do not run any candidate rollout unless both cached and prospective prediction checks in thermal-v3 pass. Close on development failure. At a fixed budget limit preserve partial evidence and resume instructions. Do not revise the candidate or gate after results. Never submit automatically.",
+  "min_relative_improvement": 0.01,
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "development_split": "thermal_control_development",
+  "confirmation_split": "confirmation",
+  "scenario_config": {
+    "splits": {
+      "thermal_control_development": [
+        "building_train_1/atlanta_2", "building_train_1/fairbanks_1", "building_train_4/denver_2", "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "candidates": {
+    "thermal-regime-bridge": {
+      "path": "research/policies/thermal_regime_bridge.py",
+      "class": "ThermalRegimeBridgePolicy"
+    }
+  },
+  "prediction_design": "research/training/thermal-v3/design.json",
+  "frozen_backbone_sha256": "54e98e793136bb2d7188c14aa442dc27b9cc743aef1ff9bafb3d66b3bb923c0a",
+  "execution": {"workers": 1, "maximum_control_seconds": 7200, "maximum_total_seconds": 10800},
+  "limitations": [
+    "Four development cases cover two buildings and three climates; this is a screening pilot, not a full-30 or public score.",
+    "The bridge evaluates features after observation assimilation, whereas the offline labels were collected before assimilation for a delayed transition. This distribution difference is not claimed to be validated by the prediction gates; actual full control rollouts and bridge diagnostics are required.",
+    "Existing B0 measurements may be reused only when the exact run key, environment, simulator, adapter, policy, input, horizon and scenario match."
+  ]
+}

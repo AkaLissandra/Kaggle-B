@@ -1,0 +1,658 @@
+{
+  "active_mode_coverage": {
+    "coil_heating": 13861,
+    "idle": 176728
+  },
+  "active_mode_coverage_sufficient": true,
+  "cases": [
+    {
+      "case": "building_train_4/atlanta_5",
+      "mae_k": 0.004024113750136779,
+      "model": "physics",
+      "p95_abs_error_k": 0.013389766857747516,
+      "rmse_k": 0.00793740444927488,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mae_k": 0.0036293383983502453,
+      "model": "ungated_mlp_v2",
+      "p95_abs_error_k": 0.01075446763107095,
+      "rmse_k": 0.0062543629825679865,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mae_k": 0.0037525235977184305,
+      "model": "gated_mlp_v3",
+      "p95_abs_error_k": 0.012284274938613737,
+      "rmse_k": 0.006644676285274642,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mae_k": 0.007591755139343128,
+      "model": "physics",
+      "p95_abs_error_k": 0.0253806350120925,
+      "rmse_k": 0.01866913853704579,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mae_k": 0.006117834434058848,
+      "model": "ungated_mlp_v2",
+      "p95_abs_error_k": 0.020050471974658944,
+      "rmse_k": 0.015390771424940814,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mae_k": 0.006027446720111083,
+      "model": "gated_mlp_v3",
+      "p95_abs_error_k": 0.01931946170035699,
+      "rmse_k": 0.015253580037446594,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mae_k": 0.004742081466405438,
+      "model": "physics",
+      "p95_abs_error_k": 0.01604398550991844,
+      "rmse_k": 0.011929629314720315,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mae_k": 0.0041709969500514175,
+      "model": "ungated_mlp_v2",
+      "p95_abs_error_k": 0.013619389881094419,
+      "rmse_k": 0.009365618713738085,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mae_k": 0.004003831608488462,
+      "model": "gated_mlp_v3",
+      "p95_abs_error_k": 0.013234184178205034,
+      "rmse_k": 0.009299673578511775,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mae_k": 0.0042961409250208945,
+      "model": "physics",
+      "p95_abs_error_k": 0.01557903241246661,
+      "rmse_k": 0.008807524353530272,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mae_k": 0.004069611198237064,
+      "model": "ungated_mlp_v2",
+      "p95_abs_error_k": 0.01388115079293186,
+      "rmse_k": 0.00751319757588363,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mae_k": 0.004076697975078221,
+      "model": "gated_mlp_v3",
+      "p95_abs_error_k": 0.014508389955520319,
+      "rmse_k": 0.007653328549822433,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mae_k": 0.0032785244106785043,
+      "model": "physics",
+      "p95_abs_error_k": 0.009949416641194355,
+      "rmse_k": 0.008242377026894718,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mae_k": 0.003264899265745793,
+      "model": "ungated_mlp_v2",
+      "p95_abs_error_k": 0.00943743559980986,
+      "rmse_k": 0.006362117253339379,
+      "rows": 62100
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mae_k": 0.003195953047412085,
+      "model": "gated_mlp_v3",
+      "p95_abs_error_k": 0.009182214323629964,
+      "rmse_k": 0.007552112590028662,
+      "rows": 62100
+    }
+  ],
+  "dataset_audits": [
+    {
+      "case": "building_train_4/atlanta_5",
+      "excluded_rows": 0,
+      "rows": 62100,
+      "step_max": 1151,
+      "step_min": 2,
+      "unique_step_zone_pairs": 62100
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "excluded_rows": 0,
+      "rows": 62100,
+      "step_max": 1151,
+      "step_min": 2,
+      "unique_step_zone_pairs": 62100
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "excluded_rows": 0,
+      "rows": 62100,
+      "step_max": 1151,
+      "step_min": 2,
+      "unique_step_zone_pairs": 62100
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "excluded_rows": 0,
+      "rows": 62100,
+      "step_max": 1151,
+      "step_min": 2,
+      "unique_step_zone_pairs": 62100
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "excluded_rows": 0,
+      "rows": 62100,
+      "step_max": 1151,
+      "step_min": 2,
+      "unique_step_zone_pairs": 62100
+    }
+  ],
+  "gate_passed": true,
+  "inactive_predictions_exactly_physics": true,
+  "limitations": [
+    "Development prediction checks on B0 trajectories; not control scores.",
+    "Absent case/mode combinations remain unmeasured."
+  ],
+  "mean_scenario_mae_k": {
+    "gated_mlp_v3": 0.0042112905897616565,
+    "physics": 0.004786523138316948,
+    "ungated_mlp_v2": 0.004250536049288673
+  },
+  "mode_checks": [
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "idle",
+      "model": "physics",
+      "model_mae_k": 0.0034127706413856723,
+      "physics_mae_k": 0.0034127706413856723,
+      "relative_mae_change": 0.0,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "coil_heating",
+      "model": "physics",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "air_cooling",
+      "model": "physics",
+      "model_mae_k": 0.004848144336729375,
+      "physics_mae_k": 0.004848144336729375,
+      "relative_mae_change": 0.0,
+      "rows": 26441,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "idle",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.0029395453758082474,
+      "physics_mae_k": 0.0034127706413856723,
+      "relative_mae_change": -0.13866307329263805,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "coil_heating",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "air_cooling",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.0045573367581765835,
+      "physics_mae_k": 0.004848144336729375,
+      "relative_mae_change": -0.059983275734932895,
+      "rows": 26441,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "idle",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.0029395453758082474,
+      "physics_mae_k": 0.0034127706413856723,
+      "relative_mae_change": -0.13866307329263805,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "air_cooling",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.004848144336729375,
+      "physics_mae_k": 0.004848144336729375,
+      "relative_mae_change": 0.0,
+      "rows": 26441,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "idle",
+      "model": "physics",
+      "model_mae_k": 0.00488687443589608,
+      "physics_mae_k": 0.00488687443589608,
+      "relative_mae_change": 0.0,
+      "rows": 34206,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "coil_heating",
+      "model": "physics",
+      "model_mae_k": 0.02321216024265392,
+      "physics_mae_k": 0.02321216024265392,
+      "relative_mae_change": 0.0,
+      "rows": 9060,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "air_cooling",
+      "model": "physics",
+      "model_mae_k": 0.004932337145634357,
+      "physics_mae_k": 0.004932337145634357,
+      "relative_mae_change": 0.0,
+      "rows": 18669,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "idle",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.004791200395900204,
+      "physics_mae_k": 0.00488687443589608,
+      "relative_mae_change": -0.01957775695915398,
+      "rows": 34206,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "coil_heating",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.01285113081415381,
+      "physics_mae_k": 0.02321216024265392,
+      "relative_mae_change": -0.4463621360609521,
+      "rows": 9060,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "air_cooling",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.005283747571015361,
+      "physics_mae_k": 0.004932337145634357,
+      "relative_mae_change": 0.07124622972945782,
+      "rows": 18669,
+      "status": "failed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "idle",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.004791200395900204,
+      "physics_mae_k": 0.00488687443589608,
+      "relative_mae_change": -0.01957775695915398,
+      "rows": 34206,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.01285113081415381,
+      "physics_mae_k": 0.02321216024265392,
+      "relative_mae_change": -0.4463621360609521,
+      "rows": 9060,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/denver_2",
+      "mode": "air_cooling",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.004932337145634357,
+      "physics_mae_k": 0.004932337145634357,
+      "relative_mae_change": 0.0,
+      "rows": 18669,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "idle",
+      "model": "physics",
+      "model_mae_k": 0.003470748592793185,
+      "physics_mae_k": 0.003470748592793185,
+      "relative_mae_change": 0.0,
+      "rows": 35260,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "coil_heating",
+      "model": "physics",
+      "model_mae_k": 0.02236885697148392,
+      "physics_mae_k": 0.02236885697148392,
+      "relative_mae_change": 0.0,
+      "rows": 4058,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "air_cooling",
+      "model": "physics",
+      "model_mae_k": 0.003535104776347446,
+      "physics_mae_k": 0.003535104776347446,
+      "relative_mae_change": 0.0,
+      "rows": 22706,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "idle",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.0032570786001561735,
+      "physics_mae_k": 0.003470748592793185,
+      "relative_mae_change": -0.06156308557775836,
+      "rows": 35260,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "coil_heating",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.012927922462794115,
+      "physics_mae_k": 0.02236885697148392,
+      "relative_mae_change": -0.42205708234109673,
+      "rows": 4058,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "air_cooling",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.003994244013745911,
+      "physics_mae_k": 0.003535104776347446,
+      "relative_mae_change": 0.12987995164116706,
+      "rows": 22706,
+      "status": "failed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "idle",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.0032570786001561735,
+      "physics_mae_k": 0.003470748592793185,
+      "relative_mae_change": -0.06156308557775836,
+      "rows": 35260,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.012927922462794115,
+      "physics_mae_k": 0.02236885697148392,
+      "relative_mae_change": -0.42205708234109673,
+      "rows": 4058,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/fairbanks_4",
+      "mode": "air_cooling",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.003535104776347446,
+      "physics_mae_k": 0.003535104776347446,
+      "relative_mae_change": 0.0,
+      "rows": 22706,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "idle",
+      "model": "physics",
+      "model_mae_k": 0.003950529981452288,
+      "physics_mae_k": 0.003950529981452288,
+      "relative_mae_change": 0.0,
+      "rows": 35982,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "coil_heating",
+      "model": "physics",
+      "model_mae_k": 0.02169731357320927,
+      "physics_mae_k": 0.02169731357320927,
+      "relative_mae_change": 0.0,
+      "rows": 743,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "air_cooling",
+      "model": "physics",
+      "model_mae_k": 0.003895703525338247,
+      "physics_mae_k": 0.003895703525338247,
+      "relative_mae_change": 0.0,
+      "rows": 24862,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "idle",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.0037086758359801924,
+      "physics_mae_k": 0.003950529981452288,
+      "relative_mae_change": -0.06122068345452358,
+      "rows": 35982,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "coil_heating",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.015068765351051712,
+      "physics_mae_k": 0.02169731357320927,
+      "relative_mae_change": -0.305500872252782,
+      "rows": 743,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "air_cooling",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.004074670182904378,
+      "physics_mae_k": 0.003895703525338247,
+      "relative_mae_change": 0.045939496268672775,
+      "rows": 24862,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "idle",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.0037086758359801924,
+      "physics_mae_k": 0.003950529981452288,
+      "relative_mae_change": -0.06122068345452358,
+      "rows": 35982,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.015068765351051712,
+      "physics_mae_k": 0.02169731357320927,
+      "relative_mae_change": -0.305500872252782,
+      "rows": 743,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "mode": "air_cooling",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.003895703525338247,
+      "physics_mae_k": 0.003895703525338247,
+      "relative_mae_change": 0.0,
+      "rows": 24862,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "idle",
+      "model": "physics",
+      "model_mae_k": 0.0027618327868883957,
+      "physics_mae_k": 0.0027618327868883957,
+      "relative_mae_change": 0.0,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "coil_heating",
+      "model": "physics",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "air_cooling",
+      "model": "physics",
+      "model_mae_k": 0.003974476393742731,
+      "physics_mae_k": 0.003974476393742731,
+      "relative_mae_change": 0.0,
+      "rows": 26460,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "idle",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.0026179584418029693,
+      "physics_mae_k": 0.0027618327868883957,
+      "relative_mae_change": -0.052093792849610465,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "coil_heating",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "air_cooling",
+      "model": "ungated_mlp_v2",
+      "model_mae_k": 0.004136288946974902,
+      "physics_mae_k": 0.003974476393742731,
+      "relative_mae_change": 0.04071292346506894,
+      "rows": 26460,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "idle",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.0026179584418029693,
+      "physics_mae_k": 0.0027618327868883957,
+      "relative_mae_change": -0.052093792849610465,
+      "rows": 35640,
+      "status": "passed"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "air_cooling",
+      "model": "gated_mlp_v3",
+      "model_mae_k": 0.003974476393742731,
+      "physics_mae_k": 0.003974476393742731,
+      "relative_mae_change": 0.0,
+      "rows": 26460,
+      "status": "passed"
+    }
+  ],
+  "observed_mode_failures": [],
+  "relative_mae_improvement": 0.12017753428380096,
+  "unmeasured_case_modes": [
+    {
+      "case": "building_train_4/atlanta_5",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    },
+    {
+      "case": "building_train_4/singapore_3",
+      "mode": "coil_heating",
+      "model": "gated_mlp_v3",
+      "model_mae_k": null,
+      "physics_mae_k": null,
+      "relative_mae_change": null,
+      "rows": 0,
+      "status": "unmeasured"
+    }
+  ]
+}

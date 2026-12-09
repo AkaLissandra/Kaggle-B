@@ -1,0 +1,30 @@
+{
+  "additional_replay_rollouts": 0,
+  "additional_rollouts": 0,
+  "baseline_unchanged": true,
+  "control_evaluated": false,
+  "control_plan_attempt": "Initial plan write failed before manifest/state activation; its only temporary file and empty directory were removed. Prediction subsequently failed, so no further plan or policy was created.",
+  "control_round_created": false,
+  "datasets_reused": 2,
+  "kaggle_notebook_exported": false,
+  "new_data_rows": 181700,
+  "new_rollouts": 2,
+  "new_weights_fitted": false,
+  "numerical_report": "research/training/thermal-v3/README.md",
+  "official_state_content_unchanged": true,
+  "powershell_replay_executed": true,
+  "report_sha256": "908ab1e49502263cb5c6020b8ad4f6e4f48b0ba6e1212fd067e0e2851c4bfced",
+  "reporting_preference": "one canonical numerical report per experiment; no plots",
+  "reserved_test_opened": false,
+  "same_prediction_reports_and_artifact_hashes": {
+    "cached-review.json": "fd1f04ca06087104ac996ec883a4795083b51b23cf2be3d1d13fded875e0c968",
+    "gated-artifact.json": "e5b8051f48c2a5d717002891c7f66b36e4071d2854af05433884e4555557d467",
+    "prospective-review.json": "9754f0adf58d9d24d57d9ad6b389252c871827e988b73755e7c0f78febec3014"
+  },
+  "status": "passed",
+  "unit_tests": {
+    "count": 52,
+    "result": "OK",
+    "seconds": 18.985
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cached_gate_passed": true,
+  "control_evaluated": false,
+  "decision": "retain-physics",
+  "gated_artifact_sha256": "e5b8051f48c2a5d717002891c7f66b36e4071d2854af05433884e4555557d467",
+  "id": "thermal-v3-regime-gate",
+  "new_weights_fitted": false,
+  "prospective_gate_passed": false,
+  "run_key": "4243f391cc7035a54b1066290bdd8dac3a68d8b96d69507185a65fa0e98fd9a1",
+  "test_opened": false,
+  "updated_at": "2026-12-09T10:33:36+00:00"
+}

@@ -1,5 +1,12 @@
 # NeurIPS Smart Buildings
 
+## Reporting preference (2026-12-09)
+
+- For each completed training or improvement experiment, write one canonical numerical report. Use the existing report file if the experiment already has one; do not create duplicate narrative reports for the same run.
+- Report actual measurements, cohort/horizon, baseline comparison, decision and limitations. Clearly state whether weights were newly trained or an existing trained model was reused.
+- Do not create screenshots, charts, plots or other visual evidence unless the user explicitly requests them. Keep required raw measurements, datasets, manifests and model artifacts for resume and reproducibility; these are internal data rather than additional narrative reports.
+- Do not repeat a completed run solely to create presentation material. Preserve previous experiment records and the notebook release conditions below.
+
 ## Research branches (2026-12-07)
 
 - Keep one research direction per branch. New variants of a direction stay on its branch unless their design requires a separate experiment branch.
