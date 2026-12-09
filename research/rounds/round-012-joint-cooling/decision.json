@@ -1,0 +1,9 @@
+{
+  "candidate": "joint-cooling",
+  "date": "2026-12-07T04:46:23+00:00",
+  "reason": "Chẩn đoán không đạt ngưỡng đã chốt để mở development (0/3 ca đạt, cần ít nhất 2)",
+  "round": "round-012-joint-cooling",
+  "screen_evidence": "shadow-screen.json",
+  "scores": {},
+  "status": "inconclusive"
+}

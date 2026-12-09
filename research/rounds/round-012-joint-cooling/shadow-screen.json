@@ -1,0 +1,104 @@
+{
+  "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+  "passed": false,
+  "passing_scenarios": [],
+  "policy_sha256": "b9ef2eafd20578015962dfe9713031fb4b68cdaec4e6f172adc628e64d63d6b3",
+  "results": {
+    "building_train_1/atlanta_2": {
+      "action_steps_checked": 1152,
+      "fallback_steps": 0,
+      "input_sha256": "947151dea071190828538c0e95c5f49b2fd77df21eb9a2f24987964b10264b3d",
+      "modeled": {
+        "baseline_chiller_w_samples": 0,
+        "baseline_cost_w_samples": 0,
+        "baseline_fan_w_samples": 0,
+        "baseline_reheat_w_samples": 0,
+        "chiller_delta_w_samples": 0,
+        "colder_setpoint": 0,
+        "cost_delta_w_samples": 0,
+        "fan_delta_w_samples": 0,
+        "higher_pressure": 0,
+        "lower_pressure": 0,
+        "max_zone_miss_increase_k": 0,
+        "regular_winners": 0,
+        "reheat_delta_w_samples": 0,
+        "selected": 0,
+        "warmer_setpoint": 0
+      },
+      "relative_modeled_savings": 0.0,
+      "runtime_seconds": 203.73864150000009,
+      "seed": 0,
+      "steps": 1152,
+      "total_reward": -0.6286237673339201,
+      "v1_sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    },
+    "building_train_1/phoenix_5": {
+      "action_steps_checked": 1152,
+      "fallback_steps": 0,
+      "input_sha256": "5eaf322665e1a4b318a019bda02c0ecf164705cb27da1c717b1f7fdff5ff774b",
+      "modeled": {
+        "baseline_chiller_w_samples": 23607687.883672144,
+        "baseline_cost_w_samples": 47223515.48383322,
+        "baseline_fan_w_samples": 1246793.9499243295,
+        "baseline_reheat_w_samples": 0.0,
+        "chiller_delta_w_samples": -54.3959424652021,
+        "colder_setpoint": 1,
+        "cost_delta_w_samples": -43.67244625351668,
+        "fan_delta_w_samples": 31.410444437034613,
+        "higher_pressure": 0,
+        "lower_pressure": 0,
+        "max_zone_miss_increase_k": 5.684341886080802e-14,
+        "regular_winners": 1992,
+        "reheat_delta_w_samples": 0.0,
+        "selected": 4,
+        "warmer_setpoint": 3
+      },
+      "relative_modeled_savings": 9.248029462878037e-07,
+      "runtime_seconds": 206.03034300000036,
+      "seed": 0,
+      "steps": 1152,
+      "total_reward": -14.536196905188262,
+      "v1_sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    },
+    "building_train_4/singapore_3": {
+      "action_steps_checked": 1152,
+      "fallback_steps": 0,
+      "input_sha256": "e8c01453c911189dce3864109234880adad2892132422e3287d3da5c1b430c8f",
+      "modeled": {
+        "baseline_chiller_w_samples": 18172203.66558355,
+        "baseline_cost_w_samples": 36645601.815542564,
+        "baseline_fan_w_samples": 1114955.1847020844,
+        "baseline_reheat_w_samples": 0.0,
+        "chiller_delta_w_samples": -1367.2311151173928,
+        "colder_setpoint": 111,
+        "cost_delta_w_samples": -2430.7164094066534,
+        "fan_delta_w_samples": 87.90668911389787,
+        "higher_pressure": 0,
+        "lower_pressure": 0,
+        "max_zone_miss_increase_k": 5.684341886080802e-14,
+        "regular_winners": 2952,
+        "reheat_delta_w_samples": 0.0,
+        "selected": 250,
+        "warmer_setpoint": 139
+      },
+      "relative_modeled_savings": 6.633037224062478e-05,
+      "runtime_seconds": 268.8073209999984,
+      "seed": 3001,
+      "steps": 1152,
+      "total_reward": -7.542391495779157,
+      "v1_sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "rules": {
+    "min_passing_scenarios": 2,
+    "min_relative_modeled_savings_per_scenario": 0.001,
+    "min_selected_per_scenario": 10,
+    "scenarios": [
+      "building_train_1/atlanta_2",
+      "building_train_1/phoenix_5",
+      "building_train_4/singapore_3"
+    ],
+    "steps": 1152
+  },
+  "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+}

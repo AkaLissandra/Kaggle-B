@@ -1,0 +1,90 @@
+{
+  "candidates": {
+    "joint-cooling": {
+      "class": "JointCoolingPolicy",
+      "path": "research/policies/joint_cooling.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "design_basis": "Round 011 recorded 3,508 Atlanta-2, 13,728 Phoenix-5 and 19,590 Singapore-3 regular cooling winners, covering 36,826 of the 36,829 relevant AHU decisions. The registered development panel is the same three buildings and five stations as rounds 009–011, allowing complete B0 and V1 comparison with matched provenance. The B0 decision thresholds are carried forward. Shadow screening is a diagnosis, and only the 8,640-step paired episodes count toward the local decision.",
+  "development_reference": {
+    "candidate": "flow-matched-dispatch",
+    "round": "round-009-flow-matched-dispatch",
+    "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22",
+    "stage": "development"
+  },
+  "development_split": "joint_cooling_screen",
+  "diagnostics": "Before autonomous use, evaluate the same rule in shadow mode on the V1 trajectory over the first 1,152 steps of Atlanta-2, Phoenix-5 and Singapore-3. Proceed to the registered development rollouts if at least two cases each have at least 10 modeled improvements and net weighted equipment savings of at least 0.1% across their regular cooling winners. Report the sample horizon, selected counts, fan, chiller and reheat deltas, and worst zone miss change. Report the same aggregates on candidate trajectories and the realized paired proxy and reward components on complete episodes. Keep the V1 recirculation ratio, hysteresis, and occupancy rules unchanged for attribution. No parallel variant or ablation is registered.",
+  "hypothesis": "Jointly refining supply temperature and zone airflow at regular V1 cooling commands reduces paired local proxy versus V1 and by at least 1% versus B0, within the registered regression limits.",
+  "intervention": "For regular V1 winners with positive mechanical cooling, keep recirculation at the selected V1 ratio. Evaluate the incumbent pressure and its closest registered neighbor and midpoint on each side within 200–2000 Pa. Test the incumbent setpoint and offsets of plus or minus 0.5 and 1.0 K within 285–305 K. At each pair solve zone airflow using V1, re-evaluate mixed and delivered air with the proposed flow, and recompute terminal reheat. Require a changed supply setpoint and zone airflow, a decrease in modeled electrical-weighted fan plus cooling and terminal reheat cost, and no increase beyond 1e-9 K in either predicted comfort shortfall for any zone. Otherwise keep V1.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Round 011 held airflow and pressure fixed and found zero acceptable warmer commands across 36,829 regular cooling winners. V1 can leave slack between supply temperature grid points and pressure grid points. At a nearby supply temperature, a different pressure and zone airflow may satisfy the same thermal constraints at lower combined fan, mechanical cooling and terminal reheat cost.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "development_seconds": 5100,
+    "max_workers": 6,
+    "shadow_and_smoke_seconds": 600,
+    "wall_clock_seconds": 10800
+  },
+  "scenario_config": {
+    "splits": {
+      "joint_cooling_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "shadow_screen": {
+    "min_passing_scenarios": 2,
+    "min_relative_modeled_savings_per_scenario": 0.001,
+    "min_selected_per_scenario": 10,
+    "scenarios": [
+      "building_train_1/atlanta_2",
+      "building_train_1/phoenix_5",
+      "building_train_4/singapore_3"
+    ],
+    "steps": 1152
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run the shadow screen and smoke. If the registered screen lacks evidence across cases, close as inconclusive and record the evidence. If it passes, measure the one candidate on the registered development panel. Open confirmation only if both the V1 comparison shows a lower proxy and the B0 development gates pass, after recording the candidate hash. Decide and export if accepted. If the time budget expires with incomplete jobs, retain the partial round and record the resume command."
+}
