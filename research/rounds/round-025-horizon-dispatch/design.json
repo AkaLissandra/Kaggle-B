@@ -1,0 +1,78 @@
+{
+  "candidates": {
+    "horizon-dispatch": {
+      "class": "HorizonDispatchPolicy",
+      "path": "research/policies/horizon_dispatch.py"
+    },
+    "v1": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "new_development",
+  "hypothesis": "Ranking the same 680 grid points by a three-step thermal trajectory improves on submitted V1 and B0.",
+  "intervention": "During relaxed stable occupied hours only, project two additional 5 minute steps with the candidate controls held constant and the V1 mass update. Use weights 1, 0.5 and 0.5 for comfort violations; compare their weighted average with the unchanged per-step energy estimate. Preserve the V1 objective during preheat and uncertain cases and the full 680-point grid.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "A held HVAC command can continue heating or cooling beyond the next step. Predicted temperature drift through thermal mass over 15 minutes may distinguish otherwise similar operating points.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "new_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2",
+        "building_train_5/phoenix_1"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_5/phoenix_1"
+    ],
+    "max_proxy_regression": 0.01,
+    "min_changed_zone_steps": 20,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_5/phoenix_1"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen paired versus V1 on 1440 steps in Fairbanks-1, Atlanta-2 and Phoenix-1. Stop before development if any short-run proxy regresses more than 1%, no mild/warm case improves, or fewer than 20 changed-zone steps occur in the mild/warm cases. On a pass, measure full development against B0 and V1, export any B0 gain and confirm on the registered eligibility gates and a gain over V1."
+}

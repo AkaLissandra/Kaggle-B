@@ -1,0 +1,9 @@
+{
+  "candidate": "horizon-dispatch",
+  "date": "2026-12-09T21:45:54+00:00",
+  "reason": "Dừng theo cổng sàng lọc đã chốt. Cả ba ca xấu đi và Phoenix-1 vượt ngưỡng thoái lui 1%.",
+  "round": "round-025-horizon-dispatch",
+  "scores": {},
+  "screen_path": "screen.json",
+  "status": "inconclusive"
+}

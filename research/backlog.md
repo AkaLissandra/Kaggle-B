@@ -64,3 +64,5 @@ Bộ tối ưu mới thua V1 1,866% trên bốn ca đủ tháng. Giữ V1 làm �
 ## Sau vòng 022
 
 Trọng số tiện nghi suy ra từ giả định phân đều số người gây kết quả xấu tại hai ca Fairbanks. Ưu tiên đo sai số theo vùng lạnh nhất trong các bước có người, rồi thử dự báo tải trên V1 với biên tiện nghi đối chứng. Khi đánh giá lại hệ số điện, thay riêng hệ số điện để xác định đóng góp của nó. Giữ lưới cơ sở 680 điểm. [Vòng 022](rounds/round-022-scorer-weights/report.md)
+
+Ba bước dự báo với cùng lệnh quạt và coil của vòng 025 kém V1 trong sàng lọc. Nếu xem lại hướng đa bước, cần đo dự báo theo điều kiện tải thay đổi và thử chuỗi lệnh thay vì giữ lệnh cố định. [Vòng 025](rounds/round-025-horizon-dispatch/report.md)
