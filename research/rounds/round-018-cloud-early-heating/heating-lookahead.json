@@ -1,0 +1,14 @@
+{
+  "competition": "neurips-2026-smart-buildings",
+  "competition_id": 157303,
+  "gateway_execution": "unverified",
+  "internet_enabled": false,
+  "kaggle_runtime_seconds": null,
+  "notebook": "heating-lookahead.ipynb",
+  "notebook_sha256": "90927e90027857121e80a16bde929913c6f6eea83e527c43740f12ec87ee0303",
+  "output_file": null,
+  "policy_class": "HeatingLookaheadPolicy",
+  "policy_sha256": "1572f1fadfc4143e17406bc8ea5546ff7b4f6b0265a93464fc1ff7685a020a23",
+  "runtime_limit_hours": 9,
+  "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+}
