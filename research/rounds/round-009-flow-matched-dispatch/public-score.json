@@ -5,6 +5,14 @@
   "export_notebook": "research/rounds/round-009-flow-matched-dispatch/exports/flow-matched-dispatch.ipynb",
   "export_notebook_sha256": "052bd2f42e237c566a29f2943a0391cc078abffa3efbbd611175f5b4d5ca6af8",
   "kaggle_runtime_seconds": 805,
+  "latest_team_report": {
+    "notebook_source_matches_export": true,
+    "public_rank": 274,
+    "public_score": 0.00952,
+    "reported_date": "2026-12-10",
+    "source": "team_reported",
+    "uploaded_notebook_sha256": "81db32119047ab44504f00f5afbf0ae074126f3ab530a591e1dc90dd1c16090f"
+  },
   "notebook_slug": "flow-matched-dispatch",
   "notebook_version": 1,
   "policy_class": "FlowMatchedDispatchPolicy",

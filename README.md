@@ -54,6 +54,8 @@ Nếu development không đạt tiêu chí, chạy `decide` để kết thúc v�
 
 `export` tạo notebook và hồ sơ kiểm tra hash trong `research/rounds/<id>/exports/`. Có thể chọn tệp đích bằng `--output`. Export gắn competition data, tắt Internet và nhúng mã policy đã đóng băng. Kiểm tra trước khi nộp gồm phiên bản chính xác, giao diện gateway, tên output mà cuộc thi yêu cầu và runtime thực tế trong giới hạn 9 giờ. Xem [Kaggle Overview](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview) và [nguồn đã xác minh](research/sources.md).
 
+Khi ứng viên có local proxy trung bình thấp hơn B0 trên toàn bộ các cặp development đã chốt và đủ 8.640 bước, xuất notebook bằng `python -m research_lab export <ROUND> --candidate <NAME> --better-than-b0`. Kết quả này đủ để xuất notebook offline. Việc promote vẫn áp dụng ngưỡng development và confirmation của design.
+
 Để nộp thủ công, nhập notebook vào Kaggle riêng tư, kiểm tra competition data, lưu một version offline và giữ phiên bản bất biến. Dùng nội dung mà `submission-message` trả về làm mô tả khi nộp để liên kết submission và notebook version. Sau khi Kaggle cấp ref, đăng ký và tra điểm qua CLI Kaggle chính thức đã đăng nhập. Đặt lệnh `kaggle` trong `PATH` của PowerShell và dùng CLI `2.2.5` hoặc bản tương thích với lệnh tra submission và notebook version.
 
 ```powershell

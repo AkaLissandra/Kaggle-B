@@ -1,0 +1,66 @@
+{
+  "candidates": {
+    "mpc": {
+      "class": "PredictiveRecoveryPolicy",
+      "path": "research/policies/predictive_recovery.py"
+    },
+    "v1": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "mpc_development",
+  "hypothesis": "A receding-horizon preheat schedule using estimated zone heat loss and thermal storage will reduce full-episode proxy versus V1 and B0.",
+  "intervention": "On scheduled mornings, forecast the next 30 to 120 minutes using the V1 online heat balance. Compare immediate, delayed and front-loaded recovery trajectories by predicted heat, peak demand and comfort at opening. Apply the first target through V1 dispatch. Retain V1 during occupancy, warm cooling demand, uncertain observations and final recovery. Log forecast errors and intervention counts.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "V1 computes a ramp from current temperature deficit. Predicting each zone's cooling during a delay and its achievable recovery lets an AHU choose when to spend heating energy.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "mpc_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Freeze one candidate before measuring four development pairs. Report comparisons with both controls. Export any strict gain over B0. Open confirmation if the candidate passes the registered B0 gates and beats V1 on development."
+}

@@ -156,3 +156,23 @@ Quy tắc dùng chuỗi headcount đang quan sát để hạ sàn nhiệt tạm 
 ## Vòng 17–18 · Tốc độ sưởi và phản hồi qua nhiều ngày
 
 Vòng 17 huấn luyện Ridge với 81 nhãn reward từ 27 trạng thái và đo tăng reward 3,82% trên cửa sổ holdout. Quy tắc giảm nhịp ở cả ba mốc làm local proxy xấu đi 0,430% trên các episode đầy đủ. Denver-2 cho thấy hệ số tự chỉnh preheat tăng lên 4,0 so với 0,65 của baseline. Vòng 18 giới hạn can thiệp ở mốc 90 phút. Local proxy giảm **0,082%** trên ba ca đủ 8.640 bước. Dữ liệu ngắn hữu ích để tìm phương án, còn chấm đủ episode phát hiện chi phí tích lũy qua nhiều ngày. [Vòng 17](rounds/round-017-cloud-heating-lookahead/report.md) · [Vòng 18](rounds/round-018-cloud-early-heating/report.md)
+
+## Vòng 019 · Đối chiếu policy sưởi sớm với B0
+
+Policy vòng 018 giảm local proxy từ **0.011402164** xuống **0.011365840** (**0,3186%**) trên **6/6 cặp** đủ 8.640 bước ở năm khí hậu. Ứng viên thắng 5 ca và thoái lui 0,0054% ở Singapore-3. Scorer starter kit đối chiếu đủ sáu ca, toàn bộ action hợp lệ và không có bước dùng action dự phòng do lỗi. Tổng chi phí năng lượng và phát thải chuẩn hóa giảm lần lượt 4,3163 và 5,1073. Độ lớn phạt tiện nghi tăng 0,0028. [Kết quả và tái lập](rounds/round-019-cloud-early-heating-b0/report.md)
+
+Mức giảm dưới ngưỡng mở confirmation 1%. B0 vẫn là `best_local`. Đã xuất notebook offline từ đúng policy đã đo, trùng byte với bản vòng 018. Điểm Kaggle của ứng viên còn chờ đo. Notebook V1 nhóm gửi có mã nguồn trùng bản xuất vòng 009, với public score **0.00952** và hạng **274** do nhóm báo. Dùng đúng V1 làm đối chứng cho hướng lập lịch hồi nhiệt có dự báo, bên cạnh B0. [Quyết định](rounds/round-019-cloud-early-heating-b0/decision.json) · [Hồ sơ V1](rounds/round-009-flow-matched-dispatch/public-score.json) · [Backlog](backlog.md)
+
+## Vòng 020 · MPC hồi nhiệt
+
+MPC chọn lịch hồi nhiệt theo từng AHU, dự báo tới hai giờ và dùng V1 thực thi lệnh. Trên bốn ca development đủ 8.640 bước, MPC đạt 0.015054343, B0 đạt 0.014996537 và V1 đạt 0.014979411. MPC thắng Denver-2 và Atlanta-2, thua Fairbanks-1 và Fairbanks-2. Proxy trung bình tăng 0,385% so với B0 và 0,500% so với V1. Tại Fairbanks-1, thành phần năng lượng giảm từ 517,50 xuống 512,22 so với V1 nhưng độ lớn phạt tiện nghi tăng từ 10,09 lên 22,11. Mức tăng phạt tiện nghi làm mất phần tiết kiệm theo trọng số của scorer. Vòng dừng ở development, ứng viên không đạt tiêu chí xuất notebook. [Báo cáo](rounds/round-020-predictive-recovery/report.md)
+
+## Vòng 021 · Tối ưu phân bổ gió và sưởi lại có ràng buộc
+
+Bộ tối ưu mới giữ mô hình nhiệt B0 và thay cách chọn lệnh HVAC. Trên bốn ca đủ 8.640 bước, local proxy là **0.015258912**, kém B0 **1,750%** và V1 **1,866%**. Ứng viên thua cả bốn ca. Phạt tiện nghi giảm nhẹ so với V1, còn chi phí năng lượng và phát thải tăng. Cả ba policy có đủ 34.560 action hợp lệ và scorer starter kit xác nhận đủ bốn ca. Quyết định `rejected` ở development, dưới tiêu chí xuất notebook. [Báo cáo](rounds/round-021-constrained-dispatch/report.md)
+
+## Vòng 022 · Hiệu chỉnh trọng số dispatch theo scorer
+
+Ứng viên giữ lưới 680 điểm của V1 và thay trọng số điện và tiện nghi dựa theo scorer công khai. Trên bốn ca đủ 8.640 bước, local proxy đạt **0.015697520**, kém B0 **4,674%** và V1 **4,794%**. Atlanta và Denver cải thiện nhẹ, còn Fairbanks-1 kém V1 6,357% và Fairbanks-2 kém 1,837%. Hai thành phần năng lượng và phát thải giảm, nhưng độ lớn phạt tiện nghi tăng từ 10,824 lên 65,295 trên bốn ca. Đã kiểm tra riêng nhánh đổi trọng số lúc có người trên Denver. Quyết định `rejected`. [Báo cáo](rounds/round-022-scorer-weights/report.md)
+
+Phép đo tốc độ 576 bước ở Denver cho thấy lưới 192 điểm cho reward kém 0,1103%. Numba trên lưới 680 cho chuỗi action y hệt V1 và giảm CPU trong dispatch sau khi loại biên dịch. Phép đo toàn lượt không cho thấy tăng tốc. Theo yêu cầu nhóm, giữ 680 điểm cho policy. [Đo tốc độ](rounds/round-022-scorer-weights/speed-warm-benchmark.json)

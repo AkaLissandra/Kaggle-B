@@ -1,0 +1,66 @@
+{
+  "candidates": {
+    "constrained-dispatch": {
+      "class": "ConstrainedDispatchPolicy",
+      "path": "research/policies/constrained_dispatch.py"
+    },
+    "v1": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "dispatch_development",
+  "hypothesis": "Solving the zone airflow and reheat allocation under explicit comfort constraints reduces total proxy relative to B0 and V1.",
+  "intervention": "Replace AHU dispatch with vectorized breakpoint enumeration per zone and two levels of local refinement for pressure, supply temperature and recirculation. Recompute flow weighted return, then rank commands by feasibility and energy. Keep B0 observation and target schedule and existing actuator encoding.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "For a fixed supply temperature, the predicted zone heat balance gives breakpoints for minimum airflow, passive comfort, discharge limit and coil saturation. Comparing those breakpoints admits tradeoffs between reheat and fan cost that choosing the first feasible airflow can miss. Local search adapts central setpoints to the observed loads.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "dispatch_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Measure one frozen variant against B0 and submitted V1 on four 8640-step development scenarios. Export a strict B0 gain. Open confirmation when the B0 development gates pass and the variant beats V1."
+}

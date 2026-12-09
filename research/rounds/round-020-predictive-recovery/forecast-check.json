@@ -1,0 +1,25 @@
+{
+  "action_steps_checked": 2016,
+  "guarded_steps": 0,
+  "horizons_minutes": {
+    "30": {
+      "persistence_mae_k": 0.08760624707902073,
+      "planned_trajectory_mae_k": 0.05096512830036054,
+      "zone_forecasts": 3002
+    },
+    "60": {
+      "persistence_mae_k": 0.12969490714025678,
+      "planned_trajectory_mae_k": 0.09404671764727883,
+      "zone_forecasts": 2054
+    },
+    "120": {
+      "persistence_mae_k": 0.2678649518460174,
+      "planned_trajectory_mae_k": 0.17142410487492163,
+      "zone_forecasts": 158
+    }
+  },
+  "input_sha256": "cc06f705378d053654d64e5de4ae9d52d8d86e8a2592a8043d4e374c8ca732d2",
+  "scenario": "building_train_5/fairbanks_5",
+  "source_sha256": "30ca8b84a0a36bff4c30954d76359374629362406bc267be8f1df9abb2fc0aba",
+  "steps": 2016
+}

@@ -1,0 +1,66 @@
+{
+  "candidates": {
+    "scorer-weights": {
+      "class": "ScorerWeightedDispatchPolicy",
+      "path": "research/policies/scorer_weighted_dispatch.py"
+    },
+    "v1": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "weights_development",
+  "hypothesis": "Replacing the fixed V1 dispatch tradeoff weights with weights derived from the three normalized scorer terms reduces closed-loop proxy versus V1 and B0.",
+  "intervention": "Use published hour-of-day defaults and the annual mean gas tariff. Estimate equal occupancy among unreleased zones when positive headcount is observed. Keep V1 targets and the V1 comfort weight during preheat, empty or uncertain occupancy. Clip the occupied comfort slope to no more than V1's original weight. Treat delivered coil watts as gas-equivalent for ranking as in V1.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Published electricity tariffs and emissions vary by hour. The rate normalizers scale with AHU count. In occupied comfort hours, the linear comfort slope follows the fraction of the building occupancy expected in a zone. Applying these terms when ranking V1 actions can change fan, chiller, reheat and off choices.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "weights_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Freeze one candidate and run four complete development scenarios with matched V1 and B0. Export on any strict B0 gain. Open confirmation when the registered B0 gates pass and the candidate beats V1."
+}

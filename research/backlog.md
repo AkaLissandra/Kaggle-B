@@ -1,12 +1,18 @@
 # Giả thuyết cần kiểm tra
 
-`flow-matched-dispatch` V1 của vòng 009 có public score thấp nhất nhóm ghi nhận (**0.00952**). Đo các biến thể phát triển từ V1 theo cặp trên cùng scenario đủ 8.640 bước và dùng B0 làm mốc nghiệm thu local. Vòng 12 cho phép đổi lưu lượng vùng và xét các mức áp suất lân cận. Chẩn đoán chỉ tìm được mức giảm chi phí dự báo cao nhất 0,00663% trong ba ca. [Hồ sơ điểm public](rounds/round-009-flow-matched-dispatch/public-score.json) · [Vòng 12](rounds/round-012-joint-cooling/shadow-screen.json)
+`flow-matched-dispatch` V1 của vòng 009 có public score thấp nhất nhóm ghi nhận (**0.00952**, hạng **274** theo báo cáo ngày 10/12/2026). Nguồn các cell trong notebook nhóm cung cấp khớp bản xuất vòng 009. Đo hướng MPC theo cặp với đúng V1 trên cùng scenario đủ 8.640 bước và dùng B0 làm mốc nghiệm thu local. Vòng 12 cho phép đổi lưu lượng vùng và xét các mức áp suất lân cận. Chẩn đoán chỉ tìm được mức giảm chi phí dự báo cao nhất 0,00663% trong ba ca. [Hồ sơ điểm public](rounds/round-009-flow-matched-dispatch/public-score.json) · [Vòng 12](rounds/round-012-joint-cooling/shadow-screen.json)
 
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
 | --- | --- | --- | --- | --- |
-| 1 | Đo lợi ích theo reward của việc giữ hay nới dải nhiệt theo vùng vào cuối giờ. | Chạy các cặp 30–60 phút từ cùng trạng thái V1 ở Denver-8, Fairbanks-1 và một tòa nhà development khác. Đo tiện nghi cả ở vùng được đổi và vùng lân cận, cùng năng lượng và carbon. | Tìm quyết định có lợi lặp lại trên nhiều ca để làm nhãn huấn luyện. | Chạy các cửa sổ ghép cặp trước khi chọn model hoặc chạy episode đầy đủ. |
+| 1 | Điều khiển dự báo (MPC) chọn thời điểm và mức hồi nhiệt, dùng dispatch của V1 để thực thi. | Đo sai số nhiệt độ theo vùng sau 30, 60 và 120 phút trên các buổi sáng chưa dùng để hiệu chỉnh. Sau đó đối chiếu lịch dự báo và lịch V1 trong nhiều ngày liên tiếp, có cả các ca thiếu nhiệt đầu giờ và ca ấm. Theo dõi phạt tiện nghi khi có người, năng lượng, carbon và thời gian chạy thiết bị. | Tìm phần tiết kiệm từ việc đổi cả lịch vận hành và lượng nhiệt cần cấp. Dùng kết quả để quyết định có thay luôn tầng dispatch hay không. | Bắt đầu bằng mô hình nhiệt bậc thấp và một số lịch khả thi cho mỗi AHU. Chạy ghép cặp nhiều ngày trước khi chọn ứng viên cho episode đầy đủ. |
+| 2 | Học bộ chọn chế độ nếu trạng thái quan sát được dự báo hành động nào có lợi qua nhiều ngày. | So các lịch hoặc chế độ từ cùng trạng thái ban đầu, giữ vòng phản hồi của bộ điều khiển trong phép đo, tách tòa nhà và cửa sổ thời tiết khi kiểm tra. | Chọn lịch theo nhiệt tích trữ, tải và sai số dự báo thay vì áp cùng một nhịp sưởi cho mọi ngày. | Dùng các lượt mô phỏng ghép cặp để tạo nhãn, rồi đánh giá so với lịch cố định trên episode đầy đủ. |
+| 3 | Đo lợi ích theo reward của việc giữ hay nới dải nhiệt theo vùng vào cuối giờ. | Chạy các cặp từ cùng trạng thái V1 ở Denver-8, Fairbanks-1 và một tòa nhà development khác. Đo tiện nghi cả ở vùng được đổi và vùng lân cận, cùng năng lượng và carbon. | Tìm quyết định có lợi lặp lại trên nhiều ca để làm nhãn huấn luyện. | Chạy các cửa sổ ghép cặp trước khi chọn model hoặc chạy episode đầy đủ. |
+
+Mô hình MPC ban đầu có thể dùng nhiệt độ không khí và nhiệt tích trữ trong kết cấu cho mỗi vùng, hiệu chỉnh từ nhiệt độ quan sát và lịch sử lệnh. Dùng metadata, lịch tiện nghi và lịch sử quan sát được phép tại thời điểm ra quyết định. So lợi ích của lịch mới với V1 và B0 khi chạy đủ 8.640 bước. Vòng 017 đã cho thấy việc đo một cửa sổ riêng lẻ bỏ sót chi phí sưởi tăng ở các buổi sáng tiếp theo. [Vòng 017](rounds/round-017-cloud-heating-lookahead/report.md) · [Vòng 018](rounds/round-018-cloud-early-heating/report.md)
 
 ## Hướng đã thử
+
+**Giảm nhịp sưởi ở 30 phút đầu, hồi nhiệt theo nhịp chuẩn trong giờ cuối.** Vòng 019 đo lại policy vòng 018 với B0 trên sáu ca đủ 8.640 bước. Local proxy giảm 0,3186%, thắng 5/6 ca và thoái lui 0,0054% tại Singapore-3. Đã xuất notebook offline theo hash đã đo. Vòng dừng ở development vì mức giảm dưới 1%. Ưu tiên kiểm tra lịch dự báo nhiều giờ trên V1 trước khi thử thêm các hệ số nhịp sưởi cố định. [Vòng 019](rounds/round-019-cloud-early-heating-b0/report.md)
 
 **Giảm sưởi trong giờ đầu khi bộ đếm liên tục ghi nhận tòa nhà trống.** Vòng 16 giảm proxy 0,184% so với B0 và 0,080% so với V1 trên ba ca đầy đủ. Quy tắc cải thiện cả hai ca Fairbanks so với V1 và hòa Denver-2. Mức giảm dưới ngưỡng confirmation 1%, đã xuất notebook để chấm Kaggle thủ công. [Vòng 16](rounds/round-016-cloud-empty-morning-heat/report.md)
 
@@ -39,3 +45,22 @@
 **Khởi động sưởi theo tốc độ hồi nhiệt từng vùng.** Vòng 1 bác ứng viên sau 20 cặp development. Local proxy tăng 0,03088%. Nhánh thích nghi kích hoạt ở 2/4 ca Fairbanks. Trong ca Fairbanks thoái lui nhiều nhất, phạt năng lượng và carbon trước giờ làm giảm nhẹ, đồng thời phạt tiện nghi đầu giờ tăng. Chỉ thử lại khi có số đo sai số dự báo giờ đạt tiện nghi theo vùng trong các buổi sáng lạnh và bằng chứng rằng thay đổi thời điểm sưởi có hiệu lực trên nhiều ca hơn. [Kết quả vòng 1](rounds/round-001-zone-recovery/report.md)
 
 Số đo ban đầu và giới hạn của từng ca nằm trong [findings](findings.md).
+
+## Sau vòng 020
+
+Kiểm tra sai số một phía ở các vùng lạnh nhất ngay đầu giờ có người. Đối chiếu lịch MPC với lịch V1 trên các buổi sáng độc lập, rồi thử dự phòng thời gian hồi nhiệt dựa trên phân vị sai số nếu phạt tiện nghi tập trung vào các vùng dự báo quá ấm. [Vòng 020](rounds/round-020-predictive-recovery/report.md)
+
+## Hiệu chỉnh theo scorer và dữ liệu phản hồi
+
+- Từ công thức chuẩn hóa và giá mặc định của ca Fairbanks-1 công khai, tác động biên của 1 W điện tương đương 1,81–2,35 W gas tùy giờ và tháng. Với một vùng có 1/39 số người, khi lệch nhiệt nằm trong đoạn tuyến tính 5 K, phạt tiện nghi tương đương khoảng 10,8–12,1 kW gas cho mỗi K. Tỷ lệ người và công suất chuẩn hóa thay đổi theo vùng và tòa nhà. Đo độ lệch thực khi có người trước khi đổi biên nhiệt hoặc hệ số phạt toàn bộ. [Mã scorer](../starter-kit/smart_buildings/smart_control/reward/setpoint_energy_carbon_regret.py) · [Cấu hình Fairbanks-1](../starter-kit/smart_buildings/training_scenarios/building_train_1/fairbanks_1/config.gin)
+- Đối chiếu sai số nhiệt có dấu ở vùng lạnh nhất và theo giờ. Thử hồ sơ tải theo giờ khi có sai số lặp lại qua ngày. Đánh giá riêng tác động của tốc độ thích nghi trong 48 bước đầu.
+- Huấn luyện lại Lookahead khi có nhãn reward ghép cặp qua nhiều ngày, tách tòa nhà ở tập kiểm tra và đưa lựa chọn giữ V1 vào tập hành động. Đo đầy đủ khi thay các mốc kích hoạt vì vòng 017 đã cho thấy tác động qua nhiều ngày. [Vòng 017](rounds/round-017-cloud-heating-lookahead/report.md)
+- Đo nhả dải nhiệt khi vùng còn người bằng occupancy của simulator trong khâu đánh giá. Dùng số lượt nhả và `shortfall_k` để định vị bước cần đọc. Với economizer, tìm cụm timestep còn làm lạnh cơ học và có biên khả thi cho gió ngoài trước khi tăng mật độ lưới. [Vòng 003](rounds/round-003-occupancy-confidence/report.md) · [Vòng 012](rounds/round-012-joint-cooling/report.md)
+
+## Sau vòng 021
+
+Bộ tối ưu mới thua V1 1,866% trên bốn ca đủ tháng. Giữ V1 làm đối chứng cho kiến trúc lai với dự báo phần tải nhiệt chưa giải thích được ở chân trời 1–3 giờ. Đo Ridge trên tòa nhà và khoảng thời gian tách khỏi tập huấn luyện trước khi đưa dự báo vào bộ chọn lịch sưởi. Nếu thử chấm lệnh AHU qua 3–6 bước, đo riêng giá trị của chân trời dự báo và phần phạt đổi trạng thái, đồng thời ghi số lần bật/tắt và thay đổi áp suất. [Vòng 021](rounds/round-021-constrained-dispatch/report.md) · [Vòng 002](rounds/round-002-ahu-hysteresis/report.md)
+
+## Sau vòng 022
+
+Trọng số tiện nghi suy ra từ giả định phân đều số người gây kết quả xấu tại hai ca Fairbanks. Ưu tiên đo sai số theo vùng lạnh nhất trong các bước có người, rồi thử dự báo tải trên V1 với biên tiện nghi đối chứng. Khi đánh giá lại hệ số điện, thay riêng hệ số điện để xác định đóng góp của nó. Giữ lưới cơ sở 680 điểm. [Vòng 022](rounds/round-022-scorer-weights/report.md)
