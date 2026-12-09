@@ -64,3 +64,5 @@ Bộ tối ưu mới thua V1 1,866% trên bốn ca đủ tháng. Giữ V1 làm �
 ## Sau vòng 022
 
 Trọng số tiện nghi suy ra từ giả định phân đều số người gây kết quả xấu tại hai ca Fairbanks. Ưu tiên đo sai số theo vùng lạnh nhất trong các bước có người, rồi thử dự báo tải trên V1 với biên tiện nghi đối chứng. Khi đánh giá lại hệ số điện, thay riêng hệ số điện để xác định đóng góp của nó. Giữ lưới cơ sở 680 điểm. [Vòng 022](rounds/round-022-scorer-weights/report.md)
+
+Tách riêng trọng số điện khỏi thay đổi phạt tiện nghi vòng 022 tránh được thoái lui trong sàng lọc vòng 026. Biên cải thiện cao nhất 0,115% còn nhỏ để ưu tiên phép đo đủ tháng. [Vòng 026](rounds/round-026-tariff-dispatch/report.md)

@@ -1,0 +1,9 @@
+{
+  "candidate": "tariff-dispatch",
+  "date": "2026-12-09T21:56:29+00:00",
+  "reason": "Dừng ở sàng lọc vì mức giảm cao nhất trong nhóm ca ôn hòa và ấm là 0,115%, dưới ngưỡng mở development 0,2%.",
+  "round": "round-026-tariff-dispatch",
+  "scores": {},
+  "screen_path": "screen.json",
+  "status": "inconclusive"
+}
