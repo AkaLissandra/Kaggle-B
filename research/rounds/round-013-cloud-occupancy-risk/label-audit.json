@@ -1,0 +1,106 @@
+{
+  "occupied_rows": 0,
+  "training_cases": {
+    "building_train_4/denver_2": {
+      "action_steps_checked": 4320,
+      "data_sha256": "4dda82c03129cdcbd7c10524202424d4d5fd9d8344a629dae4625a85ab357cac",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "minutes_since_release",
+        "latest_credit_people",
+        "thermal_innovation_over_noise",
+        "load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2"
+      ],
+      "positive_rows": 0,
+      "rows": 5158,
+      "scenario": "building_train_4/denver_2",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc",
+        "source_sha256": "81eb8e4911af6ef3f88b824fcd8fc6b103447bc0b0e4de4928512f2e87e0d224",
+        "steps": 4320
+      },
+      "total_reward": -18.951547833516088
+    },
+    "building_train_4/singapore_3": {
+      "action_steps_checked": 4320,
+      "data_sha256": "8e115de9b9bf9b71bc2d2725a6d3fe0114d7aad703732b2a16ac6656441cc0fb",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "minutes_since_release",
+        "latest_credit_people",
+        "thermal_innovation_over_noise",
+        "load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2"
+      ],
+      "positive_rows": 0,
+      "rows": 7305,
+      "scenario": "building_train_4/singapore_3",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "e8c01453c911189dce3864109234880adad2892132422e3287d3da5c1b430c8f",
+        "source_sha256": "81eb8e4911af6ef3f88b824fcd8fc6b103447bc0b0e4de4928512f2e87e0d224",
+        "steps": 4320
+      },
+      "total_reward": -27.317037255503237
+    },
+    "building_train_5/fairbanks_5": {
+      "action_steps_checked": 4320,
+      "data_sha256": "62b089b6b140c93e02472b0a00e0adc1759be172e9695caf055ebebbd7cc6a43",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "minutes_since_release",
+        "latest_credit_people",
+        "thermal_innovation_over_noise",
+        "load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2"
+      ],
+      "positive_rows": 0,
+      "rows": 2641,
+      "scenario": "building_train_5/fairbanks_5",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "cc06f705378d053654d64e5de4ae9d52d8d86e8a2592a8043d4e374c8ca732d2",
+        "source_sha256": "81eb8e4911af6ef3f88b824fcd8fc6b103447bc0b0e4de4928512f2e87e0d224",
+        "steps": 4320
+      },
+      "total_reward": -4.388429183065455
+    },
+    "building_train_5/phoenix_1": {
+      "action_steps_checked": 4320,
+      "data_sha256": "82066b31fbc7777f6ca36d73170b3204915ff3a71799ec6f92d2747ae4c43091",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "minutes_since_release",
+        "latest_credit_people",
+        "thermal_innovation_over_noise",
+        "load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2"
+      ],
+      "positive_rows": 0,
+      "rows": 989,
+      "scenario": "building_train_5/phoenix_1",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "589638526e5835533828e3f1cd675878530f9f7e251d01f8ac04cac7a98ccd9f",
+        "source_sha256": "81eb8e4911af6ef3f88b824fcd8fc6b103447bc0b0e4de4928512f2e87e0d224",
+        "steps": 4320
+      },
+      "total_reward": -9.869057870600955
+    }
+  },
+  "training_rows": 16093
+}

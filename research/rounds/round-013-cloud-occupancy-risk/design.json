@@ -1,0 +1,91 @@
+{
+  "candidates": {
+    "occupancy-risk": {
+      "class": "OccupancyRiskPolicy",
+      "path": "research/policies/cloud_occupancy_risk.py"
+    },
+    "v1-reference": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "occupancy_risk_development",
+  "hypothesis": "A classifier can identify occupied zones close to the comfort boundary among zones released by V1, and restoring the original comfort target there improves the paired control proxy.",
+  "intervention": "Extend the frozen V1 source. Score only zones released by V1 during comfort hours, with a temperature estimate at most 0.5 K from the nearest comfort boundary or outside it. At probability at least 0.35, apply the original B0 comfort band for the current zone and step. Keep the V1 dispatcher and the underlying departure attribution.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Round 003 found that a fixed global tightening reduced comfort penalties in Denver-8 while worsening 19 of 20 paired episodes. Use simulator occupancy labels to learn a selective correction from the observed head count and the controller's thermal state.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "confirmation_seconds": 10800,
+    "development_seconds": 7200,
+    "max_workers": 2
+  },
+  "scenario_config": {
+    "splits": {
+      "occupancy_risk_development": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_2/denver_8"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2"
+    ]
+  },
+  "stop": "Fit one classifier. Require held-out predictive evidence before the control rollout. If the predeclared screen fails, retain the model as an offline experiment and close without opening confirmation. If the screen passes, measure one candidate against B0 and frozen V1. Open confirmation only if development beats V1 and meets the B0 gates.",
+  "training": {
+    "boundary_margin_k": 0.5,
+    "features": "Remaining building occupancy relative to estimated peak, time in comfort schedule, time since zone release, latest attribution credit, one-step thermal innovation relative to noise, zone load per floor area, estimated comfort margin, and past supply airflow per floor area.",
+    "fit_scenarios": [
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3",
+      "building_train_5/fairbanks_5",
+      "building_train_5/phoenix_1"
+    ],
+    "holdout_scenarios": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8"
+    ],
+    "label": "Positive average occupancy for the zone in the reward info produced by the action. Labels are read only after the matching policy decision.",
+    "model": "StandardScaler then deterministic L2 logistic regression (C=1)",
+    "screen_min_passing_scenarios": 2,
+    "screen_min_positive_rows": 20,
+    "screen_min_precision": 0.4,
+    "screen_min_recall": 0.2,
+    "steps": 4320,
+    "threshold": 0.35
+  }
+}
