@@ -1,5 +1,7 @@
 # Giả thuyết cần kiểm tra
 
+Kết quả mới nhất: vòng 14 bác ablation tắt occupancy release khi dùng flow-matched dispatch; 6/6 ca development thua B0, proxy xấu hơn 0,41541%. Không lặp lại ablation này. Vòng 13 diagnostic vẫn đang hoạt động, không tự ý tiếp quản. Public score tốt nhất có hồ sơ vẫn là V1 **0.00952** nguồn `team_reported`; chưa có submission ref. Mục tiêu **0.00940** chưa đạt hoặc được xác minh.
+
 `flow-matched-dispatch` V1 của vòng 009 có public score thấp nhất nhóm ghi nhận (**0.00952**). Đo các biến thể phát triển từ V1 theo cặp trên cùng scenario đủ 8.640 bước và dùng B0 làm mốc nghiệm thu local. Vòng 12 cho phép đổi lưu lượng vùng và xét các mức áp suất lân cận. Chẩn đoán chỉ tìm được mức giảm chi phí dự báo cao nhất 0,00663% trong ba ca. [Hồ sơ điểm public](rounds/round-009-flow-matched-dispatch/public-score.json) · [Vòng 12](rounds/round-012-joint-cooling/shadow-screen.json)
 
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
