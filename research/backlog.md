@@ -4,9 +4,11 @@
 
 | Ưu tiên | Giả thuyết | Bằng chứng cần tìm trước khi thử | Tác động kỳ vọng | Chi phí dự kiến |
 | --- | --- | --- | --- | --- |
-| 1 | Kiểm tra khi nào việc nhả vùng theo tín hiệu nhiệt làm tăng phạt tiện nghi đủ lớn để bù chi phí HVAC của việc giữ mục tiêu comfort. | Bắt đầu từ ca thắng `building_train_2/denver_8` và ca thoái lui `building_train_1/fairbanks_1`. Dùng số đo tổng hợp được cấp phép theo cửa sổ quanh lúc nhả vùng để đối chiếu độ lệch tín hiệu nhiệt, phạt tiện nghi, năng lượng và phát thải. Tìm mẫu lặp lại trên các ca development khác trước khi chọn điều kiện thử. | Xác định điều kiện quan sát được có thể giữ mục tiêu comfort một cách chọn lọc. | Chẩn đoán development trước. Chỉ thử biến thể nếu thấy hiệu ứng lặp lại trên nhiều ca. |
+| 1 | Đo lợi ích theo reward của việc giữ hay nới dải nhiệt theo vùng vào cuối giờ. | Chạy các cặp 30–60 phút từ cùng trạng thái V1 ở Denver-8, Fairbanks-1 và một tòa nhà development khác. Đo tiện nghi cả ở vùng được đổi và vùng lân cận, cùng năng lượng và carbon. | Tìm quyết định có lợi lặp lại trên nhiều ca để làm nhãn huấn luyện. | Chạy các cửa sổ ghép cặp trước khi chọn model hoặc chạy episode đầy đủ. |
 
 ## Hướng đã thử
+
+**Phân loại occupancy theo vùng gần biên tiện nghi.** Vòng 13 có 0/16.093 lượt vùng còn người trong nhóm V1 đã nới dải ở bốn ca train. Vòng 14 fit logistic trên các vùng V1 vẫn giữ tiện nghi. Precision trên hai ca holdout đạt 55,09% và 62,63%, dưới ngưỡng 95%. Cả hai vòng dừng trước đánh giá điều khiển. [Vòng 13](rounds/round-013-cloud-occupancy-risk/report.md) · [Vòng 14](rounds/round-014-cloud-vacancy/report.md)
 
 **Điều chỉnh đồng thời nhiệt độ gió cấp và lưu lượng từng vùng.** Vòng 12 xét 4.944 lượt làm lạnh cơ học trên quỹ đạo V1 trong mẫu 1.152 bước mỗi ca. Phoenix-5 và Singapore-3 giảm chi phí dự báo lần lượt 0,0000925% và 0,00663%. Mẫu Atlanta-2 có 0 lượt làm lạnh cơ học. Có 0/3 ca đạt ngưỡng mở development, vòng đóng `inconclusive` và chưa có local proxy. Chỉ thử lại nếu chẩn đoán trên nhiều cửa sổ có làm lạnh cơ học cho thấy mức tiết kiệm đáng kể sau khi tính điện quạt, điện làm lạnh và nhiệt sưởi lại. [Quyết định](rounds/round-012-joint-cooling/decision.json) · [Chẩn đoán](rounds/round-012-joint-cooling/shadow-screen.json)
 

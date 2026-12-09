@@ -1,0 +1,9 @@
+{
+  "candidate": "cloud-vacancy",
+  "date": "2026-12-09T10:43:56+00:00",
+  "reason": "Cả hai ca holdout trượt ngưỡng precision 95% đã chốt.",
+  "round": "round-014-cloud-vacancy",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}

@@ -136,3 +136,11 @@ Quyết định `rejected` ở development vì mức giảm so với B0 dưới 
 Phoenix-5 có 4 lệnh cải thiện trong 1.992 lượt làm lạnh cơ học và chi phí dự báo giảm **0,0000925%**. Singapore-3 có 250 lệnh cải thiện trong 2.952 lượt và chi phí dự báo giảm **0,00663%**. Cửa sổ Atlanta-2 không có lượt làm lạnh cơ học ở điểm lưới thường. Cả 254 lệnh cải thiện đều giữ áp suất V1. Điện làm lạnh dự báo giảm 0,11847 kWh, điện quạt tăng 0,00994 kWh và nhiệt sưởi lại giữ nguyên. [Chẩn đoán](rounds/round-012-joint-cooling/shadow-screen.json)
 
 Quyết định `inconclusive`. Có 0/3 ca đạt ngưỡng mở development, vốn yêu cầu ít nhất 2 ca có từ 10 lượt cải thiện và giảm chi phí dự báo từ 0,1%. Development chưa mở (0/6 cặp), nên ứng viên chưa có local proxy trên cặp 8.640 bước. Confirmation chưa mở (0/10), B0 vẫn là `best_local` và ứng viên chưa có public score. Mốc V1 **0.00952** vẫn có nguồn `team_reported` và chưa có submission ref. [Quyết định](rounds/round-012-joint-cooling/decision.json) · [Báo cáo](rounds/round-012-joint-cooling/report.md)
+
+## Vòng 13 · Kiểm tra vùng còn người sau khi V1 nới dải nhiệt
+
+Trên Codex Cloud, bốn ca train chạy 4.320 bước mỗi ca. Cả 16.093 lượt vùng-bước V1 đã nới dải và nhiệt độ sát hoặc ngoài biên tiện nghi đều có nhãn vùng trống. Tập fit có một lớp nên vòng dừng trước khi kiểm tra holdout hay đánh giá điều khiển. Kết quả áp dụng cho bốn ca đã thu thập. [Kiểm tra nhãn](rounds/round-013-cloud-occupancy-risk/label-audit.json) · [Báo cáo](rounds/round-013-cloud-occupancy-risk/report.md)
+
+## Vòng 14 · Dự báo vùng trống khi V1 vẫn giữ dải tiện nghi
+
+Mô hình logistic đã fit trên 13.797 lượt vùng-bước thuộc hai tòa nhà. Trên hai tòa nhà giữ riêng, precision của nhóm mô hình chọn là 55,09% ở Fairbanks-1 và 62,63% ở Denver-8, dưới ngưỡng 95% đã chốt. Nhóm được chọn có 2.129 và 2.125 lượt vùng còn người tương ứng. Vòng dừng trước smoke và chưa có local proxy hoặc điểm Kaggle của ứng viên. [Trọng số](rounds/round-014-cloud-vacancy/model.json) · [Báo cáo](rounds/round-014-cloud-vacancy/report.md)

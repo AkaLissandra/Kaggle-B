@@ -21,10 +21,11 @@ OUTPUT = CACHE / ROUND
 EXTENSION = WORK / "policy_extension.py"
 
 
-def collect(scenario, source, source_hash, steps, boundary, environment_hash):
+def collect(scenario, source, source_hash, steps, boundary, environment_hash,
+            *, output_dir=OUTPUT, policy_class="OccupancyRiskPolicy"):
     import matplotlib
 
-    output = OUTPUT / (scenario["id"].replace("/", "-") + ".npz")
+    output = output_dir / (scenario["id"].replace("/", "-") + ".npz")
     record = output.with_suffix(".json")
     signature = dict(
         input_sha256=scenario["input_sha256"], source_sha256=source_hash, steps=steps,
@@ -38,7 +39,7 @@ def collect(scenario, source, source_hash, steps, boundary, environment_hash):
             return metadata
 
     feature_blocks, label_blocks, transition_blocks = [], [], []
-    base = simulator._load_policy(source, "OccupancyRiskPolicy")
+    base = simulator._load_policy(source, policy_class)
     feature_names = sys.modules[base.__module__].OCCUPANCY_FEATURES
 
     class Collector(base):
