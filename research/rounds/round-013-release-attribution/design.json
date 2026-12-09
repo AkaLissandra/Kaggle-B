@@ -1,0 +1,50 @@
+{
+  "hypothesis": "V1's paired local-proxy reduction is concentrated in episodes with more occupancy-released zone-steps, indicating selective comfort release contributes materially to its improvement.",
+  "mechanism": "V1 relaxes comfort targets for zones classified as empty after occupancy departure inference. Existing paired episode diagnostics expose released zone-steps and reward components without changing the policy.",
+  "intervention": "No policy intervention in this diagnostic round. Compare the archived complete V1 and B0 development pairs on the six registered scenarios; calculate per-scenario proxy delta and released zone-steps per 8,640 steps, then assess rank association and whether high-release episodes account for most net gain.",
+  "stop": "Close after calculating the predeclared diagnostic on six complete paired development episodes. Do not alter a policy or open confirmation. A follow-up policy round requires a consistent relationship across at least four scenarios and aggregate gain attribution above 50%.",
+  "min_relative_improvement": 0.01,
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "development_split": "flow_matched_dispatch_screen",
+  "confirmation_split": "confirmation",
+  "candidates": {
+    "release-attribution": {
+      "path": "research/policies/flow_matched_dispatch.py",
+      "class": "HeatBalanceDispatchPolicy"
+    }
+  },
+  "scenario_config": {
+    "splits": {
+      "flow_matched_dispatch_screen": [
+        "building_train_1/atlanta_2",
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_4/singapore_3"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "development": [
+      "building_train_1/atlanta_2",
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_4/singapore_3"
+    ]
+  },
+  "diagnostic_basis": {
+    "v1_round": "round-009-flow-matched-dispatch",
+    "thresholds": {
+      "min_scenarios_consistent": 4,
+      "min_gain_attribution_fraction": 0.5
+    }
+  },
+  "run_budget": {
+    "diagnostic_only": true,
+    "wall_clock_seconds": 900
+  }
+}
