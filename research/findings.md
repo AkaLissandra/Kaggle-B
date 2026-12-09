@@ -144,3 +144,7 @@ Trên Codex Cloud, bốn ca train chạy 4.320 bước mỗi ca. Cả 16.093 lư
 ## Vòng 14 · Dự báo vùng trống khi V1 vẫn giữ dải tiện nghi
 
 Mô hình logistic đã fit trên 13.797 lượt vùng-bước thuộc hai tòa nhà. Trên hai tòa nhà giữ riêng, precision của nhóm mô hình chọn là 55,09% ở Fairbanks-1 và 62,63% ở Denver-8, dưới ngưỡng 95% đã chốt. Nhóm được chọn có 2.129 và 2.125 lượt vùng còn người tương ứng. Vòng dừng trước smoke và chưa có local proxy hoặc điểm Kaggle của ứng viên. [Trọng số](rounds/round-014-cloud-vacancy/model.json) · [Báo cáo](rounds/round-014-cloud-vacancy/report.md)
+
+## Vòng 15 · Phân bổ nhiệt theo vùng vào đầu giờ
+
+Trên 18 cửa sổ ghép cặp 60 phút với V1, giảm biên sưởi ở vùng tự giữ nhiệt tăng reward cao nhất 0,00849%, còn chuyển một phần nhiệt sang vùng dễ hụt tiện nghi tăng tối đa 0,00279%. Cả hai trượt ngưỡng chẩn đoán 0,02% ở ít nhất hai ca. Vòng đóng trước development. [Báo cáo](rounds/round-015-cloud-morning-heat/report.md) · [Kết quả theo cửa sổ](rounds/round-015-cloud-morning-heat/snapshot-screen.json)
