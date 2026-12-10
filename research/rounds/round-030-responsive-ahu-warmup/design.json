@@ -1,0 +1,81 @@
+{
+  "candidates": {
+    "ahu-warmup": {
+      "class": "ResponsiveAHUWarmupPolicy",
+      "path": "research/policies/responsive_ahu_warmup.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "ahu_warmup_development",
+  "hypothesis": "Responsive's building-wide largest temperature deficit can start an AHU before its own zones need recovery, especially on cold mornings.",
+  "intervention": "On cold-weather morning heating recovery, compute a heating lead for each AHU using the same Responsive formula and the largest heating deficit anywhere on that AHU. Delay heating for that AHU only when wait exceeds both a one hour minimum and the local lead with an additional fifteen minute reserve. Preserve cooling recovery if a zone on the AHU is above its comfort high, all occupied control, and the 680-point V1 grid.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Responsive caps a single building-wide lead at three hours. It then conditions all AHUs during that interval. Giving a faster-recovering AHU a shorter window can reduce pre-occupancy conditioning while a cold AHU keeps the original window.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "ahu_warmup_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/fairbanks_4",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/denver_2"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_cold_proxy_improvement": 0.0015,
+    "min_cold_wins": 2,
+    "min_deferred_ahu_steps": 24,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/fairbanks_4",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen four 1440-step closed-loop pairs vs exact Responsive. Open full development only if at least 24 AHU-steps in total were deferred, at least two cold cases get a 0.15% proxy gain, and no case regresses by more than 0.5%. For full development, require both a 1% gain over B0 and a 0.5% gain over Responsive for confirmation, with at least two cold wins and no regression above 0.5% vs Responsive. Export any strict full B0 gain. Compare confirmed candidate with both B0 and exact Responsive on the same held cases."
+}
