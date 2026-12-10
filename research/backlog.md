@@ -64,3 +64,7 @@ Bộ tối ưu mới thua V1 1,866% trên bốn ca đủ tháng. Giữ V1 làm �
 ## Sau vòng 022
 
 Trọng số tiện nghi suy ra từ giả định phân đều số người gây kết quả xấu tại hai ca Fairbanks. Ưu tiên đo sai số theo vùng lạnh nhất trong các bước có người, rồi thử dự báo tải trên V1 với biên tiện nghi đối chứng. Khi đánh giá lại hệ số điện, thay riêng hệ số điện để xác định đóng góp của nó. Giữ lưới cơ sở 680 điểm. [Vòng 022](rounds/round-022-scorer-weights/report.md)
+
+## Sau vòng 028
+
+Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên tiện nghi khi ấm có lợi nhẹ ở development nhưng làm xấu phần lớn điểm tại Phoenix-3 trên tòa nhà giữ lại. Chi phí và phát thải tại ca đó chỉ thay đổi rất nhỏ. Thử dự phòng làm mát theo tải ở ca nóng development với Responsive làm đối chứng. [Vòng 028](rounds/round-028-responsive-climate/report.md)
