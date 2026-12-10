@@ -4,7 +4,7 @@
   "gateway_execution": "unverified",
   "internet_enabled": false,
   "kaggle_runtime_seconds": null,
-  "notebook": "residual-ridge.ipynb",
+  "notebook": "kaggle-b-r024-residual-ridge-experimental.ipynb",
   "notebook_sha256": "bb1e94e06fbfd1ea28a6c78380d4264a6a9af9a1441bb16be3ba1379057d5499",
   "output_file": null,
   "policy_class": "ResidualRidgePolicy",

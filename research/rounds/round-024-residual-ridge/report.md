@@ -17,4 +17,4 @@ Quyết định `rejected`. Chưa đạt tiêu chí đã chốt ở development.
 
 Xem `decision.json` để tra kết quả theo building, khí hậu, ca thoái lui, reward và đối chiếu scorer.
 
-Trên năm ca đủ tháng, ứng viên giảm proxy 0,154% so với B0. Chênh lệch cải thiện so với V1 là -0.0060% với 2 thắng, 0 hòa và 3 thua. Notebook offline đạt điều kiện xuất theo đối chứng B0. [So với V1](v1-comparison.json) · [Notebook](residual-ridge.ipynb)
+Trên năm ca đủ tháng, ứng viên giảm proxy 0,154% so với B0. Chênh lệch cải thiện so với V1 là -0.0060% với 2 thắng, 0 hòa và 3 thua. Notebook offline đạt điều kiện xuất theo đối chứng B0. [So với V1](v1-comparison.json) · [Notebook](kaggle-b-r024-residual-ridge-experimental.ipynb)
