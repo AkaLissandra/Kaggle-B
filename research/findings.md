@@ -192,3 +192,7 @@ R032 dùng nguyên phép chọn dispatch Responsive rồi giảm áp và mở va
 ## Vòng 036 · Gán bổ sung lượt rời đi theo tín hiệu nhiệt
 
 Hai ca Fairbanks có 1.441 lượt vùng-bước mới sát biên sưởi và 0 lượt còn người trong nhóm này. Denver có 57 lượt gán nhầm ngoài phạm vi sát biên. Vòng kín giảm proxy lần lượt 0,21654% và 0,20269% ở hai ca Fairbanks. Atlanta và Denver hòa. Mức giảm trung bình 0,197209% dưới ngưỡng 0,2%. [Báo cáo](rounds/round-036-responsive-partial-departures/report.md)
+
+## Vòng 037 · Ghép gán lượt rời đi và hạ áp quạt
+
+R037 thắng cả bốn ca 1.440 bước với mức giảm proxy 0,2516%. Trên bốn ca đủ 8.640 bước, R037 giảm 1,6364% so với B0 nhưng kém Responsive 0,2288%. Denver-2 và Fairbanks-1 thoái lui vì tăng phạt tiện nghi. Trên ba ca chung đủ tháng, R037 kém R032 0,3351%. Đã xuất notebook theo ngưỡng B0 và giữ nhãn thử nghiệm. [Báo cáo](rounds/round-037-responsive-vacancy-pressure/report.md)

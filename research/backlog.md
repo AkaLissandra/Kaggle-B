@@ -74,3 +74,5 @@ Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên ti�
 **Dùng hạ áp sau dispatch khi cần giữ quỹ đạo nhiệt.** Vòng 032 thắng bốn ca đủ tháng trước Responsive, giảm proxy 0,0567%. Có thể giữ quy tắc này độc lập để ghép với một ứng viên có hiệu quả lớn hơn. Vòng 031 đã cho thấy đổi thứ tự lựa chọn dispatch từ chi phí áp suất có thể làm Fairbanks thoái lui. [Vòng 032](rounds/round-032-responsive-pressure-trim/report.md)
 
 **Gán từng phần lượt rời đi.** R036 qua đối chiếu nhãn sát biên và cải thiện cả hai ca Fairbanks, với mức giảm trung bình bốn ca 0,197209%. Đo riêng phương án ghép với hạ áp sau dispatch của R032 để kiểm tra lợi ích tích lũy. [Vòng 036](rounds/round-036-responsive-partial-departures/report.md)
+
+**Gán vùng trống qua cả tháng.** R037 cho thấy kiểm tra 1.440 bước của R036 còn bỏ sót tình huống làm tiện nghi xấu đi tại Denver-2 và Fairbanks-1. Một mô hình gán sự kiện tiếp theo cần được đánh giá theo tòa nhà giữ lại và đối chiếu cả lượt vùng-bước gần biên nhiệt trong episode đủ tháng. [Vòng 037](rounds/round-037-responsive-vacancy-pressure/report.md)
