@@ -1,0 +1,84 @@
+{
+  "candidates": {
+    "climate-ensemble": {
+      "class": "ClimateEnsemblePolicy",
+      "path": "research/policies/climate_ensemble.py"
+    },
+    "reference-climate": {
+      "class": "ClimateAwarePolicy",
+      "path": "research/policies/climate_aware.py",
+      "sha256": "8411c127575bc9e804d81cecadb6ad3a2c0fd3be5621bcabd44a7958ab0ded17"
+    },
+    "v1": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "new_development",
+  "hypothesis": "Use two independently measured temperature-context rules in one V1 policy.",
+  "intervention": "Keep warm-buffer policy only during qualified mild or warm occupied periods. Add round-018 early recovery pacing at 90 minutes only when the live outside observation is at most 281.15 K. Use the round-016 early vacant recovery guard; retain all V1 actuator constraints.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "The warm-buffer variant scored better in mild and warm screening. The round-018 early recovery and empty morning policies showed a full-episode gain over B0 in cold scenarios.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "new_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2",
+        "building_train_5/phoenix_1"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_5/phoenix_1"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_changed_zone_steps": 20,
+    "min_cold_proxy_improvement": 0.0003,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_5/phoenix_1"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen against the exact round-023 variant. Require at least 0.03% incremental improvement on Fairbanks-1 and no regression above 0.5% on any screen case to open full development. Export a strict B0 gain, compare with exact V1, and use the registered gates for confirmation."
+}
