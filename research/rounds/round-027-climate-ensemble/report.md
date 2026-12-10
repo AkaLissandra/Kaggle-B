@@ -17,4 +17,4 @@ Quyết định `rejected`. Chưa đạt tiêu chí đã chốt ở development.
 
 Xem `decision.json` để tra kết quả theo building, khí hậu, ca thoái lui, reward và đối chiếu scorer.
 
-Ứng viên kết hợp sưởi sớm vòng 018 trong điều kiện lạnh với biên tiện nghi theo nhiệt độ ở vòng 023. So trên cả năm ca đủ tháng, local proxy giảm 0.426% so với B0, 0.267% so với V1 và 0.196% so với vòng 023. Đã xuất notebook offline theo tiêu chí vượt B0. [Đối chiếu](matched-comparisons.json) · [Notebook](climate-ensemble.ipynb)
+Ứng viên kết hợp sưởi sớm vòng 018 trong điều kiện lạnh với biên tiện nghi theo nhiệt độ ở vòng 023. So trên cả năm ca đủ tháng, local proxy giảm 0.426% so với B0, 0.267% so với V1 và 0.196% so với vòng 023. Đã xuất notebook offline theo tiêu chí vượt B0. [Đối chiếu](matched-comparisons.json) · [Notebook](kaggle-b-r027-climate-ensemble-experimental.ipynb)

@@ -4,7 +4,7 @@
   "gateway_execution": "unverified",
   "internet_enabled": false,
   "kaggle_runtime_seconds": null,
-  "notebook": "climate-ensemble.ipynb",
+  "notebook": "kaggle-b-r027-climate-ensemble-experimental.ipynb",
   "notebook_sha256": "8b6a202d871979a27225f6ef31796920c6e4558066bace346e85d26fd132441a",
   "output_file": null,
   "policy_class": "ClimateEnsemblePolicy",
