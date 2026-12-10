@@ -30,3 +30,5 @@ Metadata Kaggle của tệp tải lên bật Internet. Mã policy và launcher �
 Responsive gốc vượt ClimateAware 1,367%. Phần ghép thêm chỉ giảm 0,0080% so với Responsive gốc, với hai ca thắng, một ca hòa và một ca thua. Cả bốn policy đạt hợp đồng action trên mọi bước và qua đối chiếu với scorer starter kit. [So sánh ghép cặp](matched-comparisons.json)
 
 Đã xuất hai notebook offline. Bản đối chứng có mã policy trùng với cell người dùng gửi và dùng gateway chuẩn. Bản kết hợp vượt B0 1,614% và đủ điều kiện mở confirmation. [Notebook đối chứng offline](responsive-original-offline.ipynb) · [Notebook kết hợp](responsive-climate.ipynb)
+
+Đã đối chiếu với nhánh kết hợp sưởi sớm và biên khí hậu 027 trên bốn ca chung, có cùng dữ liệu, simulator, môi trường và số bước. Proxy của 027 là 0.012876322. Responsive gốc tốt hơn 027 1,210%, thắng cả bốn. Bản kết hợp mới tốt hơn 027 1,218%, cũng thắng cả bốn. [Số liệu đối chiếu](ensemble-comparison.json)
