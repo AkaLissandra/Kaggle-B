@@ -1,0 +1,9 @@
+{
+  "candidate": "ahu-warmup",
+  "date": "2026-12-10T05:46:23+00:00",
+  "reason": "Dừng ở sàng lọc. Không ca Fairbanks nào giảm proxy đủ 0,15%.",
+  "round": "round-030-responsive-ahu-warmup",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}

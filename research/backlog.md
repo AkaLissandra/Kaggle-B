@@ -68,3 +68,5 @@ Trọng số tiện nghi suy ra từ giả định phân đều số người g�
 ## Sau vòng 028
 
 Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên tiện nghi khi ấm có lợi nhẹ ở development nhưng làm xấu phần lớn điểm tại Phoenix-3 trên tòa nhà giữ lại. Chi phí và phát thải tại ca đó chỉ thay đổi rất nhỏ. Thử dự phòng làm mát theo tải ở ca nóng development với Responsive làm đối chứng. [Vòng 028](rounds/round-028-responsive-climate/report.md)
+
+**Lập lịch hồi nhiệt lạnh riêng theo AHU trên Responsive.** Vòng 030 giảm proxy trên hai cửa sổ Fairbanks nhưng cả hai mức giảm đều dưới 0,15%. Chỉ xem xét lại nếu có dấu hiệu cùng một tòa nhà có chênh lệch đáng kể về tốc độ hồi nhiệt giữa các AHU trên nhiều ngày lạnh. [Vòng 030](rounds/round-030-responsive-ahu-warmup/report.md)

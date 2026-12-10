@@ -180,3 +180,7 @@ Phép đo tốc độ 576 bước ở Denver cho thấy lưới 192 điểm cho 
 ## Vòng 028 · Responsive Dispatch và biên tiện nghi theo khí hậu
 
 Nhóm báo Responsive đạt **0.00939** trên Kaggle. Mã trong tệp gửi trùng SHA-256 của đối chứng. Trong bốn ca chung đủ tháng, Responsive gốc vượt ClimateAware 023 1,367% và ensemble 027 1,210%. Bản ghép giảm 0,0080% so với Responsive ở development. Trên mười ca confirmation, mức giảm so với B0 là 0,494%, dưới ngưỡng 1%. Trên ba ca đối chứng trực tiếp với Responsive ở confirmation, bản ghép kém 0,541%, chủ yếu do tiện nghi ở Phoenix-3. Đóng vòng và giữ Responsive gốc làm mốc Kaggle do nhóm báo. [Báo cáo](rounds/round-028-responsive-climate/report.md)
+
+## Vòng 030 · Hồi nhiệt theo từng AHU trên Responsive
+
+Sàng lọc ghép cặp trên 1.440 bước với Responsive gốc cho hai ca cải thiện. Fairbanks-1 giảm 0,0642% và Fairbanks-2 giảm 0,1389%. Denver-2 và Fairbanks-4 hòa. Có 51 lượt AHU hoãn bật và 0 action dự phòng do lỗi. Không ca nào đạt ngưỡng giảm 0,15%, nên đóng vòng trước development. [Báo cáo](rounds/round-030-responsive-ahu-warmup/report.md)
