@@ -1,0 +1,391 @@
+{
+  "development_buildings": [
+    "building_train_1",
+    "building_train_2",
+    "building_train_4",
+    "building_train_5"
+  ],
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_1/phoenix_5",
+    "building_train_2/fairbanks_2",
+    "building_train_4/denver_2",
+    "building_train_4/singapore_3",
+    "building_train_5/phoenix_1"
+  ],
+  "train_rows": 5763,
+  "train_positive_rows": 2085,
+  "max_export_prob_diff": 1.8594244366454404e-07,
+  "lobo": {
+    "0.90": {
+      "pooled": {
+        "uncredited_true_deps": 642,
+        "tp": 595,
+        "fp": 2,
+        "precision": 0.9966499162479062,
+        "recall": 0.926791277258567,
+        "near_band_selected": 507,
+        "near_band_fp": 2,
+        "near_band_fp_rate": 0.0039447731755424065
+      },
+      "by_scenario": {
+        "building_train_1/fairbanks_1": {
+          "uncredited_true_deps": 106,
+          "tp": 96,
+          "fp": 1,
+          "precision": 0.9896907216494846,
+          "recall": 0.9056603773584906,
+          "near_band_selected": 91,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.01098901098901099
+        },
+        "building_train_1/phoenix_5": {
+          "uncredited_true_deps": 127,
+          "tp": 127,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "near_band_selected": 124,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_2/fairbanks_2": {
+          "uncredited_true_deps": 296,
+          "tp": 273,
+          "fp": 1,
+          "precision": 0.9963503649635036,
+          "recall": 0.9222972972972973,
+          "near_band_selected": 217,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.004608294930875576
+        },
+        "building_train_4/denver_2": {
+          "uncredited_true_deps": 37,
+          "tp": 27,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7297297297297297,
+          "near_band_selected": 14,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/singapore_3": {
+          "uncredited_true_deps": 51,
+          "tp": 51,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "near_band_selected": 51,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_5/phoenix_1": {
+          "uncredited_true_deps": 25,
+          "tp": 21,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.84,
+          "near_band_selected": 10,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        }
+      }
+    },
+    "0.95": {
+      "pooled": {
+        "uncredited_true_deps": 642,
+        "tp": 574,
+        "fp": 2,
+        "precision": 0.9965277777777778,
+        "recall": 0.8940809968847352,
+        "near_band_selected": 489,
+        "near_band_fp": 2,
+        "near_band_fp_rate": 0.00408997955010225
+      },
+      "by_scenario": {
+        "building_train_1/fairbanks_1": {
+          "uncredited_true_deps": 106,
+          "tp": 90,
+          "fp": 1,
+          "precision": 0.989010989010989,
+          "recall": 0.8490566037735849,
+          "near_band_selected": 86,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.011627906976744186
+        },
+        "building_train_1/phoenix_5": {
+          "uncredited_true_deps": 127,
+          "tp": 127,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "near_band_selected": 124,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_2/fairbanks_2": {
+          "uncredited_true_deps": 296,
+          "tp": 262,
+          "fp": 1,
+          "precision": 0.9961977186311787,
+          "recall": 0.8851351351351351,
+          "near_band_selected": 207,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.004830917874396135
+        },
+        "building_train_4/denver_2": {
+          "uncredited_true_deps": 37,
+          "tp": 25,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6756756756756757,
+          "near_band_selected": 12,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/singapore_3": {
+          "uncredited_true_deps": 51,
+          "tp": 50,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9803921568627451,
+          "near_band_selected": 50,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_5/phoenix_1": {
+          "uncredited_true_deps": 25,
+          "tp": 20,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8,
+          "near_band_selected": 10,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        }
+      }
+    },
+    "0.97": {
+      "pooled": {
+        "uncredited_true_deps": 642,
+        "tp": 562,
+        "fp": 2,
+        "precision": 0.9964539007092199,
+        "recall": 0.8753894080996885,
+        "near_band_selected": 479,
+        "near_band_fp": 2,
+        "near_band_fp_rate": 0.0041753653444676405
+      },
+      "by_scenario": {
+        "building_train_1/fairbanks_1": {
+          "uncredited_true_deps": 106,
+          "tp": 85,
+          "fp": 1,
+          "precision": 0.9883720930232558,
+          "recall": 0.8018867924528302,
+          "near_band_selected": 81,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.012345679012345678
+        },
+        "building_train_1/phoenix_5": {
+          "uncredited_true_deps": 127,
+          "tp": 127,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "near_band_selected": 124,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_2/fairbanks_2": {
+          "uncredited_true_deps": 296,
+          "tp": 258,
+          "fp": 1,
+          "precision": 0.9961389961389961,
+          "recall": 0.8716216216216216,
+          "near_band_selected": 204,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.004901960784313725
+        },
+        "building_train_4/denver_2": {
+          "uncredited_true_deps": 37,
+          "tp": 23,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6216216216216216,
+          "near_band_selected": 11,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/singapore_3": {
+          "uncredited_true_deps": 51,
+          "tp": 49,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9607843137254902,
+          "near_band_selected": 49,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_5/phoenix_1": {
+          "uncredited_true_deps": 25,
+          "tp": 20,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8,
+          "near_band_selected": 10,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        }
+      }
+    },
+    "0.98": {
+      "pooled": {
+        "uncredited_true_deps": 642,
+        "tp": 546,
+        "fp": 2,
+        "precision": 0.9963503649635036,
+        "recall": 0.8504672897196262,
+        "near_band_selected": 463,
+        "near_band_fp": 2,
+        "near_band_fp_rate": 0.004319654427645789
+      },
+      "by_scenario": {
+        "building_train_1/fairbanks_1": {
+          "uncredited_true_deps": 106,
+          "tp": 82,
+          "fp": 1,
+          "precision": 0.9879518072289156,
+          "recall": 0.7735849056603774,
+          "near_band_selected": 78,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.01282051282051282
+        },
+        "building_train_1/phoenix_5": {
+          "uncredited_true_deps": 127,
+          "tp": 125,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.984251968503937,
+          "near_band_selected": 122,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_2/fairbanks_2": {
+          "uncredited_true_deps": 296,
+          "tp": 248,
+          "fp": 1,
+          "precision": 0.9959839357429718,
+          "recall": 0.8378378378378378,
+          "near_band_selected": 194,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.005154639175257732
+        },
+        "building_train_4/denver_2": {
+          "uncredited_true_deps": 37,
+          "tp": 23,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.6216216216216216,
+          "near_band_selected": 11,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/singapore_3": {
+          "uncredited_true_deps": 51,
+          "tp": 48,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9411764705882353,
+          "near_band_selected": 48,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_5/phoenix_1": {
+          "uncredited_true_deps": 25,
+          "tp": 20,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8,
+          "near_band_selected": 10,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        }
+      }
+    },
+    "0.99": {
+      "pooled": {
+        "uncredited_true_deps": 642,
+        "tp": 405,
+        "fp": 1,
+        "precision": 0.9975369458128078,
+        "recall": 0.6308411214953271,
+        "near_band_selected": 344,
+        "near_band_fp": 1,
+        "near_band_fp_rate": 0.0029069767441860465
+      },
+      "by_scenario": {
+        "building_train_1/fairbanks_1": {
+          "uncredited_true_deps": 106,
+          "tp": 55,
+          "fp": 1,
+          "precision": 0.9821428571428571,
+          "recall": 0.5188679245283019,
+          "near_band_selected": 54,
+          "near_band_fp": 1,
+          "near_band_fp_rate": 0.018518518518518517
+        },
+        "building_train_1/phoenix_5": {
+          "uncredited_true_deps": 127,
+          "tp": 115,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.905511811023622,
+          "near_band_selected": 112,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_2/fairbanks_2": {
+          "uncredited_true_deps": 296,
+          "tp": 152,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5135135135135135,
+          "near_band_selected": 114,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/denver_2": {
+          "uncredited_true_deps": 37,
+          "tp": 19,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5135135135135135,
+          "near_band_selected": 9,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_4/singapore_3": {
+          "uncredited_true_deps": 51,
+          "tp": 45,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8823529411764706,
+          "near_band_selected": 45,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        },
+        "building_train_5/phoenix_1": {
+          "uncredited_true_deps": 25,
+          "tp": 19,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.76,
+          "near_band_selected": 10,
+          "near_band_fp": 0,
+          "near_band_fp_rate": 0.0
+        }
+      }
+    }
+  }
+}

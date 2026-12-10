@@ -1,0 +1,83 @@
+{
+  "candidates": {
+    "ml-occupancy": {
+      "class": "ResponsiveMLOccupancyPolicy",
+      "path": "research/policies/responsive_ml_occupancy.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "ml_occupancy_development",
+  "hypothesis": "A compact Gradient Boosted Decision Tree trained strictly on simulator departure labels with causal 2-step thermal-persistence features (innovation at t0, confirmation at t0+1, load drop, per-zone noise, HVAC jump, and event-level headcount conservation) will recover 65%-95% of uncredited afternoon departures with <1% held-out near-band false-positive rate and substantially reduce closed-loop local proxy across both cooling and heating climates by releasing provably empty zones on both heating and cooling bands.",
+  "intervention": "Keep exact ResponsiveDispatchPolicy on the full 680-point grid plus economizer points, plus R032 post-selection pressure trim and 18:55 terminal cutoff (scored at 19:00 eco/empty). For afternoon departure events (hour < 19) that Responsive did not credit, wait 1 causal step (5 minutes) to compute 25 strictly causal 2-step features, score candidate zones with an embedded pure-NumPy 60-tree depth-3 GBDT trained only on development buildings (building_train_1, _2, _4, _5), enforce event-level headcount conservation and risk-aware probability thresholds that tighten as remaining num_occupants decreases or capacity == 1, revoke ML credits on any capacity/conservation contradiction, and release confirmed empty zones on both heating (comfort_low - 3 K) and cooling (comfort_high + 10 K) targets.",
+  "lobo_gate": {
+    "max_near_band_fp_rate": 0.01,
+    "min_precision": 0.985,
+    "min_recall_uncredited": 0.5
+  },
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Oracle afternoon vacancy audits on 1,440 steps showed +4.25% headroom on phoenix_5, +2.59% on denver_2, +1.41% on atlanta_2, and +0.60% on fairbanks_1 (mean +1.58%). Responsive discards 44%-67% of afternoon departure events whenever any zone is ambiguous or multiple people depart simultaneously, and R036 only relaxed heating targets using 1-step innovation without per-zone noise or 2-step persistence confirmation. Because a real person departure causes a permanent -70 W step drop while 1-step transient disturbances rebound positively at t0+1 (+0.84x vs -0.16x under DISTURBANCE_RATE=0.84), a nonlinear tree model on causal 2-step features cleanly separates real departures from transients across unseen buildings.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "ml_occupancy_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "max_proxy_regression": 0.002,
+    "min_mean_improvement": 0.005,
+    "min_wins": 3,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "First pass strict 4-building Leave-One-Building-Out gate (precision >= 98.5%, held-out near-band FP rate <= 1.0%, recall >= 50%). Then run smoke (288 steps) and 1,440-step paired closed-loop screen against Responsive; open full 8,640-step paired development against B0 and Responsive if mean screen proxy improves >= 0.5%, >= 3/4 cases win, and no case regresses > 0.2%. Export offline notebook if full development beats B0; open confirmation on unseen buildings (building_train_7, _8) if full development beats B0 >= 1.0%, beats Responsive >= 0.5%, and no scenario regresses > 0.2% vs Responsive."
+}
