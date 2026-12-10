@@ -2,10 +2,11 @@
 
 Mục tiêu của nhóm là top 100. Responsive Dispatch đạt **0.00939** trên Kaggle theo báo cáo của nhóm, với mốc top 100 **0.00912** do nhóm cung cấp. Notebook Responsive của thành viên đã nộp được lưu với tên `reference-r028-responsive-original-already-submitted.ipynb` để đối chứng.
 
-- **Ứng viên mới có bằng chứng local tốt nhất hiện tại** là R032 Pressure Trim. So với Responsive, proxy giảm **0,0567%** và thắng bốn ca đủ tháng. Bản thử chưa có public score. [Báo cáo R032](rounds/round-032-responsive-pressure-trim/report.md) · [Notebook R032](rounds/round-032-responsive-pressure-trim/kaggle-b-r032-pressure-trim-experimental.ipynb)
-- **Vòng mới nhất** là R037. Proxy giảm **1,6364%** so với B0 và tăng **0,2288%** so với Responsive trên bốn ca đủ tháng. R037 mang nhãn thử nghiệm. [Báo cáo R037](rounds/round-037-responsive-vacancy-pressure/report.md) · [Notebook R037](rounds/round-037-responsive-vacancy-pressure/kaggle-b-r037-vacancy-pressure-experimental.ipynb)
-- **Hai hướng lai vật lý và ML** là hồi quy tải nhiệt R024 và hiệu chỉnh bù trễ cảm biến R033. R033 giảm MAE 40,12% ở Fairbanks-1, còn proxy sàng lọc trung bình kém Responsive 0,1543%. Đọc báo cáo trên nhánh tương ứng.
-- **Các ràng buộc nghiên cứu** gồm giữ lưới 680 điểm, so với B0 và Responsive gốc, dùng cặp đủ 8.640 bước cho quyết định và đặt tên notebook theo số vòng. [Hướng dẫn làm việc](../AGENTS.md) · [Quy trình nghiên cứu](protocol.md)
+- **Ứng viên mới có bằng chứng đủ 8.640 bước tốt nhất hiện tại** là R032 Pressure Trim. So với Responsive, proxy giảm **0,0567%** và thắng bốn ca đủ tháng. Bản thử chưa có public score. [Báo cáo R032](rounds/round-032-responsive-pressure-trim/report.md) · [Notebook R032](rounds/round-032-responsive-pressure-trim/kaggle-b-r032-pressure-trim-experimental.ipynb)
+- **Vòng mới nhất & triển vọng nhất (chờ chạy development đủ 8.640 bước)** là **R040 (`exp/040-ml-hybrid-dispatch`)**. LOBO 4 tòa development đạt precision **99,83%**, near-band FP **0,20% (1/501)**, recall **91,74%**. Smoke 6/6 đạt. Sàng lọc vòng kín 6 ca 1.440 bước giảm proxy **+1,6944%** so với Responsive gốc, thắng **6/6 ca**, thoái lui tối đa **0,0000%** (chưa có kết quả 8.640 bước và chưa có public score). [Báo cáo R040](rounds/round-040-ml-hybrid-dispatch/report.md)
+- **Vòng đối chứng ML thuần** là **R039 (`exp/039-ml-occupancy-attribution`)**: LOBO `@0.95` precision 99,65%, near-band FP 0,41% (2/489), sàng lọc 4 ca 1.440 bước **+1,1435%** so với Responsive, thắng 4/4 ca (chờ chạy development đủ tháng).
+- **Hai hướng lai vật lý và ML trước đó** là hồi quy tải nhiệt R024 và hiệu chỉnh bù trễ cảm biến R033. R033 giảm MAE 40,12% ở Fairbanks-1, còn proxy sàng lọc trung bình kém Responsive 0,1543%. Đọc báo cáo trên nhánh tương ứng.
+- **Các ràng buộc nghiên cứu** gồm giữ lưới 680 điểm, so với B0 và Responsive gốc, dùng cặp đủ 8.640 bước cho quyết định, không đụng `building_train_7`/`_8` trước confirmation, và đặt tên notebook theo số vòng. [Hướng dẫn làm việc](../AGENTS.md) · [Quy trình nghiên cứu](protocol.md)
 
 ## Nhánh nghiên cứu
 
@@ -27,5 +28,8 @@ Mục tiêu của nhóm là top 100. Responsive Dispatch đạt **0.00939** trê
 | `exp/035-responsive-coast-control` | Tích nhiệt để nghỉ quạt bước sau |
 | `exp/036-responsive-partial-departures` | Gán một phần lượt rời đi qua tín hiệu nhiệt |
 | `exp/037-responsive-vacancy-pressure` | Ghép phát hiện vùng trống và hạ áp |
+| `exp/038-deadband-pulse-coast` | Deadband pulse-coast (đóng `inconclusive` ở sàng lọc: `+0,2049%`, Denver `-0,553%`) |
+| `exp/039-ml-occupancy-attribution` | GBDT 2-bước gán rời đi + giải phóng dải kép + R032 (`+1,1435%` 4/4 ca sàng lọc) |
+| `exp/040-ml-hybrid-dispatch` | GBDT có chặn vật lý + nạp/xả boiler + lead time toàn cục + R032 (`+1,6944%` 6/6 ca sàng lọc, chờ development 8.640 bước) |
 
-Tài khoản tiếp tục công việc có thể checkout nhánh `exp/037-responsive-vacancy-pressure` để đọc hồ sơ mới nhất. Mã và kết quả của từng hướng độc lập nằm ở các nhánh trên.
+Tài khoản hoặc trợ lý tiếp tục công việc nên checkout nhánh `exp/040-ml-hybrid-dispatch` để đọc hồ sơ mới nhất ([Báo cáo R040](rounds/round-040-ml-hybrid-dispatch/report.md)) và chạy tiếp `development` đủ 8.640 bước cho `round-040-ml-hybrid-dispatch`. Mã và kết quả của từng hướng độc lập nằm ở các nhánh trên.

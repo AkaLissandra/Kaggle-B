@@ -196,3 +196,16 @@ Hai ca Fairbanks có 1.441 lượt vùng-bước mới sát biên sưởi và 0 
 ## Vòng 037 · Ghép gán lượt rời đi và hạ áp quạt
 
 R037 thắng cả bốn ca 1.440 bước với mức giảm proxy 0,2516%. Trên bốn ca đủ 8.640 bước, R037 giảm 1,6364% so với B0 nhưng kém Responsive 0,2288%. Denver-2 và Fairbanks-1 thoái lui vì tăng phạt tiện nghi. Trên ba ca chung đủ tháng, R037 kém R032 0,3351%. Đã xuất notebook theo ngưỡng B0 và giữ nhãn thử nghiệm. [Báo cáo](rounds/round-037-responsive-vacancy-pressure/report.md)
+
+## Vòng 038 · Deadband Pulse-Coast (nhánh `exp/038-deadband-pulse-coast`)
+
+Đóng `inconclusive` ngay ở bước sàng lọc 1.440 bước: trung bình giảm `+0,2049%` so với Responsive nhưng `denver_2` thoái lui `-0,553%`. Không mở rộng sang development.
+
+## Vòng 039 · Gán lượt rời đi bằng ML GBDT 2-bước (nhánh `exp/039-ml-occupancy-attribution`)
+
+`ResponsiveMLOccupancyPolicy` nhúng GBDT 60 cây độ sâu 3 thuần NumPy trên 25 đặc trưng nhân quả 2 bước (trễ 5 phút), kết hợp bảo toàn tổng số người, giải phóng dải kép (sưởi + làm mát), cắt cuối ngày `18:55`, `HOT_WATER_IDLE = 310 K` và hạ áp quạt R032. Kiểm định LOBO trên 4 tòa development giữ riêng (`@0.95`): precision `99,65%`, near-band FP `2/489 (0,41%)`. Smoke 6/6 đạt. Sàng lọc vòng kín 4 ca 1.440 bước giảm proxy **+1,1435%** so với Responsive, thắng **4/4 ca** (thoái lui `0,000%`). Chưa chạy development đủ 8.640 bước.
+
+## Vòng 040 · Lai ML có chặn vật lý + Quản lý bồn Boiler + Lead Time toàn cục (nhánh `exp/040-ml-hybrid-dispatch`)
+
+`ResponsiveMLHybridPolicy` (SHA-256 `7f8a96c7...`) giữ nguyên lưới cơ sở 680 điểm (+ economizer) và nâng cấp R039 với: (1) GBDT có chặn vật lý (`0.55 <= persist2 <= 1.65`, `zone_noise_person <= 0.65`, `spread0 <= 0.40`, `peak >= 0.5 * nz`, ngưỡng `0.88/0.94/0.975`) đạt LOBO `@0.88` precision **99,83%**, recall **91,74%**, near-band FP **1/501 (0,20%)** trên 4 tòa development; (2) nạp trước bồn boiler khi AHU còn tắt, tăng `350 K` theo áp bơm trước `16:30`, xả bồn về `310 K` từ `17:30`, và hạ `310 K` khi thời tiết ôn hòa; (3) lead time sáng thích nghi toàn cục kèm hoãn bật theo từng AHU (`steps_left = max(1, wait * 12 - 2)`); (4) đệm làm mát rạng sáng (`-0.15 K` khi `> 296 K`) và hạ áp R032. Smoke 6/6 đạt hợp đồng action. Sàng lọc 6 ca 1.440 bước ghép cặp Responsive giảm proxy **+1,6944%** (`0.013730 -> 0.013497`), thắng **6/6 ca** (`fairbanks_1 +1,34%`, `phoenix_5 +2,30%`, `fairbanks_2 +1,49%`, `denver_2 +1,87%`, `singapore_3 +2,25%`, `atlanta_2 +8,64%`), thoái lui tối đa **0,0000%**. Chưa chạy `development` đủ 8.640 bước và chưa mở `confirmation` (tạm dừng theo yêu cầu bàn giao). [Báo cáo R040](rounds/round-040-ml-hybrid-dispatch/report.md)
+
