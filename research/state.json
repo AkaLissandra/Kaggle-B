@@ -1,7 +1,5 @@
 {
-  "active_rounds": {
-    "round-035-responsive-coast-control": "research/rounds/round-035-responsive-coast-control/manifest.json"
-  },
+  "active_rounds": {},
   "baseline": {
     "class": "HeatBalanceDispatchPolicy",
     "path": "research/policies/b0.py",

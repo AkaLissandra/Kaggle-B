@@ -1,0 +1,9 @@
+{
+  "candidate": "coast-control",
+  "date": "2026-12-10T10:20:49+00:00",
+  "reason": "Dừng ở sàng lọc. Chỉ có 9 lượt chấp nhận tích nhiệt và mức giảm proxy 0,000338%.",
+  "round": "round-035-responsive-coast-control",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}
