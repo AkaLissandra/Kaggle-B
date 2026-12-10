@@ -17,4 +17,4 @@ Quyết định `rejected`. Chưa đạt tiêu chí đã chốt ở development.
 
 Xem `decision.json` để tra kết quả theo building, khí hậu, ca thoái lui, reward và đối chiếu scorer.
 
-Trên năm ca đủ tháng, local proxy đạt 0.012362061, giảm 0,231% so với B0 và 0,071% so với V1. So với V1, ứng viên thắng ba ca và hòa hai ca Fairbanks. Kết quả dưới ngưỡng mở confirmation. Notebook offline đã xuất và kiểm tra hash policy. [So với V1](v1-comparison.json) · [Notebook](climate-aware.ipynb)
+Trên năm ca đủ tháng, local proxy đạt 0.012362061, giảm 0,231% so với B0 và 0,071% so với V1. So với V1, ứng viên thắng ba ca và hòa hai ca Fairbanks. Kết quả dưới ngưỡng mở confirmation. Notebook offline đã xuất và kiểm tra hash policy. [So với V1](v1-comparison.json) · [Notebook](kaggle-b-r023-climate-aware-experimental.ipynb)
