@@ -188,3 +188,7 @@ Trên bốn cặp 1.440 bước với Responsive gốc, proxy giảm ở Atlanta
 ## Vòng 032 · Hạ áp quạt sau khi chọn phương án nhiệt
 
 R032 dùng nguyên phép chọn dispatch Responsive rồi giảm áp và mở van gió giữ cùng lưu lượng. Thắng cả bốn cặp đủ tháng trước Responsive, giảm proxy từ 0.012720484 xuống 0.012713269 (0,0567%). Mức giảm so với B0 là 1,6620%. Scorer đối chiếu đủ bốn ca cho từng policy, không có action dự phòng do lỗi. Đã xuất notebook offline thử nghiệm theo ngưỡng B0. Mức cải thiện so với Responsive còn dưới ngưỡng mở confirmation 0,5%. [Báo cáo](rounds/round-032-responsive-pressure-trim/report.md)
+
+## Vòng 036 · Gán bổ sung lượt rời đi theo tín hiệu nhiệt
+
+Hai ca Fairbanks có 1.441 lượt vùng-bước mới sát biên sưởi và 0 lượt còn người trong nhóm này. Denver có 57 lượt gán nhầm ngoài phạm vi sát biên. Vòng kín giảm proxy lần lượt 0,21654% và 0,20269% ở hai ca Fairbanks. Atlanta và Denver hòa. Mức giảm trung bình 0,197209% dưới ngưỡng 0,2%. [Báo cáo](rounds/round-036-responsive-partial-departures/report.md)

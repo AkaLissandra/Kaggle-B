@@ -72,3 +72,5 @@ Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên ti�
 **Áp suất quạt thấp với cùng lưu lượng.** Vòng 031 tính lại áp suất trước khi xếp hạng các phương án. Ba ca giảm nhẹ nhưng Fairbanks-1 thoái lui. Kiểm tra riêng việc đổi áp suất và van gió sau khi Responsive chọn phương án để đo hiệu quả khi giữ nguyên quyết định nhiệt. [Vòng 031](rounds/round-031-responsive-pressure-reset/report.md)
 
 **Dùng hạ áp sau dispatch khi cần giữ quỹ đạo nhiệt.** Vòng 032 thắng bốn ca đủ tháng trước Responsive, giảm proxy 0,0567%. Có thể giữ quy tắc này độc lập để ghép với một ứng viên có hiệu quả lớn hơn. Vòng 031 đã cho thấy đổi thứ tự lựa chọn dispatch từ chi phí áp suất có thể làm Fairbanks thoái lui. [Vòng 032](rounds/round-032-responsive-pressure-trim/report.md)
+
+**Gán từng phần lượt rời đi.** R036 qua đối chiếu nhãn sát biên và cải thiện cả hai ca Fairbanks, với mức giảm trung bình bốn ca 0,197209%. Đo riêng phương án ghép với hạ áp sau dispatch của R032 để kiểm tra lợi ích tích lũy. [Vòng 036](rounds/round-036-responsive-partial-departures/report.md)
