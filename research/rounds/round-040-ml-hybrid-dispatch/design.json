@@ -1,0 +1,85 @@
+{
+  "candidates": {
+    "ml-hybrid": {
+      "class": "ResponsiveMLHybridPolicy",
+      "path": "research/policies/responsive_ml_hybrid.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Combining physics-guarded 2-step thermal-persistence GBDT departure attribution (0.55 <= persist2 <= 1.65, zone_noise_person <= 0.65, thresholds 0.88/0.94/0.975: 99.83% LOBO precision, 0.20% near-band FP, 91.7% uncredited recall) with AHUs-OFF boiler tank pre-charge, adaptive pump-optimal boiler boost, late-day tank thermal drain, mild-weather 310 K boiler setback, universal adaptive morning lead time with per-AHU pre-recovery deferral, cooling-only dawn comfort cushion (>296 K), exact flow-preserving R032 static pressure trim, and 18:55 terminal cutoff will reduce closed-loop local proxy across all climates and buildings by >= 1.2% vs Responsive and >= 2.0% vs B0 while maintaining comfort.",
+  "intervention": "Implement self-contained ResponsiveMLHybridPolicy preserving the exact 680-point base dispatch grid plus economizer points: (1) embedded pure-NumPy 60-tree depth-3 GBDT on 25 strictly causal 2-step features with physical guards (0.55 <= persist2 <= 1.65, znp <= 0.65, spread0 <= 0.40), risk-aware thresholds (0.88 / 0.94 if count<12 / 0.975 if count<5), peak >= 0.5*nz gate, conservation/contradiction revocation, and dual-band heating/cooling release; (2) AHUs-OFF boiler tank pre-charge (350 K in extreme cold/freezing, 340 K in cool heating mornings), adaptive pump-optimal 350 K boost (p > 3.5 bar before 16:30), late-day 310 K tank drain (17:30-18:55 when water > 318 K & p < 5 bar), and mild-weather 310 K boiler setback (>285 K & p < 0.8 bar); (3) universal adaptive lead time (cold k=0.08; non-cold min 0.30 h, k=0.06 cool / 0.03 warm, steps_left = max(1, wait*12 - 2)) with per-AHU pre-recovery deferral; (4) cooling-only dawn cushion (-0.15 K at 05:45-06:20 when daily_outside > 296 K); (5) exact flow-preserving R032 static pressure trim and 18:55 terminal cutoff.",
+  "lobo_gate": {
+    "max_near_band_fp_rate": 0.005,
+    "min_precision": 0.99,
+    "min_recall_uncredited": 0.85
+  },
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Held-out 4-building LOBO error inspection showed 3/4 remaining GBDT false positives had implausible persist2 (<0.55 or >1.65) or high zone_noise_person (>0.65); adding explicit physical plausibility guards cuts held-out near-band FP rate from 0.41% to 0.20% (1/501) while lifting uncredited recall to 91.7% (and 91.6% with 0 FP on 85-zone building_train_2). Orthogonally, simulator physics audits revealed four major inefficiencies in ResponsiveDispatchPolicy: (1) morning preheat in cold/cool climates runs AHUs early (hard-floored at 45 min when outside >= 257 K) while boiler water is still 310-320 K, drawing cold outdoor ventilation air unnecessarily; pre-charging the boiler tank while AHUs stay OFF plus adaptive per-AHU lead time cuts ventilation gas loss without comfort harm; (2) under high coil load (pump > 3.5 bar), 350 K water cuts pump electricity ~6x (far exceeding ~219 W extra standing loss), while draining stored tank heat into the building during 17:30-18:55 recovers energy otherwise lost overnight and holding 310 K in mild weather (>285 K, p < 0.8 bar) cuts standing loss 46%; (3) in hot mornings (>296 K), a -0.15 K cooling-only dawn cushion (05:45-06:20) slashes high-weight low-occupancy hour-06 comfort regret by >40%; (4) exact flow-preserving R032 pressure trim and 18:55 terminal cutoff eliminate pure fan/final-step waste.",
+  "min_relative_improvement": 0.02,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.0015,
+    "min_mean_improvement": 0.012,
+    "min_wins": 5,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 4-building LOBO gate (precision >= 99.0%, near-band FP <= 0.5%, recall >= 85%), pass smoke (288 steps, 0 action/fallback errors), pass 6-scenario 1,440-step paired closed-loop screen against Responsive (mean improvement >= 1.2%, >= 5/6 wins, worst regression <= 0.15%). Then run full 8,640-step paired development against B0 and Responsive; export offline notebook if beating B0, and open held-out confirmation (building_train_7, _8) if beating B0 >= 2.0% and Responsive >= 0.8% with worst scenario regression <= 0.2% vs Responsive."
+}
