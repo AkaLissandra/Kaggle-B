@@ -176,3 +176,7 @@ Bộ tối ưu mới giữ mô hình nhiệt B0 và thay cách chọn lệnh HVA
 Ứng viên giữ lưới 680 điểm của V1 và thay trọng số điện và tiện nghi dựa theo scorer công khai. Trên bốn ca đủ 8.640 bước, local proxy đạt **0.015697520**, kém B0 **4,674%** và V1 **4,794%**. Atlanta và Denver cải thiện nhẹ, còn Fairbanks-1 kém V1 6,357% và Fairbanks-2 kém 1,837%. Hai thành phần năng lượng và phát thải giảm, nhưng độ lớn phạt tiện nghi tăng từ 10,824 lên 65,295 trên bốn ca. Đã kiểm tra riêng nhánh đổi trọng số lúc có người trên Denver. Quyết định `rejected`. [Báo cáo](rounds/round-022-scorer-weights/report.md)
 
 Phép đo tốc độ 576 bước ở Denver cho thấy lưới 192 điểm cho reward kém 0,1103%. Numba trên lưới 680 cho chuỗi action y hệt V1 và giảm CPU trong dispatch sau khi loại biên dịch. Phép đo toàn lượt không cho thấy tăng tốc. Theo yêu cầu nhóm, giữ 680 điểm cho policy. [Đo tốc độ](rounds/round-022-scorer-weights/speed-warm-benchmark.json)
+
+## Vòng 023 · Biên tiện nghi theo nhiệt độ ngoài trời
+
+Trên năm ca đủ 8.640 bước, local proxy giảm 0,231% so với B0 và 0,071% so với V1 với 3 thắng, 2 hòa. Đã xuất notebook offline. [Báo cáo](rounds/round-023-climate-aware/report.md)
