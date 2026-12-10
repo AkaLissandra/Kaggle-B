@@ -1,6 +1,6 @@
 # Smart Buildings Research
 
-Quy trình nghiên cứu cho cuộc thi [NeurIPS Smart Buildings](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview). Mục tiêu public score **nhỏ hơn 0.00953**. Nhóm cung cấp mốc này và repo lưu nguồn `team_reported` trong [baseline.json](research/baseline.json).
+Quy trình nghiên cứu cho cuộc thi [NeurIPS Smart Buildings](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview). Mục tiêu public score của nhóm là **≤ 0.00930**. Điểm public chỉ được xác nhận khi Kaggle gắn với submission ref, notebook version và hash policy.
 
 Sau khi thiết lập, mở Codex tại thư mục gốc và gửi **“Nghiên cứu vòng tiếp theo”**. Codex tra cứu hồ sơ, đặt giả thuyết, sửa policy, chạy đo ghép cặp và cập nhật kết luận. Hướng dẫn nằm ở [AGENTS.md](AGENTS.md) và [protocol](research/protocol.md). Chia sẻ manifest và kết quả nhỏ qua repo nội bộ để phiên Codex mới tiếp tục được.
 

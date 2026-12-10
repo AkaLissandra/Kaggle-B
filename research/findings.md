@@ -1,5 +1,9 @@
 # Sổ kết quả nghiên cứu
 
+## Notebook public mới · Responsive Dispatch
+
+Ngày 10/12/2026, nhóm báo notebook [`0.00939.ipynb`](../0.00939.ipynb) đạt public score **0.00939**; thấp hơn mốc V1 đã ghi nhận là 0.00952 nhưng còn cao hơn mục tiêu nhóm mới **≤ 0.00930**. Notebook metadata xác định policy `ResponsiveDispatchPolicy`, policy SHA-256 `d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71`; notebook SHA-256 `1adef4c97a4b75229b8540ca44a6469c963a9abd967c3d18cc2e2c3c6eb48e0d`. Ghi nhận score ở nguồn `team_reported`: chưa có submission ref hoặc notebook version để đồng bộ/xác minh qua Kaggle CLI, và chưa có local paired evaluation nên không đổi `best_local`. Hồ sơ: [public-score.json](rounds/public-responsive-dispatch/public-score.json). Vòng `r-20261209-160402-baefc881` đang hoạt động và được giữ nguyên.
+
 ## Vòng 0 · tái lập B0
 
 Policy `HeatBalanceDispatchPolicy` đã được trích nguyên từ notebook mẫu. SHA-256 của policy, notebook và starter kit nằm trong [baseline.json](baseline.json). Mốc public 0.00953 do nhóm cung cấp và đang chờ submission ref để đối chiếu.
