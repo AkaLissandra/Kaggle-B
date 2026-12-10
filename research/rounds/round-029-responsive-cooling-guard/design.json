@@ -1,0 +1,76 @@
+{
+  "candidates": {
+    "cooling-guard": {
+      "class": "ResponsiveCoolingGuardPolicy",
+      "path": "research/policies/responsive_cooling_guard.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "cooling_development",
+  "hypothesis": "A targeted cooling buffer in Responsive cuts warm occupied comfort loss with a small energy tradeoff.",
+  "intervention": "Use exact Responsive. During occupied comfort, enlarge the cooling buffer by at most 0.10 K only above 303.15 K outside and within 0.4 K of the existing zone upper target. Ramp over 6 K. Preserve heating, released zones, preheat and all 680 grid points.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "The previous warm margin removal reduced warm comfort on an unseen building with negligible energy savings. Test whether a guard near the upper comfort boundary reduces excursions during hot conditions.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "cooling_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_5/phoenix_1",
+        "building_train_4/singapore_3",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_5/phoenix_1",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.01,
+    "min_changed_zone_steps": 20,
+    "min_warm_proxy_improvement": 0.002,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_5/phoenix_1",
+      "building_train_4/singapore_3",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2"
+    ]
+  },
+  "stop": "Screen 1440 steps against exact Responsive. Open full development only if both warm cases together have at least 20 changed zone-steps, at least one gains 0.2% or more, and no case regresses more than 1%. Export any full B0 gain and require a gain over Responsive before confirmation."
+}

@@ -1,0 +1,9 @@
+{
+  "candidate": "cooling-guard",
+  "date": "2026-12-10T05:11:20+00:00",
+  "reason": "Dừng theo cổng sàng lọc vì không có ca ấm đạt mức cải thiện đã đăng ký 0,2%.",
+  "round": "round-029-responsive-cooling-guard",
+  "scores": {},
+  "screen_path": "screen.json",
+  "status": "inconclusive"
+}
