@@ -4,11 +4,11 @@
   "gateway_execution": "unverified",
   "internet_enabled": false,
   "kaggle_runtime_seconds": null,
-  "notebook": "responsive-original-offline.ipynb",
-  "notebook_sha256": "c84ebbdd4959081e2c61a3e4ccb421a826f2fb13cd01ad206462d21cd6d24e4f",
+  "notebook": "kaggle-b-r028-responsive-climate-experimental.ipynb",
+  "notebook_sha256": "0484049a16580c21ead03e9b52bae25c9a91f084ae167b69717525071223bc6b",
   "output_file": null,
-  "policy_class": "ResponsiveDispatchPolicy",
-  "policy_sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71",
+  "policy_class": "ResponsiveClimatePolicy",
+  "policy_sha256": "d68a72be5c771cbd5f342fba176766ea438f3f22e64ef57784924fee37e971e4",
   "runtime_limit_hours": 9,
   "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
 }
