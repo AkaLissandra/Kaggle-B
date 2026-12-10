@@ -1,0 +1,9 @@
+{
+  "candidate": "pressure-reset",
+  "date": "2026-12-10T05:48:56+00:00",
+  "reason": "Dừng ở sàng lọc. Không ca nào giảm proxy đủ 0,15% và Fairbanks-1 thoái lui.",
+  "round": "round-031-responsive-pressure-reset",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}
