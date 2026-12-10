@@ -1,5 +1,7 @@
 {
-  "active_rounds": {},
+  "active_rounds": {
+    "round-031-responsive-pressure-reset": "research/rounds/round-031-responsive-pressure-reset/manifest.json"
+  },
   "baseline": {
     "class": "HeatBalanceDispatchPolicy",
     "path": "research/policies/b0.py",

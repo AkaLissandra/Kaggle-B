@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "pressure-reset": {
+      "class": "ResponsivePressureResetPolicy",
+      "path": "research/policies/responsive_pressure_reset.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "pressure_reset_development",
+  "hypothesis": "Choose the lowest feasible fan static pressure for each of Responsive's candidate airflow vectors, preserving planned ventilation and reheat while reducing fan electricity.",
+  "intervention": "Keep all 680 nominal candidates and existing economizer candidates, their airflow vectors and coils. For each candidate use the larger of 200 Pa and nominal pressure times the square of the highest damper opening divided by 0.995, capped above at the nominal pressure. Score fan energy at this effective pressure and increase command dampers proportionally for the chosen vector. Preserve all target and observer logic.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "The simulator's per-zone nominal flow is proportional to damper opening times the square root of static pressure, and fan electricity is proportional to flow times pressure. A candidate with spare damper travel can move the same air at lower pressure, subject to the published 200 Pa floor. Responsive currently scores pressure at its nominal grid setting.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "pressure_reset_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/atlanta_2",
+        "building_train_4/denver_2",
+        "building_train_5/phoenix_1"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_proxy_improvement": 0.0015,
+    "min_reset_steps": 50,
+    "min_wins": 2,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen four 1440-step closed-loop pairs against exact Responsive. Finish after the screen if fewer than two cases gain 0.15%, any case loses more than 0.5%, or the reset activates fewer than 50 times in total. Otherwise run full paired development against exact Responsive and B0. Export any full B0 gain and require a gain of at least 0.5% vs Responsive, plus all B0 gates and no scenario regressing more than 0.5% vs Responsive, before confirmation."
+}
