@@ -1,0 +1,72 @@
+{
+  "candidates": {
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    },
+    "vacancy-pressure": {
+      "class": "ResponsiveVacancyPressurePolicy",
+      "path": "research/policies/responsive_vacancy_pressure.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "partial_departures_development",
+  "hypothesis": "Vacancy releases from audited thermal signals and an airflow-preserving fan pressure reduction deliver additive savings.",
+  "intervention": "Compose the frozen R036 thermal departure policy with the frozen R032 post-selection pressure trim without changing either setting. Evaluate the exact Responsive policy as direct control and B0 for export eligibility. Keep all 680 grid points.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "R036 improved both cold cases slightly while R032 improved all four complete cases in its development. R032 adjusts fan pressure after the thermal plan is chosen; the two interventions change different decisions.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "partial_departures_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "max_proxy_regression": 0.005,
+    "min_mean_improvement": 0.002,
+    "min_wins": 2,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Reuse only matched, identical Responsive shadow references from R036 for 1440-step screening. Require both mechanisms activate on the screen, at least 0.2% mean proxy gain, two case wins, and no regression over 0.5%. Compare full development against B0 and Responsive. Export any strict full B0 gain and open confirmation only with standard B0 gates, at least 0.5% mean gain over Responsive and no scenario losing over 0.5%."
+}
