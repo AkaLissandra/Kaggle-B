@@ -11,3 +11,5 @@ Khi người dùng yêu cầu **“Nghiên cứu vòng tiếp theo”**, hãy t�
 Chỉ gửi notebook lên Kaggle khi nhóm đã bật tùy chọn nộp và thỏa các điều kiện trong README. Giữ kết quả nội bộ và thay đổi của các thành viên khác. Policy chạy qua giao diện hợp lệ ở mọi scenario, sử dụng metadata và quan sát có sẵn tại thời điểm quyết định.
 
 Giữ lưới tìm kiếm cơ sở 680 điểm của V1 cho các policy dựa trên bộ điều phối V1, theo yêu cầu của nhóm.
+
+Khi xuất notebook mới, dùng `--output` để đặt tên dạng `kaggle-b-rNNN-ten-phuong-phap.ipynb`. Thêm hậu tố `-experimental` nếu ứng viên chưa đạt ngưỡng đề xuất nộp. Đánh dấu bản sao của notebook nhóm đã nộp bằng tiền tố `reference-` và hậu tố `-already-submitted`. Chỉ dùng các bản tham chiếu để đối chứng và phát triển.
