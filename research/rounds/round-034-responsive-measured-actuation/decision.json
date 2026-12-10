@@ -1,0 +1,9 @@
+{
+  "candidate": "measured-actuation",
+  "date": "2026-12-10T10:15:26+00:00",
+  "reason": "Dừng ở sàng lọc. Tái dựng lượng nhiệt từ cảm biến gần như trùng Responsive và proxy giảm không đủ.",
+  "round": "round-034-responsive-measured-actuation",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}

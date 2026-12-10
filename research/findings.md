@@ -188,3 +188,7 @@ Trên bốn cặp 1.440 bước với Responsive gốc, proxy giảm ở Atlanta
 ## Vòng 032 · Hạ áp quạt sau khi chọn phương án nhiệt
 
 R032 dùng nguyên phép chọn dispatch Responsive rồi giảm áp và mở van gió giữ cùng lưu lượng. Thắng cả bốn cặp đủ tháng trước Responsive, giảm proxy từ 0.012720484 xuống 0.012713269 (0,0567%). Mức giảm so với B0 là 1,6620%. Scorer đối chiếu đủ bốn ca cho từng policy, không có action dự phòng do lỗi. Đã xuất notebook offline thử nghiệm theo ngưỡng B0. Mức cải thiện so với Responsive còn dưới ngưỡng mở confirmation 0,5%. [Báo cáo](rounds/round-032-responsive-pressure-trim/report.md)
+
+## Vòng 034 · Tái dựng lượng nhiệt đã cấp từ cảm biến
+
+Trên 13.543 lượt AHU, nhiệt tái dựng từ lưu lượng, van, áp bơm và nhiệt độ lệch trung bình dưới 1,6 W mỗi vùng trong cả bốn ca 1.440 bước. Hai ca thắng và hai ca thua so với Responsive, proxy trung bình tăng 0,000275%. Vòng dừng theo sàng lọc. [Báo cáo](rounds/round-034-responsive-measured-actuation/report.md)
