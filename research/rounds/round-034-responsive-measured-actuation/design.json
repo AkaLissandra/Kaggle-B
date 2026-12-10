@@ -1,0 +1,79 @@
+{
+  "candidates": {
+    "measured-actuation": {
+      "class": "ResponsiveMeasuredActuationPolicy",
+      "path": "research/policies/responsive_measured_actuation.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "pressure_reset_development",
+  "hypothesis": "Replaying observed HVAC operation before updating the thermal observer will improve energy and comfort over Responsive.",
+  "intervention": "Reconstruct the most recent actuator record from available sensors, using the weather and water temperatures sampled before that actuation, the now-observed delayed zone temperatures for its return mix, and measured airflow allocated by measured damper opening and VAV capacity. Preserve the original record on missing or inconsistent sensors. Use the reconciled record both in the bridge and in later observer update. Keep all dispatch candidates and schedules.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Responsive replays modeled supply temperature, coil heat and airflow from the requested plan. The public sensors provide delivered AHU flow, setpoint, recirculation, valve position and pump pressure. Replay can physically reconcile capped flows and air mixing at the observed temperature that was valid when the previous actuator command took effect. R033 improved state forecasts but distorted reward when the load estimate was unchanged.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "pressure_reset_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/atlanta_2",
+        "building_train_4/denver_2",
+        "building_train_5/phoenix_1"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_mean_improvement": 0.001,
+    "min_reconciled_ahu_steps": 200,
+    "min_wins": 2,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen four 1440-step pairs against exact fingerprint-matched R031 Responsive controls. Open development if at least 200 active AHU-steps in total are reconciled, the mean reward proxy improves at least 0.1% with at least two case wins, and no case loses more than 0.5%. Compare 8640-step development against B0 and exact Responsive. Export any strict full B0 gain. Open confirmation only with B0 gates and at least 0.5% mean gain over Responsive with no scenario over 0.5% worse."
+}
