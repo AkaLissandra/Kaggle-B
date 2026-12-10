@@ -1,5 +1,7 @@
 {
-  "active_rounds": {},
+  "active_rounds": {
+    "round-036-responsive-partial-departures": "research/rounds/round-036-responsive-partial-departures/manifest.json"
+  },
   "baseline": {
     "class": "HeatBalanceDispatchPolicy",
     "path": "research/policies/b0.py",
