@@ -1,6 +1,7 @@
 {
   "active_rounds": {
-    "round-040-ml-hybrid-dispatch": "research/rounds/round-040-ml-hybrid-dispatch/manifest.json"
+    "round-040-ml-hybrid-dispatch": "research/rounds/round-040-ml-hybrid-dispatch/manifest.json",
+    "round-051-ml-twostage-occupancy": "research/rounds/round-051-ml-twostage-occupancy/manifest.json"
   },
   "baseline": {
     "class": "HeatBalanceDispatchPolicy",
