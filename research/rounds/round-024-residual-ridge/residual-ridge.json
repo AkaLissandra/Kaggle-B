@@ -1,0 +1,14 @@
+{
+  "competition": "neurips-2026-smart-buildings",
+  "competition_id": 157303,
+  "gateway_execution": "unverified",
+  "internet_enabled": false,
+  "kaggle_runtime_seconds": null,
+  "notebook": "residual-ridge.ipynb",
+  "notebook_sha256": "bb1e94e06fbfd1ea28a6c78380d4264a6a9af9a1441bb16be3ba1379057d5499",
+  "output_file": null,
+  "policy_class": "ResidualRidgePolicy",
+  "policy_sha256": "63b7b21f307ae15ff3ece3ad02fba8853a449b2b5d47fc794ceea2e2549559de",
+  "runtime_limit_hours": 9,
+  "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+}
