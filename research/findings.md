@@ -184,3 +184,7 @@ Nhóm báo Responsive đạt **0.00939** trên Kaggle. Mã trong tệp gửi tr�
 ## Vòng 031 · Xếp hạng dispatch theo áp suất quạt tối thiểu
 
 Trên bốn cặp 1.440 bước với Responsive gốc, proxy giảm ở Atlanta (0,1238%), Denver (0,0151%) và Phoenix (0,0419%), tăng ở Fairbanks-1 (0,1885%). Ứng viên hạ áp 1.253 lượt. Việc tính lại chi phí quạt trước khi chọn lệnh có thể đổi phương án nhiệt. Vòng dừng theo ngưỡng cải thiện đã chốt. [Báo cáo](rounds/round-031-responsive-pressure-reset/report.md)
+
+## Vòng 032 · Hạ áp quạt sau khi chọn phương án nhiệt
+
+R032 dùng nguyên phép chọn dispatch Responsive rồi giảm áp và mở van gió giữ cùng lưu lượng. Thắng cả bốn cặp đủ tháng trước Responsive, giảm proxy từ 0.012720484 xuống 0.012713269 (0,0567%). Mức giảm so với B0 là 1,6620%. Scorer đối chiếu đủ bốn ca cho từng policy, không có action dự phòng do lỗi. Đã xuất notebook offline thử nghiệm theo ngưỡng B0. Mức cải thiện so với Responsive còn dưới ngưỡng mở confirmation 0,5%. [Báo cáo](rounds/round-032-responsive-pressure-trim/report.md)

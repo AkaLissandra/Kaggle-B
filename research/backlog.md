@@ -70,3 +70,5 @@ Trọng số tiện nghi suy ra từ giả định phân đều số người g�
 Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên tiện nghi khi ấm có lợi nhẹ ở development nhưng làm xấu phần lớn điểm tại Phoenix-3 trên tòa nhà giữ lại. Chi phí và phát thải tại ca đó chỉ thay đổi rất nhỏ. Thử dự phòng làm mát theo tải ở ca nóng development với Responsive làm đối chứng. [Vòng 028](rounds/round-028-responsive-climate/report.md)
 
 **Áp suất quạt thấp với cùng lưu lượng.** Vòng 031 tính lại áp suất trước khi xếp hạng các phương án. Ba ca giảm nhẹ nhưng Fairbanks-1 thoái lui. Kiểm tra riêng việc đổi áp suất và van gió sau khi Responsive chọn phương án để đo hiệu quả khi giữ nguyên quyết định nhiệt. [Vòng 031](rounds/round-031-responsive-pressure-reset/report.md)
+
+**Dùng hạ áp sau dispatch khi cần giữ quỹ đạo nhiệt.** Vòng 032 thắng bốn ca đủ tháng trước Responsive, giảm proxy 0,0567%. Có thể giữ quy tắc này độc lập để ghép với một ứng viên có hiệu quả lớn hơn. Vòng 031 đã cho thấy đổi thứ tự lựa chọn dispatch từ chi phí áp suất có thể làm Fairbanks thoái lui. [Vòng 032](rounds/round-032-responsive-pressure-trim/report.md)
