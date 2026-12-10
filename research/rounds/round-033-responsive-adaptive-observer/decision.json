@@ -1,0 +1,9 @@
+{
+  "candidate": "adaptive-observer",
+  "date": "2026-12-10T10:12:49+00:00",
+  "reason": "Dừng theo ngưỡng sàng lọc. Sai số dự báo giảm ở hai ca, proxy trung bình thoái lui 0,1543%.",
+  "round": "round-033-responsive-adaptive-observer",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}

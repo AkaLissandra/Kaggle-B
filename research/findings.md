@@ -188,3 +188,7 @@ Trên bốn cặp 1.440 bước với Responsive gốc, proxy giảm ở Atlanta
 ## Vòng 032 · Hạ áp quạt sau khi chọn phương án nhiệt
 
 R032 dùng nguyên phép chọn dispatch Responsive rồi giảm áp và mở van gió giữ cùng lưu lượng. Thắng cả bốn cặp đủ tháng trước Responsive, giảm proxy từ 0.012720484 xuống 0.012713269 (0,0567%). Mức giảm so với B0 là 1,6620%. Scorer đối chiếu đủ bốn ca cho từng policy, không có action dự phòng do lỗi. Đã xuất notebook offline thử nghiệm theo ngưỡng B0. Mức cải thiện so với Responsive còn dưới ngưỡng mở confirmation 0,5%. [Báo cáo](rounds/round-032-responsive-pressure-trim/report.md)
+
+## Vòng 033 · Hiệu chỉnh online cho nhiệt độ cảm biến trễ
+
+R033 giảm MAE của mô hình dự báo trên cùng quỹ đạo 40,121% ở Fairbanks-1 và 5,582% ở Denver-2. Trong bốn cặp 1.440 bước, proxy trung bình lại tăng 0,1543% so với Responsive. Fairbanks-1 kém 0,1798%. Vòng đóng trước development và chưa có bản xuất. [Báo cáo](rounds/round-033-responsive-adaptive-observer/report.md)
