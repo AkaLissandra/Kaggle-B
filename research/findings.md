@@ -196,3 +196,7 @@ Hai ca Fairbanks có 1.441 lượt vùng-bước mới sát biên sưởi và 0 
 ## Vòng 037 · Ghép gán lượt rời đi và hạ áp quạt
 
 R037 thắng cả bốn ca 1.440 bước với mức giảm proxy 0,2516%. Trên bốn ca đủ 8.640 bước, R037 giảm 1,6364% so với B0 nhưng kém Responsive 0,2288%. Denver-2 và Fairbanks-1 thoái lui vì tăng phạt tiện nghi. Trên ba ca chung đủ tháng, R037 kém R032 0,3351%. Đã xuất notebook theo ngưỡng B0 và giữ nhãn thử nghiệm. [Báo cáo](rounds/round-037-responsive-vacancy-pressure/report.md)
+
+## Vòng 038 · Xung tích trữ dải tiện nghi, cắt bước 18:55 và hạ áp R032
+
+Trên bốn cặp sàng lọc 1.440 bước ghép với Responsive gốc (`fairbanks_1`, `phoenix_5`, `denver_2`, `atlanta_2`), R038 giảm proxy trung bình **0,2049%**, thắng 3/4 ca nhưng trượt ngưỡng 1,0% và thoái lui 0,5532% tại Denver-2 do 154 xung làm mát bằng gió ngoài trời lạnh làm nguội khối nhiệt. Tại `fairbanks_1` và `phoenix_5`, số xung bằng 0 (do trôi nhiệt 1 bước tại Phoenix-5 lên tới 1,62 K khiến xung 1 bước tốn 3,86× chi phí), nhưng chỉ riêng **cắt bước cuối ngày 18:55 + hạ áp R032** đã giảm proxy **0,2333%** tại `fairbanks_1` và **0,2980%** tại `phoenix_5` mà không tăng phạt tiện nghi. Vòng đóng `inconclusive` ở sàng lọc. [Báo cáo](rounds/round-038-deadband-pulse-coast/report.md) · [Sàng lọc](rounds/round-038-deadband-pulse-coast/screen.json)

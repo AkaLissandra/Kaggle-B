@@ -1,0 +1,78 @@
+{
+  "candidates": {
+    "pulse-coast": {
+      "class": "ResponsivePulseCoastPolicy",
+      "path": "research/policies/responsive_pulse_coast.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "pulse_coast_development",
+  "hypothesis": "Charging zones deeper inside the [294, 297] K comfort deadband on AHU ON steps so each AHU can turn completely OFF for multiple consecutive coast steps, combined with disabling conditioning on the terminal 18:55 step scored at 19:00 eco/empty and R032 post-selection fan pressure trim, will substantially reduce outdoor ventilation heating/cooling load and fan electricity across both cold and hot climates.",
+  "intervention": "Keep the full 680-point grid and economizer candidates of ResponsiveDispatchPolicy. (1) Disable conditioning on the last comfort step whose post-step timestamp falls at or past evening_start_hour. (2) During occupied daytime hours, when an AHU must turn ON (miss_off > 0) and outdoor air imposes a ventilation penalty or fan cost, evaluate candidate coast horizons K in {1, 2, 3, 4, 6} by computing the exact 2-state (air + mass) passive target shift inside [low, high] with safety caps, solving the exact 680-point grid for each candidate, simulating exact achieved coast steps K_eff, and selecting the pulse only when amortized cost per step (including an explicit envelope-loss penalty) beats continuous operation by at least 6%. (3) Apply R032 airflow-preserving fan pressure trim after dispatch selection.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "X-ray diagnostics of ResponsiveDispatchPolicy over 1,440 steps show that 30% outdoor ventilation air accounts for 53.8% of boiler gas in fairbanks_1 (75.5/140.2 kW), 60.4% of gas in denver_2 (11.1/18.3 kW), and 25.0% of chiller thermal load in phoenix_5 (19.0/75.9 kW), with 71.6%-73.0% of VAVs on running AHUs sitting at the 0.10 damper floor in atlanta_2 and denver_2. Running AHUs continuously at minimum damper forces continuous outdoor air intake and fan work. Pulsing heat at high discharge temperature or cooling at cold supply temperature across the 3 K deadband and turning the AHU OFF for K coast steps eliminates ventilation intake and fan power during OFF steps while preserving comfort. Additionally, the action taken at 18:55 is scored at 19:00 when comfort mode is off and occupancy is zero, wasting 0.37%-0.46% of total reward.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "pulse_coast_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_mean_improvement": 0.01,
+    "min_wins": 3,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Run smoke (288 steps) and 1,440-step paired screen against exact ResponsiveDispatchPolicy on all four diverse climate cases. Open full 8,640-step paired development against B0 and Responsive if mean screen proxy improves by at least 1.0%, at least 3/4 cases win, and no case regresses by over 0.5%. Export offline notebook if full development beats B0; open confirmation only if full development beats B0 by >= 1.0%, beats Responsive by >= 1.0%, and no scenario regresses by over 0.5% vs Responsive."
+}
