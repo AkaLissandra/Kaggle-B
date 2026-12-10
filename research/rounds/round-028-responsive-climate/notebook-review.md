@@ -17,3 +17,16 @@ Responsive áp dụng nhiều thay đổi đồng thời, nên điểm nhóm bá
 ClimateAware vòng 023 giữ observer, thời gian dẫn và nước nóng của V1, rồi giảm tối đa 0,10 K phần biên đệm ở các vùng đang ổn định trong giờ có người. Vòng 028 giữ toàn bộ Responsive rồi thêm đúng quy tắc đó. Ngưỡng nhiệt ngoài trời là 8°C để bắt đầu và 16°C để áp mức tối đa, với biên đệm còn lại ít nhất 0,02 K ở vùng được thay đổi. Responsive đã có biên rất thấp ở một số bước, nên mức can thiệp có thể nhỏ. [ClimateAware](../../policies/climate_aware.py) · [Ứng viên kết hợp](../../policies/responsive_climate.py)
 
 Metadata Kaggle của tệp tải lên bật Internet. Mã policy và launcher đã qua kiểm tra cấu trúc sau khi kiểm tra một bản sao có metadata offline. Bất kỳ notebook mới nào được xuất qua runner đều tắt Internet và gắn dữ liệu cuộc thi.
+
+## Kết quả local trên bốn ca đủ 8.640 bước
+
+| Policy | Local proxy ↓ |
+| --- | ---: |
+| B0 | 0.012928132 |
+| ClimateAware 023 | 0.012896758 |
+| Responsive gốc | 0.012720484 |
+| Responsive + Climate | 0.012719466 |
+
+Responsive gốc vượt ClimateAware 1,367%. Phần ghép thêm chỉ giảm 0,0080% so với Responsive gốc, với hai ca thắng, một ca hòa và một ca thua. Cả bốn policy đạt hợp đồng action trên mọi bước và qua đối chiếu với scorer starter kit. [So sánh ghép cặp](matched-comparisons.json)
+
+Đã xuất hai notebook offline. Bản đối chứng có mã policy trùng với cell người dùng gửi và dùng gateway chuẩn. Bản kết hợp vượt B0 1,614% và đủ điều kiện mở confirmation. [Notebook đối chứng offline](responsive-original-offline.ipynb) · [Notebook kết hợp](responsive-climate.ipynb)
