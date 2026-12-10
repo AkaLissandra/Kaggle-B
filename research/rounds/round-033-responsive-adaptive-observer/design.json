@@ -1,0 +1,80 @@
+{
+  "candidates": {
+    "adaptive-observer": {
+      "class": "ResponsiveAdaptiveObserverPolicy",
+      "path": "research/policies/responsive_adaptive_observer.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "pressure_reset_development",
+  "hypothesis": "A building-adaptive estimate of errors in the in-flight temperature forecast improves Responsive's closed-loop comfort and energy.",
+  "intervention": "Learn five per-zone residual coefficients by recursive ridge from a bias, recent measured temperature change, separate coil and air temperature increments, and the thermal mass gap. Log each forecast before receiving its target on the next observation. Keep the observer update unchanged. After 288 paired samples, use a correction bounded to 0.20 K only where a decayed, prequential mean absolute error improves by at least 0.003 K. Keep the exact scheduling and all 680 grid points.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Responsive uses one physical extrapolation to bridge delayed zone temperatures. Model error changes with air-side and coil heat, recently observed drift, and thermal mass. Correct the state estimate only where an online model has beaten that projection on earlier data.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "pressure_reset_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/atlanta_2",
+        "building_train_4/denver_2",
+        "building_train_5/phoenix_1"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "max_proxy_regression": 0.005,
+    "min_forecast_improvement": 0.05,
+    "min_forecast_wins": 2,
+    "min_mean_improvement": 0.001,
+    "min_wins": 2,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2",
+      "building_train_5/phoenix_1"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Screen four 1440-step paired runs vs exact Responsive. Reuse the R031 controls only after matching fingerprints. Proceed only if the post-burn-in corrected forecast improves MAE by at least 5% in two cases, reward proxy improves at least 0.10% in the mean with two wins, and no case regresses more than 0.5%. Compare 8640-step development against B0 and exact Responsive, export any strict gain over B0. Confirm only with standard B0 gates, at least a 0.5% gain over Responsive and no development scenario more than 0.5% worse than Responsive."
+}
