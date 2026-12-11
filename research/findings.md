@@ -1,5 +1,9 @@
 # Sổ kết quả nghiên cứu
 
+## Notebook public mới · Responsive Dispatch
+
+Ngày 10/12/2026, nhóm báo notebook [`0.00939.ipynb`](../0.00939.ipynb) đạt public score **0.00939**; thấp hơn mốc V1 đã ghi nhận là 0.00952 nhưng còn cao hơn mục tiêu nhóm mới **≤ 0.00930**. Notebook metadata xác định policy `ResponsiveDispatchPolicy`, policy SHA-256 `d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71`; notebook SHA-256 `1adef4c97a4b75229b8540ca44a6469c963a9abd967c3d18cc2e2c3c6eb48e0d`. Ghi nhận score ở nguồn `team_reported`: chưa có submission ref hoặc notebook version để đồng bộ/xác minh qua Kaggle CLI, và chưa có local paired evaluation nên không đổi `best_local`. Hồ sơ: [public-score.json](rounds/public-responsive-dispatch/public-score.json). Vòng `r-20261209-160402-baefc881` đang hoạt động và được giữ nguyên.
+
 ## Vòng 0 · tái lập B0
 
 Policy `HeatBalanceDispatchPolicy` đã được trích nguyên từ notebook mẫu. SHA-256 của policy, notebook và starter kit nằm trong [baseline.json](baseline.json). Mốc public 0.00953 do nhóm cung cấp và đang chờ submission ref để đối chiếu.
@@ -145,6 +149,10 @@ Trên Codex Cloud, bốn ca train chạy 4.320 bước mỗi ca. Cả 16.093 lư
 
 Mô hình logistic đã fit trên 13.797 lượt vùng-bước thuộc hai tòa nhà. Trên hai tòa nhà giữ riêng, precision của nhóm mô hình chọn là 55,09% ở Fairbanks-1 và 62,63% ở Denver-8, dưới ngưỡng 95% đã chốt. Nhóm được chọn có 2.129 và 2.125 lượt vùng còn người tương ứng. Vòng dừng trước smoke và chưa có local proxy hoặc điểm Kaggle của ứng viên. [Trọng số](rounds/round-014-cloud-vacancy/model.json) · [Báo cáo](rounds/round-014-cloud-vacancy/report.md)
 
+## Vòng 14 (flow-matched dispatch) · Ablation occupancy release trong flow-matched dispatch
+
+Ứng viên `no-release` kế thừa `FlowMatchedDispatchPolicy` và tắt `OCC_ENABLED`. Hai smoke scenario hoàn tất; development hoàn tất **6/6 cặp**, đủ **8.640 bước** mỗi episode, không có job lỗi. So với B0, local proxy tăng từ **0.013426497221** lên **0.013482272203** (**thoái lui 0,41541%**); ứng viên thua **6/6** ca. Scorer starter kit xác minh đủ sáu ca. Quyết định `rejected`; không mở confirmation và không xuất notebook ứng viên. Kết quả không ủng hộ giả thuyết rằng tắt occupancy release sẽ cải thiện điểm. Thời gian rollout development là 3.140 giây; tổng runtime episode control/candidate trong báo cáo lần lượt 5.359/5.896 giây. [Design](rounds/r-20261209-204210-38d4ac9d/design.json) · [Báo cáo](rounds/r-20261209-204210-38d4ac9d/report.md) · [Quyết định](rounds/r-20261209-204210-38d4ac9d/decision.json)
+
 ## Vòng 15 · Phân bổ nhiệt theo vùng vào đầu giờ
 
 Trên 18 cửa sổ ghép cặp 60 phút với V1, giảm biên sưởi ở vùng tự giữ nhiệt tăng reward cao nhất 0,00849%, còn chuyển một phần nhiệt sang vùng dễ hụt tiện nghi tăng tối đa 0,00279%. Cả hai trượt ngưỡng chẩn đoán 0,02% ở ít nhất hai ca. Vòng đóng trước development. [Báo cáo](rounds/round-015-cloud-morning-heat/report.md) · [Kết quả theo cửa sổ](rounds/round-015-cloud-morning-heat/snapshot-screen.json)
@@ -216,6 +224,3 @@ R037 thắng cả bốn ca 1.440 bước với mức giảm proxy 0,2516%. Trên
 ## Vòng 052 · Hệ 3 mô hình ML nhân quả (Khử nhiễu dư nhiệt + Đồ thị mặt bằng `zone_map` + Mặt nạ vùng còn người) + Điều khiển `lead_scale` sáng kinh tế p95 (nhánh `exp/052-ml-graph-denoised`)
 
 `ResponsiveMLGraphDenoisedPolicy` (SHA-256 `3f3d4e02...`) giữ nguyên lưới cơ sở 680 điểm (+ economizer) cùng toàn bộ nền vật lý R051 và tích hợp: (1) **3 mô hình GBDT thuần NumPy (`24,9 KB`)** — GBDT khử nhiễu dư nhiệt 15 đặc trưng (gồm đồ thị tường liền kề `zone_map`) giảm held-out LOBO MAE **64,2%–72,1%** trên 4 tòa development, đưa tín hiệu đã khử nhiễu cùng đặc trưng đồ thị mặt bằng và mặt nạ chỉ xếp hạng vùng còn người (`eligible-only`) vào GBDT Tầng 1 (80 cây, 43 đặc trưng, `0.90/0.94/0.975`) và Tầng 2 (100 cây, 61 đặc trưng, `0.94/0.95/0.98`), giúp giảm 40% FP (`10 -> 6`, `Precision 99,25%`) và giảm 30% near-band FP trên kiểm định LOBO lồng nhau 8 ca on-policy; (2) **bộ điều khiển `lead_scale` sáng kinh tế theo phân vị p95 chỉ kích hoạt ngày sưởi/mát (`< 285 K`)** với sàn `[0.60, 1.80]`, loại bỏ hiện tượng sưởi sớm quá mức của quy tắc `late > 0.25 -> ×1.30` của Responsive gốc; (3) mở rộng warm-start `sig` sạch lên `mv <= 8` cho tòa lớn (`nz >= 60`) và mở rộng đệm làm mát rạng sáng ít người (`> 296 K`, `06:20–07:15`). Smoke 6/6 đạt (0 lỗi, 0 fallback), 22/22 unit test OK. Sàng lọc vòng kín 6 ca 1.440 bước giảm proxy **+2,9208%** so với Responsive gốc (`0.013730 -> 0.013329`, thắng **6/6 ca**, thoái lui tối đa **0,0000%**) và vượt R051 **+1,0055%** (5 thắng, 1 hòa, 0 thua, `0` mâu thuẫn ML: `fairbanks_1 +2,96%`, `phoenix_5 +2,82%`, `denver_2 +2,90%`, `atlanta_2 +8,64%`, `fairbanks_2 +2,74%`, `singapore_3 +2,74%`). Chưa có kết quả `development` 8.640 bước, `confirmation` hay public Kaggle (sẵn sàng chạy trên Google Colab). [Báo cáo R052](rounds/round-052-ml-graph-denoised/report.md)
-
-
-

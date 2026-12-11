@@ -1,0 +1,14 @@
+{
+  "candidate": "responsive-dispatch",
+  "competition": "neurips-2026-smart-buildings",
+  "evidence": "user_reported_notebook_filename_and_score",
+  "notebook": "0.00939.ipynb",
+  "notebook_sha256": "1adef4c97a4b75229b8540ca44a6469c963a9abd967c3d18cc2e2c3c6eb48e0d",
+  "notebook_version": null,
+  "policy_class": "ResponsiveDispatchPolicy",
+  "policy_sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71",
+  "reported_date": "2026-12-10",
+  "score": 0.00939,
+  "source": "team_reported",
+  "submission_ref": null
+}
