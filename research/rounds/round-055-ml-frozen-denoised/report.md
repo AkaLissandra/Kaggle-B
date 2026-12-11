@@ -54,4 +54,22 @@ Nguồn: [`long-horizon-12d.json`](long-horizon-12d.json).
 | `building_train_1/fairbanks_1` | 0.052064 | **0.052002** | **+0,1184%** | -0.0713 | **-0.22** | **-1.06** | 231 → **294** (+27,3%) | **0** |
 | `building_train_1/phoenix_5` | 0.013629 | **0.013619** | **+0,0750%** | -0.0019 | **-0.15** | **-0.03** | 288 → **303** (+5,2%) | **0** |
 
-- **Trạng thái public Kaggle:** chưa có (chờ chạy `development` 8.640 bước + `confirmation` 10 ca trên Colab và xuất notebook nộp Kaggle).
+## Xác thực đầy đủ 8.640 bước `development` trên Colab (4 ca × 3 policy)
+
+Nguồn: [`colab-dev-verified.json`](colab-dev-verified.json) (SHA-256 `f854f6a9...`, `source_commit: befc0a81...`, `meets_development_protocol: true`).
+
+| Scenario (8.640 bước) | Local Proxy B0 | Local Proxy Resp | Local Proxy R054 | Local Proxy R055 | vs B0 | vs Resp | vs R054 | `Prod` R055 | `E` R055 | `C` R055 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | 0.042412 | 0.041965 | 0.041207 | **0.041049** | **+3,213%** | **+2,181%** | **+0,382%** | -6.1048 | 503.63 | 1251.39 |
+| `building_train_1/phoenix_5` | 0.014113 | 0.014035 | 0.013764 | **0.013712** | **+2,839%** | **+2,298%** | **+0,374%** | -0.5768 | 480.06 | 110.58 |
+| `building_train_4/denver_2` | 0.004636 | 0.004476 | 0.004348 | **0.004412** | **+4,851%** | **+1,441%** | -1,465% | -0.9120 | 54.69 | 133.15 |
+| `building_train_1/atlanta_2` | 0.002697 | 0.002600 | 0.002542 | **0.002548** | **+5,523%** | **+2,005%** | -0,224% | -0.3714 | 51.75 | 57.21 |
+| **Trung bình 4 ca (8.640)** | **0.015965** | **0.015769** | **0.015465** | **0.015430** | **+3,347%** | **+2,147%** | **+0,225%** | **-7.9651** | **1090.13** | **1552.33** |
+
+- **Thắng tuyệt đối trên cả 3 thành phần reward cùng lúc (tổng 4 ca):**
+  - `normalized_productivity_regret`: **`-7.9651`** (tốt hơn B0 `-10.8174` `+26,4%`, tốt hơn Responsive `-14.8030` `+46,2%`, tốt hơn R054 `-9.7555` `+18,4%`).
+  - `normalized_energy_cost`: **`1090.13`** (giảm `-35.75` vs B0, `-18.66` vs Resp, `-0.28` vs R054).
+  - `normalized_carbon_emission`: **`1552.33`** (giảm `-48.02` vs B0, `-19.34` vs Resp, `-0.37` vs R054).
+- **Hiệu năng chạy thực tế:** tổng runtime 4 ca 8.640 bước của R055 là **`3.160,5 s`**, **nhanh hơn cả B0 (`3.807,8 s`) lẫn Responsive (`3.345,0 s`)** nhờ vector hóa suy luận GBDT thuần NumPy.
+- **Nhận xét minh bạch:** `denver_2` có 1 mâu thuẫn ML (`contr = 1`) và `boiler_night_off` nên `Prod = -0.9120` cao hơn R054 (`-0.1304`), bù lại `fairbanks_1` (`+0,382%`, `ml_credits = 680`, `ml_rev = 45`, `0` contradictions) và `phoenix_5` (`+0,374%`, `lead_scale = 1.600` đúng trần thiết kế, `0` contradictions) tăng rất mạnh.
+- **Trạng thái public Kaggle:** chưa có (đang chờ chạy `confirmation` 10 ca nếu muốn và nộp notebook Kaggle).
