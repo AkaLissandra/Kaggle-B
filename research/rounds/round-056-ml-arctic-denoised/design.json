@@ -1,0 +1,85 @@
+{
+  "candidates": {
+    "ml-arctic-denoised": {
+      "class": "ResponsiveMLArcticDenoisedPolicy",
+      "path": "research/policies/responsive_ml_arctic_denoised.py"
+    },
+    "r053": {
+      "class": "ResponsiveMLArcticShieldPolicy",
+      "path": "research/policies/responsive_ml_arctic_shield.py",
+      "sha256": "805df1af4e156f811aaaa2379a3adb5287dc1fa14d0a6257f5f41a16fd98885f"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Grafting ONLY the universal, non-overfitting structural improvements from R055 (frozen-prev_innov retrained 3-model LOBO GBDT stack + vectorized NumPy inference + t0+2 ML rebound revocation + universal dual raw+denoised physical guard in ALL climates + hot-day lead_scale <= 1.60 cap + inverse-count cold shield) directly onto R053's proven Kaggle LB champion physical backbone (0.00922, explicitly reverting R054's dev-overfit 245.5 K MLK-Day cutoff and non-freezing boiler cutoffs that caused +0.00004 LB regression) will beat R053 head-to-head on BOTH 4-case development AND 10-case held-out confirmation (building_train_7/_8) and surpass 0.00922 on Kaggle Public LB.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLArcticDenoisedPolicy combining R053's exact post-weekend Arctic mass recovery (<= 8.0 h, mass_gap_med > 5.0 or mass_gap_max > 6.5) and demand-driven boiler precharge/pump boost with R055's frozen-prev_innov 3-model LOBO stack (trained strictly on building_train_1/_2/_4/_5), universal dual raw+denoised physical guard across all climates, t0+2 ML rebound revocation, hot-day lead_scale <= 1.60 cap, and inverse-count cold afternoon shield.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Kaggle LB feedback (R053 0.00922 vs R054 0.00926) and R055 8,640-step hourly X-rays exposed two exact root causes: (1) R054's 245.5 K post-weekend cutoff and non-freezing boiler precharge/pump-boost cutoffs overfit fairbanks_1 MLK Day and benign dev buildings, increasing morning comfort regret on unseen buildings (confirmation fairbanks_8 dProd=-3.52, atlanta_8 dProd=-2.07; R055 denver_2/atlanta_2 hr 06-09 losses); (2) dropping the raw physical guard (sp0_el/znp/ps2) outside cold_weather in R055 caused a 6-hour afternoon FP on denver_2 (-0.694 dP), whereas keeping dual raw+denoised guard in cold_weather + frozen-prev_innov ML + hot-day lead_scale <= 1.60 crushed R053 on fairbanks_1 (Prod -10.01 -> -6.10) and phoenix_5 (+0.374%). Reverting the two dev-overfit R054 physical cutoffs while enforcing universal dual raw+denoised guards combines R053's cross-building generalization with R055's structural ML and stability gains.",
+  "min_relative_improvement": 0.03,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.03,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass all R056 unit tests, pass smoke (0 errors/fallbacks), pass 6-case 1,440-step screen beating BOTH Responsive (>= 3.0%, 6/6) AND R053 head-to-head, verify 12-day head-to-head win vs R053 on fairbanks_1 & phoenix_5, then require HEAD-TO-HEAD win over R053 on BOTH Colab 8,640-step development AND 10-case held-out confirmation before submitting to Kaggle."
+}
