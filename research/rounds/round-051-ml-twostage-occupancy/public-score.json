@@ -1,0 +1,14 @@
+{
+  "candidate": "ml-twostage",
+  "competition": "neurips-2026-smart-buildings",
+  "evidence": "user_provided_kaggle_submission_screenshot",
+  "export_notebook": "kaggle-b-r051-ml-twostage-occupancy-experimental.ipynb",
+  "policy_class": "ResponsiveMLTwoStagePolicy",
+  "policy_sha256": "a21a1f4e81272eaf2170afa1030334ba817a99edd4eb3c0fdd1f2be49fb0b083",
+  "reported_date": "2026-12-11",
+  "score": 0.00931,
+  "source": "team_reported",
+  "submission_ref": null,
+  "local_development_proxy_4case": 0.01569854784322194,
+  "notes": "Reported via Kaggle submission screenshot ('ResponsiveMLTwoStagePolicy - R051', Succeeded, 0.00931). Improves -0.00022 (+2.31%) vs B0 (0.00953) and -0.00008 (+0.85%) vs Responsive (0.00939)."
+}
