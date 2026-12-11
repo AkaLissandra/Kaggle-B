@@ -1,0 +1,69 @@
+{
+  "commit": "2aba0e6",
+  "policy_class": "ResponsiveMLArcticShieldPolicy",
+  "policy_sha256": "805df1af4e156f811aaaa2379a3adb5287dc1fa14d0a6257f5f41a16fd98885f",
+  "notebook": "kaggle-b-r053-ml-arctic-shield-experimental.ipynb",
+  "notebook_sha256": "c5d13f05eaec07879c5dae19d7c3d09fc8ab370f37f21d82f53ca77086c208a9",
+  "steps": 8640,
+  "case_count": 4,
+  "official_scorer_check": "verified",
+  "proxy": {
+    "control": 0.015964631978687083,
+    "responsive": 0.01576891472844098,
+    "ml-arctic-shield": 0.01554827871251502
+  },
+  "gates": {
+    "gain_vs_b0": 0.02607972841014426,
+    "gain_vs_responsive": 0.013991900255514548,
+    "wins_vs_b0": 4,
+    "wins_vs_responsive": 4,
+    "worst_case_regression_vs_b0": 0.0,
+    "worst_case_regression_vs_responsive": 0.0
+  },
+  "totals_4case": {
+    "control": {
+      "normalized_carbon_emission": 1600.3506441081117,
+      "normalized_energy_cost": 1125.8855756924022,
+      "normalized_productivity_regret": -10.817395353126813
+    },
+    "ml-arctic-shield": {
+      "normalized_carbon_emission": 1559.8320057731999,
+      "normalized_energy_cost": 1092.1721789978806,
+      "normalized_productivity_regret": -11.579458806531932
+    }
+  },
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "control_proxy": 0.042412084582602566,
+      "responsive_proxy": 0.041964724072121526,
+      "r053_proxy": 0.04152172714652806,
+      "gain_vs_b0": 0.020993012836717034,
+      "gain_vs_responsive": 0.01055641222460434,
+      "delta_vs_responsive": {"dProd": 3.4480, "dE": -4.56, "dC": -4.23}
+    },
+    "building_train_1/phoenix_5": {
+      "control_proxy": 0.014112973335108513,
+      "responsive_proxy": 0.01403469888875486,
+      "r053_proxy": 0.013763779534471084,
+      "gain_vs_b0": 0.024742752100916095,
+      "gain_vs_responsive": 0.01930353874814873,
+      "delta_vs_responsive": {"dProd": -0.1432, "dE": -9.87, "dC": -2.27}
+    },
+    "building_train_4/denver_2": {
+      "control_proxy": 0.004636480817483786,
+      "responsive_proxy": 0.0044760644043911665,
+      "r053_proxy": 0.004358577030779155,
+      "gain_vs_b0": 0.0599385175188644,
+      "gain_vs_responsive": 0.02624792291119555,
+      "delta_vs_responsive": {"dProd": -0.0271, "dE": -1.35, "dC": -3.80}
+    },
+    "building_train_1/atlanta_2": {
+      "control_proxy": 0.0026969891795534683,
+      "responsive_proxy": 0.0026001715484963695,
+      "r053_proxy": 0.0025490311382817764,
+      "gain_vs_b0": 0.054860450458384426,
+      "gain_vs_responsive": 0.019668090969599974,
+      "delta_vs_responsive": {"dProd": -0.0542, "dE": -0.84, "dC": -1.53}
+    }
+  }
+}
