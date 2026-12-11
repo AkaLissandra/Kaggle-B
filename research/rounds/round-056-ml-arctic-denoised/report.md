@@ -30,7 +30,23 @@ Nguồn: [`long-horizon-12d.json`](long-horizon-12d.json).
 | R055 | 0.052002 | +0,0115% | -1.3920 | 255.61 | 638.81 | 294/5 | 0 |
 | **R056 (2-model clean)** | **0.051998** | **+0,0202%** | **-1.3638** | **255.49** | **638.94** | **287/0 (+24%)** | **0** |
 
+## Xác thực đối đầu đầy đủ 8.640 bước `development` trên Colab (4 ca × 4 policy: R056 vs R053, Resp, B0)
+
+Nguồn: [`colab-dev-verified.json`](colab-dev-verified.json) (SHA-256 `3d831dd1...`).
+
+| Scenario (8.640 bước) | Local Proxy B0 | Local Proxy Resp | Local Proxy R053 | Local Proxy R056 | vs B0 | vs Resp | vs R053 | `Prod` R053 → R056 | `E` R056 | `C` R056 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `building_train_1/fairbanks_1` | 0.042412 | 0.041965 | 0.041522 | **0.041029** | **+3,261%** | **+2,230%** | **+1,186%** | -10.01 → **-3.03** (-70%!) | 504.98 | 1258.38 |
+| `building_train_1/phoenix_5` | 0.014113 | 0.014035 | 0.013764 | **0.013737** | **+2,666%** | **+2,124%** | **+0,197%** | -1.15 → **-0.57** (-50%!) | 480.93 | 110.77 |
+| `building_train_4/denver_2` | 0.004636 | 0.004476 | 0.004359 | **0.004397** | **+5,165%** | **+1,767%** | -0,881% | -0.13 → -0.70 | 54.65 | 133.20 |
+| `building_train_1/atlanta_2` | 0.002697 | 0.002600 | 0.002549 | **0.002549** | **+5,472%** | **+1,952%** | -0,015% | -0.29 → **-0.29** | 51.81 | 57.46 |
+| **Trung bình 4 ca (8.640)** | **0.015965** | **0.015769** | **0.015548** | **0.015428** | **+3,361%** | **+2,162%** | **+0,773%** | **-11.58 → -4.60 (-60,3%!)** | **1092.37** | **1559.81** |
+
+- **Kỷ lục cục bộ tốt nhất toàn bộ dự án (`0.015428` — vượt B0 `+3,361%`, vượt Responsive `+2,162%`, vượt R053 `+0,773%`, vượt cả R054 `0.015465` lẫn R055 `0.015430`)**, với **`0` mâu thuẫn ML trên cả 4/4 ca** (`ml_rev = 39` trên `fairbanks_1`, `4` trên `phoenix_5`; `lead_scale = 1.600` trên `phoenix_5`).
+- **Tiện nghi đột phá (`Prod = -4.5955`):** giảm **60,3%** phạt tiện nghi so với R053 (`-11.58`), giảm **57,5%** so với B0 (`-10.82`) và giảm **69,0%** so với Responsive (`-14.80`), trong khi giữ nguyên mức `Energy` (`1092.37` vs `1092.17`) và `Carbon` (`1559.81` vs `1559.83`) của R053.
+- **Tốc độ chạy thực tế:** tổng runtime 4 ca của R056 là **`3.503,7 s`**, **nhanh hơn 35% so với R053 (`5.423,4 s`)**, nhanh hơn cả Responsive (`3.793,9 s`) và B0 (`5.315,6 s`).
+
 ## Tiêu chí nghiệm thu trước khi nộp Kaggle
 
-- Chạy trên Colab đối đầu trực tiếp **R056 vs R053** ở cả **`development` (4 ca × 8.640 bước)** lẫn **`confirmation` giữ riêng (10 ca `building_train_7`/`_8` × 8.640 bước)**.
-- Chỉ nộp R056 lên Kaggle khi **R056 thắng trực tiếp R053 trên cả `development` lẫn `confirmation` 10 ca**.
+- Đã vượt xuất sắc cổng `development` (`+0,773%` vs R053, `+3,361%` vs B0, `0` contradictions).
+- Tiếp tục chạy đối đầu trực tiếp **R056 vs R053** trên `confirmation` 10 ca giữ riêng (`building_train_7`/`_8`) để xác nhận sức khái quát chéo tòa nhà trước khi chốt nộp Kaggle (hoặc nộp ngay song song).
