@@ -1,0 +1,14 @@
+{
+  "competition": "neurips-2026-smart-buildings",
+  "competition_id": 157303,
+  "gateway_execution": "unverified",
+  "internet_enabled": false,
+  "kaggle_runtime_seconds": null,
+  "notebook": "kaggle-b-r051-ml-twostage-occupancy-experimental.ipynb",
+  "notebook_sha256": "f150bf16c6f37121d65bdb0abd28a6847d6fc98ff753b34a173e96ce2b4db257",
+  "output_file": null,
+  "policy_class": "ResponsiveMLTwoStagePolicy",
+  "policy_sha256": "a21a1f4e81272eaf2170afa1030334ba817a99edd4eb3c0fdd1f2be49fb0b083",
+  "runtime_limit_hours": 9,
+  "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+}

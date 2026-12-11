@@ -1,0 +1,38 @@
+{
+  "evidence_sha256": "34a7a9226990d8daa112b65057245ae98eded24115efb089cc1af5bce07a6a90",
+  "commit": "418ebd0aaf8db76e9305b8ebcb8e6665a7573a8b",
+  "steps": 8640,
+  "case_count": 4,
+  "proxy": {
+    "control": 0.015964631978687083,
+    "responsive": 0.01576891472844098,
+    "ml-twostage": 0.01569854784322194
+  },
+  "gates": {
+    "gain_vs_b0": 0.016667101115789396,
+    "gain_vs_responsive": 0.004462379715461595,
+    "worst_case_vs_responsive": 0.0013691603486800652
+  },
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "control": {"proxy": 0.042412084582602566, "components": {"normalized_carbon_emission": 1282.79180836858, "normalized_energy_cost": 518.5217157151201, "normalized_productivity_regret": -10.296176658199329}},
+      "responsive": {"proxy": 0.041964724072121526, "components": {"normalized_carbon_emission": 1262.7536120605437, "normalized_energy_cost": 509.7524059126299, "normalized_productivity_regret": -13.456688096173096}},
+      "ml-twostage": {"proxy": 0.04202218050836437, "components": {"normalized_carbon_emission": 1259.1376946047094, "normalized_energy_cost": 507.1924900468075, "normalized_productivity_regret": -16.342671125181113}}
+    },
+    "building_train_1/phoenix_5": {
+      "control": {"proxy": 0.014112973335108513, "components": {"normalized_carbon_emission": 113.8178118057549, "normalized_energy_cost": 494.5234097354114, "normalized_productivity_regret": -0.4464088903168886}},
+      "responsive": {"proxy": 0.01403469888875486, "components": {"normalized_carbon_emission": 112.89625298494661, "normalized_energy_cost": 490.3908199653183, "normalized_productivity_regret": -1.0039729713281957}},
+      "ml-twostage": {"proxy": 0.013773323758397493, "components": {"normalized_carbon_emission": 110.98430979903787, "normalized_energy_cost": 482.09204955399036, "normalized_productivity_regret": -0.6437422158422947}}
+    },
+    "building_train_4/denver_2": {
+      "control": {"proxy": 0.004636480817483786, "components": {"normalized_carbon_emission": 142.2594914920919, "normalized_energy_cost": 57.925622313334316, "normalized_productivity_regret": -0.03695242971934931}},
+      "responsive": {"proxy": 0.0044760644043911665, "components": {"normalized_carbon_emission": 137.03675743154872, "normalized_energy_cost": 56.0060448000786, "normalized_productivity_regret": -0.10772684157359436}},
+      "ml-twostage": {"proxy": 0.004452218034786829, "components": {"normalized_carbon_emission": 135.24333030077833, "normalized_energy_cost": 54.97028448268975, "normalized_productivity_regret": -0.7074013921662186}}
+    },
+    "building_train_1/atlanta_2": {
+      "control": {"proxy": 0.0026969891795534683, "components": {"normalized_carbon_emission": 61.481532441684976, "normalized_energy_cost": 54.9148279285364, "normalized_productivity_regret": -0.037857374891245854}},
+      "responsive": {"proxy": 0.0026001715484963695, "components": {"normalized_carbon_emission": 58.98103518392418, "normalized_energy_cost": 52.642664439164946, "normalized_productivity_regret": -0.23457039910691435}},
+      "ml-twostage": {"proxy": 0.002546469071339069, "components": {"normalized_carbon_emission": 57.416732542088084, "normalized_energy_cost": 51.72954561667507, "normalized_productivity_regret": -0.28706196157605746}}
+    }
+  }
+}
