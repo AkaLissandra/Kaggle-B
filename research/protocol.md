@@ -1,6 +1,6 @@
 # Quy trình một vòng nghiên cứu
 
-Mỗi lần nhận “Nghiên cứu vòng tiếp theo”, Codex dùng trạng thái bền vững của repo để hoàn thành một vòng. Mục tiêu là public score nhỏ hơn **0.00953**, là mốc nhóm báo. Xem cách thiết lập môi trường và thao tác Kaggle trong [README](../README.md). Phép đo public lấy từ Kaggle và gắn với submission ref, notebook version và hash policy. [Kaggle Overview](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview)
+Mỗi lần nhận “Nghiên cứu vòng tiếp theo”, Codex dùng trạng thái bền vững của repo để hoàn thành một vòng. Mục tiêu public score của nhóm là **≤ 0.00930**. Xem cách thiết lập môi trường và thao tác Kaggle trong [README](../README.md). Phép đo public lấy từ Kaggle và gắn với submission ref, notebook version và hash policy. [Kaggle Overview](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview)
 
 ## 1. Đọc trạng thái và chọn giả thuyết
 
@@ -87,6 +87,6 @@ Chỉ promote nếu ứng viên qua development và confirmation, vượt mức 
 
 Lưu quyết định trong báo cáo vòng. Ghi bài học vào `research/findings.md`, cập nhật `research/backlog.md` với ưu tiên và điều kiện thử lại. Ghi cả kết quả âm, giới hạn của dữ liệu và trường hợp xấu nhất. Chỉ thực hiện thêm thí nghiệm thuộc design hiện tại. Khi kết thúc một vòng, báo ngắn gọn giả thuyết, control, số kịch bản đã đo, chênh lệch, quyết định và đường dẫn có thể kiểm tra.
 
-Báo mọi ứng viên giảm `local_proxy` trung bình trên các cặp development đủ 8.640 bước, kể cả khi mức giảm dưới ngưỡng nghiệm thu. Nêu mức giảm, số ca thắng, hòa và thua, kết quả theo ca nổi bật và public score nếu đã xác minh. Mọi mức giảm public score đã xác minh xuống dưới 0.00953 đều đạt mục tiêu điểm của nhóm. Chỉ dùng điểm Kaggle để kết luận đã đạt mục tiêu đó.
+Báo mọi ứng viên giảm `local_proxy` trung bình trên các cặp development đủ 8.640 bước, kể cả khi mức giảm dưới ngưỡng nghiệm thu. Nêu mức giảm, số ca thắng, hòa và thua, kết quả theo ca nổi bật và public score nếu đã xác minh. Mọi public score đã xác minh **≤ 0.00930** đạt mục tiêu điểm của nhóm. Chỉ dùng điểm Kaggle để kết luận đã đạt mục tiêu đó.
 
 Nếu có ứng viên đủ điều kiện, chạy `python -m research_lab export <ROUND> --candidate <NAME>`. Notebook phải offline, dùng đúng competition data và gateway, giữ hash của policy đã đo và nằm trong giới hạn Kaggle công bố. Chỉ thực hiện các thao tác nộp khi nhóm đã bật nộp cho đúng tài khoản và thỏa các điều kiện trong README. Lưu submission ref và version, dùng `sync-score` để tra trạng thái sau khi nộp. Giữ runtime local và Kaggle, `local_proxy` và `public_score` ở các trường độc lập. [Kaggle Code Requirements](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview)

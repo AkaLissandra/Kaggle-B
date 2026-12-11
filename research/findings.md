@@ -1,5 +1,9 @@
 # Sổ kết quả nghiên cứu
 
+## Notebook public mới · Responsive Dispatch
+
+Ngày 10/12/2026, nhóm báo notebook [`0.00939.ipynb`](../0.00939.ipynb) đạt public score **0.00939**; thấp hơn mốc V1 đã ghi nhận là 0.00952 nhưng còn cao hơn mục tiêu nhóm mới **≤ 0.00930**. Notebook metadata xác định policy `ResponsiveDispatchPolicy`, policy SHA-256 `d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71`; notebook SHA-256 `1adef4c97a4b75229b8540ca44a6469c963a9abd967c3d18cc2e2c3c6eb48e0d`. Ghi nhận score ở nguồn `team_reported`: chưa có submission ref hoặc notebook version để đồng bộ/xác minh qua Kaggle CLI, và chưa có local paired evaluation nên không đổi `best_local`. Hồ sơ: [public-score.json](rounds/public-responsive-dispatch/public-score.json). Vòng `r-20261209-160402-baefc881` đang hoạt động và được giữ nguyên.
+
 ## Vòng 0 · tái lập B0
 
 Policy `HeatBalanceDispatchPolicy` đã được trích nguyên từ notebook mẫu. SHA-256 của policy, notebook và starter kit nằm trong [baseline.json](baseline.json). Mốc public 0.00953 do nhóm cung cấp và đang chờ submission ref để đối chiếu.
@@ -145,6 +149,10 @@ Trên Codex Cloud, bốn ca train chạy 4.320 bước mỗi ca. Cả 16.093 lư
 
 Mô hình logistic đã fit trên 13.797 lượt vùng-bước thuộc hai tòa nhà. Trên hai tòa nhà giữ riêng, precision của nhóm mô hình chọn là 55,09% ở Fairbanks-1 và 62,63% ở Denver-8, dưới ngưỡng 95% đã chốt. Nhóm được chọn có 2.129 và 2.125 lượt vùng còn người tương ứng. Vòng dừng trước smoke và chưa có local proxy hoặc điểm Kaggle của ứng viên. [Trọng số](rounds/round-014-cloud-vacancy/model.json) · [Báo cáo](rounds/round-014-cloud-vacancy/report.md)
 
+## Vòng 14 (flow-matched dispatch) · Ablation occupancy release trong flow-matched dispatch
+
+Ứng viên `no-release` kế thừa `FlowMatchedDispatchPolicy` và tắt `OCC_ENABLED`. Hai smoke scenario hoàn tất; development hoàn tất **6/6 cặp**, đủ **8.640 bước** mỗi episode, không có job lỗi. So với B0, local proxy tăng từ **0.013426497221** lên **0.013482272203** (**thoái lui 0,41541%**); ứng viên thua **6/6** ca. Scorer starter kit xác minh đủ sáu ca. Quyết định `rejected`; không mở confirmation và không xuất notebook ứng viên. Kết quả không ủng hộ giả thuyết rằng tắt occupancy release sẽ cải thiện điểm. Thời gian rollout development là 3.140 giây; tổng runtime episode control/candidate trong báo cáo lần lượt 5.359/5.896 giây. [Design](rounds/r-20261209-204210-38d4ac9d/design.json) · [Báo cáo](rounds/r-20261209-204210-38d4ac9d/report.md) · [Quyết định](rounds/r-20261209-204210-38d4ac9d/decision.json)
+
 ## Vòng 15 · Phân bổ nhiệt theo vùng vào đầu giờ
 
 Trên 18 cửa sổ ghép cặp 60 phút với V1, giảm biên sưởi ở vùng tự giữ nhiệt tăng reward cao nhất 0,00849%, còn chuyển một phần nhiệt sang vùng dễ hụt tiện nghi tăng tối đa 0,00279%. Cả hai trượt ngưỡng chẩn đoán 0,02% ở ít nhất hai ca. Vòng đóng trước development. [Báo cáo](rounds/round-015-cloud-morning-heat/report.md) · [Kết quả theo cửa sổ](rounds/round-015-cloud-morning-heat/snapshot-screen.json)
@@ -220,7 +228,3 @@ R037 thắng cả bốn ca 1.440 bước với mức giảm proxy 0,2516%. Trên
 ## Vòng 053 · Khiên xác nhận 2 bước khử nhiễu chống `resp_FP` + Co biên nghịch `1/count_now` + Sưởi sau cuối tuần Bắc Cực nhận biết khối nhiệt `mass` (nhánh `exp/053-ml-arctic-shield`)
 
 `ResponsiveMLArcticShieldPolicy` (SHA-256 `805df1af...`) kế thừa nguyên hệ 3 mô hình ML nhân quả LOBO và lưới cơ sở 680 điểm (+ economizer) từ R052, bổ sung 3 lớp bảo vệ dài hạn khắc phục dứt điểm 2 nguồn rò rỉ `dProd` Ngày 6–30 phát hiện từ đối chứng 8.640 bước Colab của R051 (`+1,6667%` vs B0, `+0,4462%` vs Responsive) và X-ray 15 ngày R052: (1) giữ `OCC_RELEASE_COLD = 3.0 K` ở `t0` cho tập gán Responsive gốc, chỉ mở khóa `6.0 K` sau khi `t0+1` xác nhận bền trên cả tín hiệu gốc và tín hiệu đã khử nhiễu ML, đồng thời thu hồi ngay các xung nảy ngược; (2) co biên lạnh cuối chiều khi `count_now <= 6` (`4.0 K` Resp / `2.0 K` ML) theo quy luật khuếch đại phạt `1/count_now`; (3) mở rộng preheat nhận biết khối nhiệt `mass` tối đa `8.0 h` **chuyên biệt** cho sáng sau cuối tuần Bắc Cực đóng băng sâu (`cold_weather` + sau cuối tuần + `mass_gap_med > 5.0` hoặc `mass_gap_max > 6.5`, bỏ qua bộ hoãn theo AHU trong `_dispatch` khi đang hồi phục) trong khi giữ nguyên `lead_scale` kinh tế p95 trên mọi đêm thứ Ba–thứ Sáu và các khí hậu còn lại. Đạt **22/22 unit test**, **smoke 6/6** (`0` lỗi, `0` fallback). Sàng lọc vòng kín 6 ca 1.440 bước đạt **`+3,1757%` so với Responsive gốc** (`0.013730 -> 0.013294`, thắng **6/6 ca**, thoái lui tối đa **0,0000%**), vượt R051 **`+1,2654%`** (5 thắng, 1 hòa, 0 thua) và vượt R052 **`+0,2625%`** với `0` mâu thuẫn ML và tổng `dProd` dương (`+0.4062` tốt hơn Responsive: `fairbanks_1 +3,65%`, `phoenix_5 +2,82%`, `denver_2 +2,90%`, `atlanta_2 +8,64%`, `fairbanks_2 +2,38%`, `singapore_3 +2,74%`). Kiểm định dài hạn 12 ngày (3.456 bước) trên cả 2 ca mùa đông đạt **`fairbanks_1 +2,8891%` so với Responsive** (`0.053555 -> 0.052008`, thắng cả 3 thành phần: `E -4.65`, `C -9.86`, `Prod` giảm 77,1% từ `-5.29 -> -1.21`, **0 ML FP, 0 Resp FP**) và **`denver_2 +2,8698%` so với R051** (`0.004558 -> 0.004427`, `Prod` giảm 89,7%, **0 FP**). Sẵn sàng chạy `development` đủ 8.640 bước trên Google Colab và xuất notebook nộp Kaggle. [Báo cáo R053](rounds/round-053-ml-arctic-shield/report.md)
-
-
-
-
