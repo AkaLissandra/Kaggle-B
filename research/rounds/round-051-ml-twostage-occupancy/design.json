@@ -1,0 +1,85 @@
+{
+  "candidates": {
+    "ml-twostage": {
+      "class": "ResponsiveMLTwoStagePolicy",
+      "path": "research/policies/responsive_ml_twostage.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Upgrading R040's physics+ML hybrid dispatch with (1) a 2-stage causal ML departure attribution stack (fast 2-step 25-feature GBDT @t0+1 plus tight-guarded 3-step 38-feature gray-zone GBDT @t0+2 with 0 extra LOBO FPs), (2) fast Day-1 multi-event occupancy signature warm-start into self.samples, (3) zero-FP Responsive-only deeper 6 K cold vacancy release while keeping ML release at safe 3 K, and (4) conservative per-zone warm-zone morning preheat deferral (0.22 K/step when >40 min before start) will further reduce closed-loop local proxy across all climates and buildings to >= 1.8% vs Responsive and >= 2.5% vs B0 while preserving comfort.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLTwoStagePolicy inheriting verbatim ResponsiveDispatchPolicy (preserving the exact 680-point base dispatch grid plus economizer points) and R040's full physics stack (AHUs-OFF boiler pre-charge, adaptive 350 K pump-optimal boost, 17:30 tank drain, mild-weather 310 K setback, universal adaptive lead with per-AHU deferral, cooling-only dawn comfort cushion, 18:55 terminal cutoff, exact R032 static pressure trim), adding: (1) fast Day-1 multi-event signature warm-start (2<=mv<=4, len(samples)<12, sp_c<0.20, 0.70<v<1.50, v>7*sp_c, v>2.8*max(cut_c,0)); (2) daytime-trained Stage-1 60-tree 25-feature 2-step GBDT (thr 0.88/0.94/0.975) + Stage-2 80-tree 38-feature 3-step gray-zone GBDT on leftover slots (thr 0.94/0.95/0.98, 0.55<=persist3<=1.65, znp<=0.65, spread0<=0.40) with strict capacity/conservation revocation; (3) OCC_RELEASE_COLD=6.0 for Responsive-confirmed releases and ML_RELEASE_COLD=3.0 for ML releases; (4) conservative warm-zone morning preheat deferral (WARM_DEFER_RATE=0.22 when steps_left>8 and estimate<comfort_high-0.1).",
+  "lobo_gate": {
+    "max_near_band_fp_rate": 0.003,
+    "max_stage2_extra_fp": 0,
+    "min_precision": 0.995
+  },
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Diagnostic audits of R040 revealed four remaining zero-contradiction sources of recoverable energy waste: (1) on Day 1 (especially in large 85-zone buildings like building_train_2 where 1-person events are rare), Responsive/ML wait many hours to collect 5 single-person signature samples; clean 2-to-4-person events provide unbiased signature samples immediately; (2) during daytime departures (especially low-count late afternoon where Stage-1 raises thresholds to 0.94/0.975), a tight-guarded 3-step gray-zone GBDT at t0+2 (thr 0.94/0.95/0.98, 0.55<=persist3<=1.65, znp<=0.65, spread0<=0.40) recovers additional true departures with 0 extra FPs in daytime 4-building LOBO (99.83% precision, 0.20% near-band FP across all tiers); (3) Responsive-confirmed released zones have ~0% false-positive rate and can safely relax heating setback from 3 K to 6 K without risking comfort, whereas ML-released zones keep a conservative 3 K setback; (4) during early cold-morning preheat (>40 min before 06:00), warm interior zones share the AHU preheat window with cold perimeter zones and burn unnecessary gas; deferring only zones that need <0.22 K/step over (steps_left-6) cuts morning gas/carbon with zero 06:00 comfort loss.",
+  "min_relative_improvement": 0.02,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.018,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 4-building daytime LOBO gate (precision >= 99.5%, near-band FP <= 0.30%, Stage-2 extra FP == 0), pass smoke (288 steps, 0 action/fallback errors), pass 6-scenario 1,440-step paired closed-loop screen against Responsive (mean improvement >= 1.8%, 6/6 wins, worst regression <= 0.1%, and non-regression vs R040). Then run full 8,640-step paired development against B0 and Responsive; export experimental offline notebook if beating B0, and open held-out confirmation (building_train_7, _8) if beating B0 >= 2.2% and Responsive >= 1.2% with worst scenario regression <= 0.2% vs Responsive."
+}

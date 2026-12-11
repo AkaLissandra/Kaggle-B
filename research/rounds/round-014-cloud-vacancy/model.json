@@ -1,0 +1,78 @@
+{
+  "features": [
+    "occupancy_fraction",
+    "hours_in_comfort",
+    "credited_departure_fraction",
+    "thermal_innovation_over_noise",
+    "zone_load_w_per_m2",
+    "comfort_margin_k",
+    "airflow_m3_s_per_m2",
+    "relative_zone_area"
+  ],
+  "fit_scenarios": [
+    {
+      "action_steps_checked": 1440,
+      "data_sha256": "d00547c7fc49a21cf68621b97bf606d8b74d78d642d1677073cf656cc6aa89f0",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "credited_departure_fraction",
+        "thermal_innovation_over_noise",
+        "zone_load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2",
+        "relative_zone_area"
+      ],
+      "positive_rows": 1024,
+      "rows": 3993,
+      "scenario": "building_train_4/denver_2",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc",
+        "source_sha256": "1fdcd782994b956114edcb100ab519b65d7ec6313fdfaa2e6c7cee9e2d48f32d",
+        "steps": 1440
+      },
+      "total_reward": -5.615866913638456
+    },
+    {
+      "action_steps_checked": 1440,
+      "data_sha256": "2a923e914e84f477710e9824fe0fb3bf29276203d96e508e47553b9c29de00af",
+      "features": [
+        "occupancy_fraction",
+        "hours_in_comfort",
+        "credited_departure_fraction",
+        "thermal_innovation_over_noise",
+        "zone_load_w_per_m2",
+        "comfort_margin_k",
+        "airflow_m3_s_per_m2",
+        "relative_zone_area"
+      ],
+      "positive_rows": 4704,
+      "rows": 9804,
+      "scenario": "building_train_5/fairbanks_5",
+      "signature": {
+        "boundary_margin_k": 0.5,
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "input_sha256": "cc06f705378d053654d64e5de4ae9d52d8d86e8a2592a8043d4e374c8ca732d2",
+        "source_sha256": "1fdcd782994b956114edcb100ab519b65d7ec6313fdfaa2e6c7cee9e2d48f32d",
+        "steps": 1440
+      },
+      "total_reward": -1.7673722143699706
+    }
+  ],
+  "intercept": 3.0136287997949167,
+  "threshold": 0.95,
+  "training_rows": 13797,
+  "training_vacant_rows": 8069,
+  "weights": [
+    -6.376608584425353,
+    -0.05116266670654409,
+    1.8301352552038972,
+    -0.11514397856795289,
+    -0.3948040258869399,
+    -0.736627497004091,
+    14.892300136243703,
+    -0.03286032750204172
+  ]
+}

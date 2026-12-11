@@ -1,0 +1,87 @@
+{
+  "candidates": {
+    "cloud-vacancy": {
+      "class": "CloudVacancyPolicy",
+      "path": "research/policies/cloud_vacancy.py"
+    },
+    "v1-reference": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "cloud_vacancy_development",
+  "hypothesis": "When occupancy is falling, a fitted vacancy classifier can safely identify near-boundary zones still receiving full comfort protection from V1. A half-kelvin adjustment in those zones may lower measured energy and carbon enough to improve local proxy.",
+  "intervention": "During comfort hours and after departures begin, consider zones currently occupied in the V1 controller's sense of maintaining the comfort band, provided current house occupancy is positive and at most 55% of the observed peak, and the estimated temperature is within 0.5 K of a comfort boundary or outside it. At fitted vacancy probability of at least 0.95, widen the V1 target by 0.5 K on each side. Preserve V1 dispatch and normal release rules.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Round 013 found zero occupied cases in 16093 near-boundary rows already released by V1. Evaluate the remaining opportunities among zones V1 still protects. A probabilistic classifier uses observation-derived features rather than tightening an attribution threshold for the entire building.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "confirmation_seconds": 10800,
+    "development_seconds": 7200,
+    "max_workers": 2
+  },
+  "scenario_config": {
+    "splits": {
+      "cloud_vacancy_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/denver_8"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8"
+    ],
+    "smoke": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8"
+    ]
+  },
+  "stop": "Fit a single model. Open smoke and paired development only if both holdout scenarios pass the predeclared precision, recall and support gate. Open confirmation only if development beats V1 and passes the B0 gates. Preserve model and both positive and negative evidence.",
+  "training": {
+    "boundary_margin_k": 0.5,
+    "fit_scenarios": [
+      "building_train_4/denver_2",
+      "building_train_5/fairbanks_5"
+    ],
+    "holdout_scenarios": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8"
+    ],
+    "label": "Empty according to the observed average occupancy of the simulator reward for the action. The model's input is computed before the action.",
+    "model": "StandardScaler then deterministic L2 logistic regression (C=1)",
+    "occupancy_fraction_max": 0.55,
+    "screen_min_flags": 40,
+    "screen_min_precision": 0.95,
+    "screen_min_recall": 0.05,
+    "setback_k": 0.5,
+    "steps": 1440,
+    "threshold": 0.95
+  }
+}

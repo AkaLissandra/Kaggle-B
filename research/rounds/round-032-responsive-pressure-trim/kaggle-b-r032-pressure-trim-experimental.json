@@ -1,0 +1,14 @@
+{
+  "competition": "neurips-2026-smart-buildings",
+  "competition_id": 157303,
+  "gateway_execution": "unverified",
+  "internet_enabled": false,
+  "kaggle_runtime_seconds": null,
+  "notebook": "kaggle-b-r032-pressure-trim-experimental.ipynb",
+  "notebook_sha256": "89ddcc004554e615930bd24bb77894da390ddd0be36673bbc941ebe23da6bf1b",
+  "output_file": null,
+  "policy_class": "ResponsivePressureTrimPolicy",
+  "policy_sha256": "e42f4d58cea25b93e64e1d94358a707cc7585ed5ddb6d80f0f18c23e13902ad8",
+  "runtime_limit_hours": 9,
+  "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+}

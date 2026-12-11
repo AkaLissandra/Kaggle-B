@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "path": "research/policies/empty_morning_heat.py",
+    "class": "EmptyMorningHeatPolicy",
+    "sha256": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52"
+  },
+  "hypothesis": "An observable-state selector can choose whether to slow, accelerate, or prioritize cold zones within already active preheat and improve realized reward over the empty-morning baseline.",
+  "mechanism": "Rank three thermal target trajectories with a learned estimate of their actual 60-minute reward delta. Each intervention acts for 30 minutes. The second 30 minutes allow recovery under the baseline. The baseline trajectory is always available. The policy changes pace only when the existing preheat is already active.",
+  "fit": {
+    "building_train_1/fairbanks_1": [2, 3, 4],
+    "building_train_1/denver_7": [1, 2, 3],
+    "building_train_2/fairbanks_2": [1, 2, 3]
+  },
+  "screen": {
+    "building_train_4/denver_2": [1, 2, 3],
+    "building_train_5/phoenix_1": [1, 2, 3]
+  },
+  "minutes_before_comfort": [90, 60, 30],
+  "intervention_steps": 6,
+  "window_steps": 12,
+  "adjustments": {
+    "slow": 0.65,
+    "fast": 1.45,
+    "prioritize": "0.75 for the lower half of positive thermal gaps, 1.50 for the larger gaps on the same AHU."
+  },
+  "fit_method": "Ridge alpha=8.0, scale features on fit only. Each output estimates realized reward gain over baseline.",
+  "min_predicted_gain": 0.0001,
+  "screen_min_relative_gain": 0.002,
+  "screen_criteria": "At least one deployable strategy must improve net 60-minute reward in both held-out scenarios and by 0.2% pooled across their windows. Keep the selected strategy fixed before full screening. Windows overlap only for offline labels. Full episodes determine export.",
+  "development": [
+    "building_train_4/denver_2",
+    "building_train_5/phoenix_1",
+    "building_train_1/fairbanks_1"
+  ],
+  "export_criteria": "Export the exact candidate bytes only if mean development proxy on complete, action-valid 8640-step pairs is strictly lower than the round-016 baseline. Report fit exposure for Fairbanks-1 and held-out coverage separately.",
+  "workers": 2
+}

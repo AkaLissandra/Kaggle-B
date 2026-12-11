@@ -1,0 +1,139 @@
+{
+  "development": {
+    "paired_scenarios": 6,
+    "policy_checks": {
+      "control": {
+        "action_steps_checked": 51840,
+        "guarded_steps": 0,
+        "official_scorer_check": {
+          "local_proxy": 0.011402163963756255,
+          "scenario_count": 6,
+          "starter_score_rounded": 0.0114,
+          "status": "verified",
+          "unsupported_scenarios": []
+        }
+      },
+      "early-heating": {
+        "action_steps_checked": 51840,
+        "guarded_steps": 0,
+        "official_scorer_check": {
+          "local_proxy": 0.01136584008686869,
+          "scenario_count": 6,
+          "starter_score_rounded": 0.01137,
+          "status": "verified",
+          "unsupported_scenarios": []
+        }
+      }
+    },
+    "steps_per_episode": 8640
+  },
+  "offline_notebook": {
+    "competition": "neurips-2026-smart-buildings",
+    "competition_id": 157303,
+    "gateway_execution": "unverified",
+    "internet_enabled": false,
+    "kaggle_runtime_seconds": null,
+    "notebook": "early-heating.ipynb",
+    "notebook_sha256": "90927e90027857121e80a16bde929913c6f6eea83e527c43740f12ec87ee0303",
+    "output_file": null,
+    "policy_class": "HeatingLookaheadPolicy",
+    "policy_sha256": "1572f1fadfc4143e17406bc8ea5546ff7b4f6b0265a93464fc1ff7685a020a23",
+    "runtime_limit_hours": 9,
+    "template_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54"
+  },
+  "provenance": {
+    "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+    "environment": {
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "numeric_threads": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "packages": {
+        "absl-py": "1.4.0",
+        "annotated-types": "0.8.0",
+        "anyio": "4.14.2",
+        "certifi": "2026.7.22",
+        "charset-normalizer": "3.4.9",
+        "cloudpickle": "3.1.2",
+        "contourpy": "1.3.3",
+        "cycler": "0.12.1",
+        "distro": "1.9.0",
+        "farama-notifications": "0.0.6",
+        "fonttools": "4.63.0",
+        "gin-config": "0.5.0",
+        "google-auth": "2.47.0",
+        "google-genai": "1.68.0",
+        "gymnasium": "1.2.0",
+        "h11": "0.16.0",
+        "holidays": "0.95",
+        "httpcore": "1.0.9",
+        "httpx": "0.28.1",
+        "idna": "3.18",
+        "imageio": "2.37.3",
+        "importlib-resources": "7.1.0",
+        "joblib": "1.5.3",
+        "kiwisolver": "1.5.0",
+        "llvmlite": "0.43.0",
+        "matplotlib": "3.10.0",
+        "numba": "0.60.0",
+        "numpy": "2.0.2",
+        "opencv-python": "4.13.0.92",
+        "packaging": "26.2",
+        "pandas": "2.3.3",
+        "pillow": "11.3.0",
+        "plotly": "5.24.1",
+        "protobuf": "5.29.5",
+        "pyasn1": "0.6.4",
+        "pyasn1-modules": "0.4.2",
+        "pydantic": "2.13.4",
+        "pydantic-core": "2.46.4",
+        "pyparsing": "3.3.2",
+        "python-dateutil": "2.9.0.post0",
+        "pytz": "2025.2",
+        "pyyaml": "6.0.3",
+        "requests": "2.34.2",
+        "rsa": "4.9.1",
+        "scikit-learn": "1.6.1",
+        "scipy": "1.16.3",
+        "seaborn": "0.13.2",
+        "six": "1.17.0",
+        "sniffio": "1.3.1",
+        "tenacity": "9.1.4",
+        "threadpoolctl": "3.6.0",
+        "tqdm": "4.67.3",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.2",
+        "tzdata": "2026.3",
+        "urllib3": "2.7.0",
+        "websockets": "16.1.1"
+      },
+      "python": "3.12.14",
+      "system": "Linux"
+    },
+    "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+  },
+  "round_018_reused": [
+    {
+      "path": "research/rounds/round-018-cloud-early-heating/results/candidate/building_train_1/fairbanks_1.json",
+      "scenario": "building_train_1/fairbanks_1",
+      "sha256": "79ca6128ad1cc5d375f42b77eb06f5b9925f150fcf4ec339fbc8a09c2db4428f",
+      "signature": "1dd7759d67a248d50fafd68998e74fe64a6bbc40094d4f5f73ef85b3864f6910"
+    },
+    {
+      "path": "research/rounds/round-018-cloud-early-heating/results/candidate/building_train_4/denver_2.json",
+      "scenario": "building_train_4/denver_2",
+      "sha256": "29019e8012ce0f076d2704fc0fc2a417e8cca9de8ff2ccff24dbf73323c99f6b",
+      "signature": "79dc35ea306b0e28a722db8ca74d62324988dedffe6b2a4bb70629c794a86c78"
+    },
+    {
+      "path": "research/rounds/round-018-cloud-early-heating/results/candidate/building_train_5/phoenix_1.json",
+      "scenario": "building_train_5/phoenix_1",
+      "sha256": "aa133d4a316ae806838991d3b299fc0c859593b4056383fd74f09de3e6df2bbe",
+      "signature": "3e0b3cc7069abcc233415650cd21fa47ca0295fc86d08a2b7fa65dbe96d0fa0c"
+    }
+  ]
+}

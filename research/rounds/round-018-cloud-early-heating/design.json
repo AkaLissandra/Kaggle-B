@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "path": "research/policies/empty_morning_heat.py",
+    "class": "EmptyMorningHeatPolicy",
+    "sha256": "908dd6cfbb3f9247bfc5e2de364f3fee4e163c5aef4ad9b6c35fc811102bbc52"
+  },
+  "rationale": "Round 017 saves reward in isolated windows. Its repeated slowing regresses 7.36% in the complete Denver-2 episode, increases energy and carbon at 03:00 and 04:00, and ends with V1's adaptive preheat multiplier at 4.0 versus 0.65. In the earlier isolated windows the same slowing improved Denver-2 by 11.43% with no measured comfort change. The earlier V1 ramp can be followed by 60 minutes of its regular recovery trajectory.",
+  "intervention": "Apply the fixed 0.65 heating pace only for six steps starting 90 minutes before scheduled comfort, with the same observed-state restrictions as round 017. The adaptive morning check still sees actual observation-derived conditions. Compare complete episodes to capture warming between days.",
+  "development": [
+    "building_train_4/denver_2",
+    "building_train_5/phoenix_1",
+    "building_train_1/fairbanks_1"
+  ],
+  "export_criteria": "Export exact candidate bytes only when mean proxy is strictly lower than the round-016 baseline across all three action-valid paired episodes of 8640 steps.",
+  "workers": 2
+}

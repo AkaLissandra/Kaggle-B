@@ -1,0 +1,9 @@
+{
+  "candidate": "heat-buffer",
+  "date": "2026-12-09T11:05:13+00:00",
+  "reason": "Cả hai biến thể trượt ngưỡng tăng reward 0,02% ở ít nhất hai ca chẩn đoán.",
+  "round": "round-015-cloud-morning-heat",
+  "scores": {},
+  "screen": "snapshot-screen.json",
+  "status": "inconclusive"
+}

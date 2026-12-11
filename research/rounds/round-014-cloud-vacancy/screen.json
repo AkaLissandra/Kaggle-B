@@ -1,0 +1,86 @@
+{
+  "passed": false,
+  "policy_sha256": "5b6c8ce38f18e270521043059c74e65629c3f0c574a2a44b3ef533fef08b3ee8",
+  "results": {
+    "building_train_1/fairbanks_1": {
+      "average_precision": 0.5618609973631266,
+      "brier": 0.4454911108416972,
+      "collection": {
+        "action_steps_checked": 1440,
+        "data_sha256": "ff6d738fccbcd3e0fb9585400ab6ebdfffe2488d7e97430f602fe3b584ccfe92",
+        "features": [
+          "occupancy_fraction",
+          "hours_in_comfort",
+          "credited_departure_fraction",
+          "thermal_innovation_over_noise",
+          "zone_load_w_per_m2",
+          "comfort_margin_k",
+          "airflow_m3_s_per_m2",
+          "relative_zone_area"
+        ],
+        "positive_rows": 2350,
+        "rows": 5278,
+        "scenario": "building_train_1/fairbanks_1",
+        "signature": {
+          "boundary_margin_k": 0.5,
+          "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+          "input_sha256": "38b579660a34b915d940e6c43d05af9fbce23ab843fa88bf2c87a7ae3c26b347",
+          "source_sha256": "1fdcd782994b956114edcb100ab519b65d7ec6313fdfaa2e6c7cee9e2d48f32d",
+          "steps": 1440
+        },
+        "total_reward": -57.94647579565935
+      },
+      "false_positives": 2129,
+      "marked_rows": 4741,
+      "passed": false,
+      "precision": 0.550938620544189,
+      "prevalence": 0.5547555892383479,
+      "recall": 0.8920765027322405,
+      "roc_auc": 0.4809723433321707,
+      "rows": 5278,
+      "transitions_with_flags": 156,
+      "true_positives": 2612,
+      "vacant_rows": 2928
+    },
+    "building_train_2/denver_8": {
+      "average_precision": 0.6358185865498078,
+      "brier": 0.3000502112490907,
+      "collection": {
+        "action_steps_checked": 1440,
+        "data_sha256": "69a33ec8fef4e2472c8a6dc64268cd3a6f5222b4083d9e6eae3faa0f3f7203e0",
+        "features": [
+          "occupancy_fraction",
+          "hours_in_comfort",
+          "credited_departure_fraction",
+          "thermal_innovation_over_noise",
+          "zone_load_w_per_m2",
+          "comfort_margin_k",
+          "airflow_m3_s_per_m2",
+          "relative_zone_area"
+        ],
+        "positive_rows": 6658,
+        "rows": 14959,
+        "scenario": "building_train_2/denver_8",
+        "signature": {
+          "boundary_margin_k": 0.5,
+          "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+          "input_sha256": "72281a4dceb301eec5013a246198303520320f869144671b5110f29f8bd0570f",
+          "source_sha256": "1fdcd782994b956114edcb100ab519b65d7ec6313fdfaa2e6c7cee9e2d48f32d",
+          "steps": 1440
+        },
+        "total_reward": -9.09155813435791
+      },
+      "false_positives": 2125,
+      "marked_rows": 5687,
+      "passed": false,
+      "precision": 0.6263407772111834,
+      "prevalence": 0.5549167725115315,
+      "recall": 0.4291049271172148,
+      "roc_auc": 0.6130301520636025,
+      "rows": 14959,
+      "transitions_with_flags": 205,
+      "true_positives": 3562,
+      "vacant_rows": 8301
+    }
+  }
+}

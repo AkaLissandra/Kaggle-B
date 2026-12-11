@@ -5,8 +5,9 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from research_lab import project, rounds
-from research_lab.storage import atomic_json, read_json
+from research_lab import kaggle, project, rounds
+from research_lab.__main__ import execute, parse
+from research_lab.storage import atomic_json, file_digest, read_json
 
 
 class RoundTests(TestCase):
@@ -80,16 +81,31 @@ class RoundTests(TestCase):
         frozen = self.directory / "frozen" / "test.py"
         frozen.parent.mkdir()
         frozen.write_bytes(candidate.read_bytes())
-        from research_lab.storage import file_digest
         with patch.object(project, "freeze_policy", return_value={
             "path": frozen.as_posix(), "class": "TestPolicy", "sha256": file_digest(frozen),
         }), patch.object(rounds, "_execute", side_effect=self.simulate):
             with self.assertRaisesRegex(ValueError, "no frozen measurements"):
                 rounds.resume("candidate", "confirmation")
             rounds.resume("candidate", "smoke")
+            output = self.directory / "candidate.ipynb"
+            export = parse(["export", "candidate", "--candidate", "test",
+                            "--better-than-b0", "--output", str(output)])
+            with self.assertRaisesRegex(ValueError, "no measured results"):
+                execute(export)
+            self.assertFalse(output.exists())
             rounds.resume("candidate", "development")
+            execute(export)
+            kaggle.validate_export(output, expected_policy_sha256=file_digest(frozen))
             rounds.resume("candidate", "confirmation")
             decision = rounds.decide("candidate")
+            rounds.new_round(design, "with-promoted-control")
+            rounds.resume("with-promoted-control", "smoke")
+            rounds.resume("with-promoted-control", "development")
+            tied_output = self.directory / "tied-with-b0.ipynb"
+            with self.assertRaisesRegex(ValueError, "did not improve on B0"):
+                execute(parse(["export", "with-promoted-control", "--candidate", "test",
+                               "--better-than-b0", "--output", str(tied_output)]))
+            self.assertFalse(tied_output.exists())
         self.assertEqual(decision["status"], "accepted")
         self.assertEqual(read_json(project.STATE)["best_local"]["policy"]["sha256"], file_digest(frozen))
         self.assertEqual(rounds.load_round("candidate")["status"], "closed")

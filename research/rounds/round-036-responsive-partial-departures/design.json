@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "cold_min_near_band": 100,
+    "cold_min_new_release_events": 20,
+    "max_occupied_near_band": 0,
+    "risk_margin_k": 0.6,
+    "steps": 1440
+  },
+  "candidates": {
+    "partial-departures": {
+      "class": "ResponsivePartialDeparturesPolicy",
+      "path": "research/policies/responsive_partial_departures.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "partial_departures_development",
+  "hypothesis": "Conservative partial matching of observed departure events can identify additional vacant zones and reduce late-day heating without wasting comfort.",
+  "intervention": "On rejected departure events, credit a subset with near-integer thermal signatures, robust local spread and counts that agree with the building-wide upper limit. Track these credits separately, discard a zone if combined credits contradict learned capacity, and cancel extra releases on a later arrival as the Responsive policy does. Reduce only the heating target by at most 1 K for newly released zones. Preserve the baseline release logic and 680-point dispatch.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Responsive discards an entire event if the number of zones inferred from thermal innovations disagrees with global headcount change. In full Fairbanks-1 it credits 545 of 1172 departures, leaving 627 uncredited. A high-confidence subset can still be identifiable in a rejected event.",
+  "min_relative_improvement": 0.01,
+  "scenario_config": {
+    "splits": {
+      "partial_departures_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "max_proxy_regression": 0.005,
+    "min_mean_improvement": 0.002,
+    "min_wins": 2,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Audit 1440 steps on four unchanged Responsive trajectories, using the already captured scorer labels only to evaluate after each action. Require at least 100 near-band newly identified vacant zone-steps across the two Fairbanks cases, at least 20 new release events across them, and no occupied newly flagged zone-step within 0.6 K of or below the original heating target in any case. Only then run closed-loop screening. Require a 0.2% mean proxy gain over exact Responsive with two case wins and no case losing over 0.5%. If it passes, run full matched development against B0 and Responsive, export any strict full B0 gain, and confirm only with B0 gates, at least 0.5% over Responsive and no case losing over 0.5%."
+}

@@ -1,0 +1,35 @@
+{
+  "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc",
+  "measurements": {
+    "CoarseGridV1": {
+      "action_sha256": "6a07ad6c8f641657b849469ab033c9ae8848ff83bd096a2907ada4dea2138416",
+      "base_grid_points": 192,
+      "dispatch_cpu_seconds": 0.6046155580000061,
+      "first_airflow_cpu_seconds": 0.0,
+      "total_cpu_seconds": 52.790790803,
+      "total_reward": -2.850343989135581,
+      "wall_seconds": 66.50860634199853
+    },
+    "NumbaV1": {
+      "action_sha256": "47ad2bfbf50e6c0f74f9a0924548eb9da7bd0cb694b7d4692cf2c1587ee499a8",
+      "base_grid_points": 680,
+      "dispatch_cpu_seconds": 1.206952670999101,
+      "first_airflow_cpu_seconds": 0.569786554000018,
+      "total_cpu_seconds": 54.179947246,
+      "total_reward": -2.8472044754744275,
+      "wall_seconds": 68.32683520800128
+    },
+    "TimedV1": {
+      "action_sha256": "47ad2bfbf50e6c0f74f9a0924548eb9da7bd0cb694b7d4692cf2c1587ee499a8",
+      "base_grid_points": 680,
+      "dispatch_cpu_seconds": 1.1112969949999982,
+      "first_airflow_cpu_seconds": 0.0,
+      "total_cpu_seconds": 61.404711996,
+      "total_reward": -2.8472044754744275,
+      "wall_seconds": 76.63469365900164
+    }
+  },
+  "scenario": "building_train_4/denver_2",
+  "steps": 576,
+  "v1_policy_sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+}

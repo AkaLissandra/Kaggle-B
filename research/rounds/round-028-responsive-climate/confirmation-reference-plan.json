@@ -1,0 +1,7 @@
+{
+  "candidate": "improved",
+  "reference_policy_sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71",
+  "reason": "Compare the fixed candidate with the exact uploaded policy on the same unseen building under cold, temperate and hot conditions. Use the subset as additional evidence without tuning either policy.",
+  "scenarios": ["building_train_7/fairbanks_7", "building_train_7/atlanta_8", "building_train_7/phoenix_3"],
+  "steps": 8640
+}

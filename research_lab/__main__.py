@@ -38,6 +38,8 @@ def parse(argv):
             command.add_argument("--inconclusive", action="store_true")
         if name == "export":
             command.add_argument("--output", type=Path)
+            command.add_argument("--better-than-b0", action="store_true",
+                                 help="Export a candidate that beats B0 on complete development episodes")
     worker = commands.add_parser("_worker", help=argparse.SUPPRESS)
     for field in ("round", "stage", "policy", "scenario", "run_key"):
         worker.add_argument(field)
@@ -128,11 +130,23 @@ def execute(args):
 
     if command == "export":
         manifest = rounds.load_round(args.round)
+        if args.better_than_b0 and (manifest["baseline"] or not args.candidate):
+            raise ValueError("--better-than-b0 requires a research round and --candidate")
         name = "control" if manifest["baseline"] else args.candidate or manifest.get("confirmation_candidate")
         frozen = manifest["policies"].get(name)
         if not frozen:
             raise ValueError("Select a measured candidate with --candidate")
-        if not manifest["baseline"]:
+        if args.better_than_b0:
+            comparison = rounds.compare(args.round, "development", name)
+            baseline_name = "b0" if "b0" in manifest["policies"] else "control"
+            baseline = manifest["policies"][baseline_name]
+            scores = comparison["policies"]
+            if (baseline["sha256"] != project.BASELINE_HASH or baseline["class"] != project.POLICY_CLASS
+                    or not comparison["scored"] or comparison["steps"] != project.FULL_STEPS):
+                raise ValueError("Export requires complete paired development episodes against B0")
+            if scores[name]["local_proxy"] >= scores[baseline_name]["local_proxy"]:
+                raise ValueError("The candidate did not improve on B0 in development")
+        elif not manifest["baseline"]:
             decision = read_json(rounds.location(args.round) / "decision.json")
             if decision["status"] != "accepted" or decision["candidate"] != name:
                 raise ValueError("Export requires the accepted candidate for this round")

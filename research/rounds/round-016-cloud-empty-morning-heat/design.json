@@ -1,0 +1,103 @@
+{
+  "candidates": {
+    "empty-morning-heat": {
+      "class": "EmptyMorningHeatPolicy",
+      "path": "research/policies/empty_morning_heat.py"
+    },
+    "v1-reference": {
+      "class": "FlowMatchedDispatchPolicy",
+      "path": "research/policies/flow_matched_dispatch.py",
+      "sha256": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "empty_morning_development",
+  "hypothesis": "During the first hour of scheduled comfort, sustained zero observed occupancy can identify when V1 is heating early on an empty morning. A small temporary heating setback reduces realized reward penalty and has little effect on regular occupied mornings.",
+  "intervention": "During the first scheduled comfort hour and in heating weather (median observed outdoor temperature at most 285.15 K), require at least six consecutive valid zero headcount observations, covering at least 25 minutes of that morning. If no positive observation has occurred since the schedule switched on, allow a temporary 0.40 K heating setback relative to the nominal comfort floor. Apply V1 targets immediately on a positive or invalid headcount observation, and retain the ordinary V1 behavior outside this first-hour gate. The policy only uses gateway observations and metadata.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.05,
+  "max_scenario_regression": 0.001,
+  "mechanism": "The shipped comfort schedule can run on weekdays when the occupancy simulator has no workday arrivals. V1 applies its full comfort band for the first hour even when the building head count is zero. Round 015 recorded finite heating reward penalties on a sampled morning of this kind. Occupied and empty mornings must be evaluated together.",
+  "min_relative_improvement": 0.01,
+  "run_budget": {
+    "confirmation_seconds": 10800,
+    "development_seconds": 7200,
+    "workers": 2
+  },
+  "scenario_config": {
+    "splits": {
+      "empty_morning_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_2/fairbanks_2",
+        "building_train_4/denver_2"
+      ]
+    }
+  },
+  "snapshot_screen": {
+    "maximum_productivity_regret_on_ordinary_window": 0.05,
+    "maximum_relative_regression_on_ordinary_window": 0.005,
+    "maximum_relative_regression_on_vacant_window": 0.001,
+    "minimum_relative_improvement_on_one_vacant_window": 0.002,
+    "minutes_from_comfort_start": -5,
+    "steps_per_branch": 24,
+    "windows": {
+      "building_train_1/fairbanks_1": {
+        "ordinary_day_offsets": [
+          2,
+          3
+        ],
+        "vacant_day_offsets": [
+          1
+        ]
+      },
+      "building_train_2/fairbanks_2": {
+        "ordinary_day_offsets": [
+          1,
+          2
+        ],
+        "vacant_day_offsets": [
+          8
+        ]
+      },
+      "building_train_4/denver_2": {
+        "ordinary_day_offsets": [
+          1,
+          2
+        ],
+        "vacant_day_offsets": []
+      }
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/fairbanks_2",
+      "building_train_4/denver_2"
+    ],
+    "smoke": [
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Measure the registered vacant and ordinary mornings from exact V1 snapshots. Open relevant smoke and paired development when the screen passes. Export a complete action-valid candidate whenever it lowers mean development proxy against B0. Require a lower proxy than V1 and the B0 promotion gates for confirmation. Retain negative results and avoid fitting a model to this rule."
+}

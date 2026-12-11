@@ -1,0 +1,959 @@
+{
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "runtime_seconds": 75.64576260800004,
+      "scenario": "building_train_1/fairbanks_1",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef",
+        "input_sha256": "38b579660a34b915d940e6c43d05af9fbce23ab843fa88bf2c87a7ae3c26b347",
+        "policies": {
+          "heat-buffer": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "heat-redistribution": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_relative_reward_regression_per_case": 0.005,
+          "minimum_improved_cases": 2,
+          "minimum_relative_reward_improvement_per_case": 0.0002,
+          "offset_minutes_from_comfort_start": [
+            -30,
+            30,
+            90
+          ],
+          "steps_per_branch": 12,
+          "weekday_offsets": [
+            0,
+            1
+          ]
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+      },
+      "windows": [
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 0,
+              "reward": -1.1909298300743103,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 0.0,
+                "normalized_energy_cost": 0.0,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 0.0,
+              "trace_sha256": "622d3016d250f953e777293f981be6ccfcaba7d6b63c5a89c2c2f2a13dcc17b7",
+              "zones_adjusted": 0
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 0,
+              "reward": -1.1909298300743103,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 0.0,
+                "normalized_energy_cost": 0.0,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 0.0,
+              "trace_sha256": "622d3016d250f953e777293f981be6ccfcaba7d6b63c5a89c2c2f2a13dcc17b7",
+              "zones_adjusted": 0
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-02T05:30:00",
+          "v1_identical_replay_sha256": "622d3016d250f953e777293f981be6ccfcaba7d6b63c5a89c2c2f2a13dcc17b7",
+          "v1_reward": -1.1909298300743103,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 4.20039501786232,
+            "normalized_energy_cost": 1.7542541697621346,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.40991748857777566,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -9.514391422271729e-05,
+                "normalized_energy_cost": -3.715604543685913e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 2.644956111907959e-05,
+              "trace_sha256": "ccca8006c68d9c7c67892b2472cebad42cdc4546d9327da28800f94d68330a37",
+              "zones_adjusted": 1
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 10,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.40993301558773965,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -4.023313522338867e-05,
+                "normalized_energy_cost": -1.446157693862915e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.0922551155090332e-05,
+              "trace_sha256": "ee19906047c0fd2dfa6ef13c134bac9cb0149803c4a9365d0afe9f940266d8e3",
+              "zones_adjusted": 6
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-02T06:30:00",
+          "v1_identical_replay_sha256": "8bf5d952ba9293f86f204f62838c1cb7c3303d642abfd1421f9219384857bb52",
+          "v1_reward": -0.40994393813889474,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 1.446457925834693,
+            "normalized_energy_cost": 0.6032618392782751,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 0,
+              "reward": -0.0017801721842261031,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 0.0,
+                "normalized_energy_cost": 0.0,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 0.0,
+              "trace_sha256": "9fb2d14aec8fbb8cfc6817d36916e7db721ae926caef23338a3c0277e7c6ebb1",
+              "zones_adjusted": 0
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 0,
+              "reward": -0.0017801721842261031,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 0.0,
+                "normalized_energy_cost": 0.0,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 0.0,
+              "trace_sha256": "9fb2d14aec8fbb8cfc6817d36916e7db721ae926caef23338a3c0277e7c6ebb1",
+              "zones_adjusted": 0
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-02T07:30:00",
+          "v1_identical_replay_sha256": "9fb2d14aec8fbb8cfc6817d36916e7db721ae926caef23338a3c0277e7c6ebb1",
+          "v1_reward": -0.0017801721842261031,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 0.00636232242686674,
+            "normalized_energy_cost": 0.002538538828957826,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -1.8006546795368195,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -6.249547004699707e-05,
+                "normalized_energy_cost": -2.2962689399719238e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.7084181308746338e-05,
+              "trace_sha256": "93582d59a77b67ef29c67d34d07aa7bdaf20604f883f1e196ed7ddeb7821ce9e",
+              "zones_adjusted": 2
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 19,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -1.8006650060415268,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -2.613663673400879e-05,
+                "normalized_energy_cost": -7.718801498413086e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 6.757676601409912e-06,
+              "trace_sha256": "54e83842d7db0077ed67ca5199e736ef402e1bc8b0676c246e920a3c368ca84b",
+              "zones_adjusted": 16
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-03T05:30:00",
+          "v1_identical_replay_sha256": "37e3892d1f5edfb9276ac70f276d5a24516afad9d527c084db6413decd534c16",
+          "v1_reward": -1.8006717637181282,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 6.359157204627991,
+            "normalized_energy_cost": 2.6442015171051025,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 1,
+              "reward": -1.337734378874302,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -4.932284355163574e-05,
+                "normalized_energy_cost": -1.8298625946044922e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.3522803783416748e-05,
+              "trace_sha256": "c71637b3084cca153f7d821b1574a1c0d27436a54b37bb90c404f47e29abac93",
+              "zones_adjusted": 1
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 6,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 1,
+              "reward": -1.337747037410736,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -3.7550926208496094e-06,
+                "normalized_energy_cost": -5.811452865600586e-07,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 8.642673492431641e-07,
+              "trace_sha256": "cfe28fe60a72ed84cc6ad0b50bc8e72e846308e520b73ef254e63d4548749e9f",
+              "zones_adjusted": 7
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-03T06:30:00",
+          "v1_identical_replay_sha256": "1b3d4896ec519a4c25e67723e00909caa94718a6ac242eb4f6bddbabee19abbd",
+          "v1_reward": -1.3377479016780853,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 4.797657370567322,
+            "normalized_energy_cost": 1.8910821229219437,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -1.0992389544844627,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00012981891632080078,
+                "normalized_energy_cost": -4.826486110687256e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 3.562122583389282e-05,
+              "trace_sha256": "38eb506054ae4adf35585fc28a4836572c652c34911cd1450a019e94277c85dc",
+              "zones_adjusted": 2
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 19,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -1.0992689430713654,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -2.294778823852539e-05,
+                "normalized_energy_cost": -5.21540641784668e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 5.632638931274414e-06,
+              "trace_sha256": "661e7a3ed47703b34233f5a9bdb9ea5b5102458302b0cb84924c0b7587313086",
+              "zones_adjusted": 16
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-01-03T07:30:00",
+          "v1_identical_replay_sha256": "b426834a52156afeb70dc8715404251a906db075542a6e808d8485da58357a47",
+          "v1_reward": -1.0992745757102966,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 3.948561817407608,
+            "normalized_energy_cost": 1.5478111058473587,
+            "normalized_productivity_regret": 0.0
+          }
+        }
+      ]
+    },
+    "building_train_2/fairbanks_2": {
+      "runtime_seconds": 147.5260867940001,
+      "scenario": "building_train_2/fairbanks_2",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef",
+        "input_sha256": "3b956d9c9bc877d67335310a8fac26dd7e69bc93fb0a45c114944356aa7f829c",
+        "policies": {
+          "heat-buffer": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "heat-redistribution": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_relative_reward_regression_per_case": 0.005,
+          "minimum_improved_cases": 2,
+          "minimum_relative_reward_improvement_per_case": 0.0002,
+          "offset_minutes_from_comfort_start": [
+            -30,
+            30,
+            90
+          ],
+          "steps_per_branch": 12,
+          "weekday_offsets": [
+            0,
+            1
+          ]
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+      },
+      "windows": [
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 6.103515625e-05,
+              "relief_zone_steps": 14,
+              "reward": -1.5030497908592224,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00014787912368774414,
+                "normalized_energy_cost": -5.398690700531006e-05,
+                "normalized_productivity_regret": -3.6973506212234497e-07
+              },
+              "reward_gain": 4.013627767562866e-05,
+              "trace_sha256": "46bf8ffa1bf3e19ddd18d22c0cbbaf4424c9b7676992b1a60630dff8cb322694",
+              "zones_adjusted": 5
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 24,
+              "occupied_deviation_delta_adjusted_zones": 6.103515625e-05,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 14,
+              "reward": -1.5030658021569252,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -9.006261825561523e-05,
+                "normalized_energy_cost": -3.172457218170166e-05,
+                "normalized_productivity_regret": -3.6973506212234497e-07
+              },
+              "reward_gain": 2.4124979972839355e-05,
+              "trace_sha256": "ac8ce3542885df7a170e9e85d8e1ebae9ceddd42629e9d2af442ef5d069e6a77",
+              "zones_adjusted": 15
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-13T05:30:00",
+          "v1_identical_replay_sha256": "031b96ccccd8c4e380e370716a2953c5141552204728a5d3f2439c58629ebcdc",
+          "v1_reward": -1.503089927136898,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 4.864552736282349,
+            "normalized_energy_cost": 2.0359223932027817,
+            "normalized_productivity_regret": -0.20499152038246393
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.000396728515625,
+              "relief_zone_steps": 30,
+              "reward": -0.8699328675866127,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.0004026144742965698,
+                "normalized_energy_cost": -0.00014466792345046997,
+                "normalized_productivity_regret": -1.7890124581754208e-06
+              },
+              "reward_gain": 0.00010837987065315247,
+              "trace_sha256": "25533e9524179707c357128f2970239ed023df664e11a8db53a4b9a1a953a712",
+              "zones_adjusted": 10
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 16,
+              "occupied_deviation_delta_adjusted_zones": 0.0003662109375,
+              "occupied_deviation_delta_other_zones": 3.0517578125e-05,
+              "relief_zone_steps": 30,
+              "reward": -0.869937963783741,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00038389861583709717,
+                "normalized_energy_cost": -0.00013794749975204468,
+                "normalized_productivity_regret": -1.7890124581754208e-06
+              },
+              "reward_gain": 0.00010328367352485657,
+              "trace_sha256": "5b95a786943144fcf71f9228d8c406bffacc6f5a18d51845e091dce758bdf2be",
+              "zones_adjusted": 17
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-13T06:30:00",
+          "v1_identical_replay_sha256": "fd5f41fee10e19c4f1c39648bef164e375bffa8396860e32e8603cc7a4f6e795",
+          "v1_reward": -0.8700412474572659,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 3.0540224760770798,
+            "normalized_energy_cost": 1.2305591627955437,
+            "normalized_productivity_regret": -0.021874877347727306
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 61,
+              "reward": -0.5892535038292408,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.0006173253059387207,
+                "normalized_energy_cost": -0.00014039874076843262,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 0.0001515410840511322,
+              "trace_sha256": "2649940b57e2b0dfed0f7fc875690d911cea67287d5ef60f0d79e9e92700386b",
+              "zones_adjusted": 16
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 69,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 62,
+              "reward": -0.5895112678408623,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 0.0001262873411178589,
+                "normalized_energy_cost": 0.00040480494499206543,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": -0.00010622292757034302,
+              "trace_sha256": "6849d3fe9fe359ca4c7769675d26c273677ef6f391ddeeea746f534d72c7c1aa",
+              "zones_adjusted": 32
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-13T07:30:00",
+          "v1_identical_replay_sha256": "fe977ff8c4aed0344c2d1569fb77e8e7408c2076d17a1f027a45ad5aa3014bd7",
+          "v1_reward": -0.5894050449132919,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 2.117935597896576,
+            "normalized_energy_cost": 0.829089630395174,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.000152587890625,
+              "relief_zone_steps": 15,
+              "reward": -1.2217135354876518,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00018647313117980957,
+                "normalized_energy_cost": -6.685405969619751e-05,
+                "normalized_productivity_regret": -1.1110678315162659e-06
+              },
+              "reward_gain": 5.000084638595581e-05,
+              "trace_sha256": "52f9740f5863841cac0fe427bfe569929d278644c2f110b19390f8120f66e2a7",
+              "zones_adjusted": 5
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 16,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.000152587890625,
+              "relief_zone_steps": 15,
+              "reward": -1.2217277586460114,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00013554096221923828,
+                "normalized_energy_cost": -4.663318395614624e-05,
+                "normalized_productivity_regret": -1.1110678315162659e-06
+              },
+              "reward_gain": 3.577768802642822e-05,
+              "trace_sha256": "911dba628685fabdb5b076b1f4eaea73f949ecd24ce094c0562c4535275e8d22",
+              "zones_adjusted": 13
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-14T05:30:00",
+          "v1_identical_replay_sha256": "638b4e9f6dd6aff6fe5b1031b2e93bbe3fbf841d1513f665f6c59d5127b36f10",
+          "v1_reward": -1.2217635363340378,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 4.001969903707504,
+            "normalized_energy_cost": 1.6492821350693703,
+            "normalized_productivity_regret": -0.15252187848091125
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 29,
+              "reward": -0.7713832706212997,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.000341266393661499,
+                "normalized_energy_cost": -0.00012187659740447998,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 9.261071681976318e-05,
+              "trace_sha256": "3004b4cffa48c8e0c9c6e2d846a1fb0b2397510376a8b2ce1a64e5f8c61fa881",
+              "zones_adjusted": 8
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 9,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 29,
+              "reward": -0.7713929489254951,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00030632317066192627,
+                "normalized_energy_cost": -0.00010844320058822632,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 8.293241262435913e-05,
+              "trace_sha256": "59b94b03b450bb49e0d49d60f6c6e88c563600f86a9a8695d35fcde0eb5c998a",
+              "zones_adjusted": 13
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-14T06:30:00",
+          "v1_identical_replay_sha256": "36c5c83c465a9478efe591d2c43bb5dac573e4078614688c79a3167721cd7087",
+          "v1_reward": -0.7714758813381195,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 2.7447444945573807,
+            "normalized_energy_cost": 1.0853445827960968,
+            "normalized_productivity_regret": -0.009096791269257665
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 16,
+              "reward": -0.5854106545448303,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00010290741920471191,
+                "normalized_energy_cost": -3.662705421447754e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 2.7906149625778198e-05,
+              "trace_sha256": "3c06ff48432c8cd0daffe3fa046a092ecf02a09127bb036e3e894d58e4a0d82f",
+              "zones_adjusted": 2
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 31,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 16,
+              "reward": -0.5854406617581844,
+              "reward_component_delta": {
+                "normalized_carbon_emission": 6.109476089477539e-06,
+                "normalized_energy_cost": 4.377216100692749e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": -2.1010637283325195e-06,
+              "trace_sha256": "fc8c6e7c69459464973cda89718185f23a87fd4739a4b2c1a61ea42ec477fedd",
+              "zones_adjusted": 6
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-14T07:30:00",
+          "v1_identical_replay_sha256": "bce7c4a5f18c148689b43da4659a8eaf9d975da89ca97c23eb4f908834e7a74a",
+          "v1_reward": -0.5854385606944561,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 2.11062590777874,
+            "normalized_energy_cost": 0.8165668994188309,
+            "normalized_productivity_regret": 0.0
+          }
+        }
+      ]
+    },
+    "building_train_4/denver_2": {
+      "runtime_seconds": 109.78623857399998,
+      "scenario": "building_train_4/denver_2",
+      "signature": {
+        "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+        "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+        "harness_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef",
+        "input_sha256": "61c4cdbc5eb9d72a4e0c1dae5560cd476f78c335f3d1eb8a1311c992d4306cdc",
+        "policies": {
+          "heat-buffer": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "heat-redistribution": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+          "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+        },
+        "settings": {
+          "maximum_relative_reward_regression_per_case": 0.005,
+          "minimum_improved_cases": 2,
+          "minimum_relative_reward_improvement_per_case": 0.0002,
+          "offset_minutes_from_comfort_start": [
+            -30,
+            30,
+            90
+          ],
+          "steps_per_branch": 12,
+          "weekday_offsets": [
+            0,
+            1
+          ]
+        },
+        "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+      },
+      "windows": [
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.8021616078913212,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -1.4469027519226074e-05,
+                "normalized_energy_cost": -5.465000867843628e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 3.98978590965271e-06,
+              "trace_sha256": "a7c09d56799f9f5aa7f389aff61da38d0a3c11cfa608e6b473dac830e3d0dccc",
+              "zones_adjusted": 1
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 14,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.8021642304956913,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -5.230307579040527e-06,
+                "normalized_energy_cost": -1.6354024410247803e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.3671815395355225e-06,
+              "trace_sha256": "72c8459372e63c3c40adc54a441172dcddcb8e67f34c60564a0b9e43790c67e7",
+              "zones_adjusted": 8
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-27T05:30:00",
+          "v1_identical_replay_sha256": "1096a6c36a7fba0094eea3dfe4a904dfca1ac5a0ba4a001799dd13ac018e9060",
+          "v1_reward": -0.8021655976772308,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 2.8811035603284836,
+            "normalized_energy_cost": 1.129724431782961,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -0.4552071876823902,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -5.646795034408569e-05,
+                "normalized_energy_cost": -1.9822269678115845e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.52587890625e-05,
+              "trace_sha256": "92df3716e400e6037d1ae46177cfd04e3ec03a48f80180e945484f21da012e07",
+              "zones_adjusted": 1
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 13,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 3,
+              "reward": -0.4552154056727886,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -2.699345350265503e-05,
+                "normalized_energy_cost": -8.221715688705444e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 7.040798664093018e-06,
+              "trace_sha256": "b37479353ea46ad25a09666d29bb72491bf078656f1cd158e87a2b8c9ce62b72",
+              "zones_adjusted": 6
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-27T06:30:00",
+          "v1_identical_replay_sha256": "6c5b0b89e35b20484f406ed8bbbf0b6920022a54fd844f7da7898d0e50d63377",
+          "v1_reward": -0.4552224464714527,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 1.6560156717896461,
+            "normalized_energy_cost": 0.6200965456664562,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 6,
+              "reward": -0.3343786783516407,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.0001763477921485901,
+                "normalized_energy_cost": -6.196275353431702e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 4.766136407852173e-05,
+              "trace_sha256": "22aead82025811e30e9646ef4772084517c8e083f40a33fec69d9b0286cc51e2",
+              "zones_adjusted": 3
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 31,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 6,
+              "reward": -0.3344044256955385,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -8.179247379302979e-05,
+                "normalized_energy_cost": -2.7779489755630493e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 2.191402018070221e-05,
+              "trace_sha256": "4654f089ef74276d600d91d3dd7fa856b24d72a5800461c8a02bc7ba83d7f48d",
+              "zones_adjusted": 14
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-27T07:30:00",
+          "v1_identical_replay_sha256": "1c00efd8c057573c6a02cb15f1d0389d5a91242567ac8fce9ade12d1396dbd49",
+          "v1_reward": -0.3344263397157192,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 1.213295429944992,
+            "normalized_energy_cost": 0.45883627608418465,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.2952875681221485,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -1.0348856449127197e-05,
+                "normalized_energy_cost": -3.604218363761902e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 2.7939677238464355e-06,
+              "trace_sha256": "0b77ddf699bbb113b83f9455c5dd3772c52b412d0b3c9666cfeb39b2f00674d4",
+              "zones_adjusted": 1
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 8,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 2,
+              "reward": -0.2952888458967209,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -5.677342414855957e-06,
+                "normalized_energy_cost": -1.8905848264694214e-06,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.516193151473999e-06,
+              "trace_sha256": "27e3efbfd6c17e7858ae0ffe1440cd7e36ddf7030eb2db6556e6577883da2e6c",
+              "zones_adjusted": 5
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-28T05:30:00",
+          "v1_identical_replay_sha256": "9496ba60eb706c1df93cdbb425f015e329b103a0434010111d33de2d3fa5c178",
+          "v1_reward": -0.29529036208987236,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 1.058677799999714,
+            "normalized_energy_cost": 0.417773999273777,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 10,
+              "reward": -0.188070734962821,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00012767687439918518,
+                "normalized_energy_cost": -4.4848769903182983e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 3.450922667980194e-05,
+              "trace_sha256": "19e8769532c8cb6604b7c97ef72d06f3d3c20e72386a0c8c47bce4f457c9bd54",
+              "zones_adjusted": 2
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 20,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 10,
+              "reward": -0.18809218611568213,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -4.928559064865112e-05,
+                "normalized_energy_cost": -1.598149538040161e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.3058073818683624e-05,
+              "trace_sha256": "b8a92bf61860bcb5a280ed80e6cc0817249a93c03c2a8eb68c1647f66402fff9",
+              "zones_adjusted": 6
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-28T06:30:00",
+          "v1_identical_replay_sha256": "57e2cb77d65ab36f4f639fb535e80636bb7f1af27c4b36eb00db2a29efbf1c28",
+          "v1_reward": -0.1881052441895008,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 0.6775207594037056,
+            "normalized_energy_cost": 0.26300544291734695,
+            "normalized_productivity_regret": 0.0
+          }
+        },
+        {
+          "candidates": {
+            "heat-buffer": {
+              "boost_zone_steps": 0,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 13,
+              "reward": -0.1362077035009861,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -0.00013627856969833374,
+                "normalized_energy_cost": -4.8397108912467957e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 3.693532198667526e-05,
+              "trace_sha256": "4d7473d71d430d02e41d140c253afc7fca88dee0b834345ed9e8f17f1f77c189",
+              "zones_adjusted": 5
+            },
+            "heat-redistribution": {
+              "boost_zone_steps": 34,
+              "occupied_deviation_delta_adjusted_zones": 0.0,
+              "occupied_deviation_delta_other_zones": 0.0,
+              "relief_zone_steps": 13,
+              "reward": -0.1362277353182435,
+              "reward_component_delta": {
+                "normalized_carbon_emission": -6.387755274772644e-05,
+                "normalized_energy_cost": -2.0638108253479004e-05,
+                "normalized_productivity_regret": 0.0
+              },
+              "reward_gain": 1.6903504729270935e-05,
+              "trace_sha256": "dd374423b50f5666fbdc2ade82ad1fdd4e25f5db4d2e55f4d12e7a9466fa3f45",
+              "zones_adjusted": 19
+            }
+          },
+          "max_steps": 12,
+          "start": "2023-02-28T07:30:00",
+          "v1_identical_replay_sha256": "6f4aaf3cec335d487ce343c7d7b25fec3b32b52d00400952257e97e216a69167",
+          "v1_reward": -0.13624463882297277,
+          "v1_reward_components": {
+            "normalized_carbon_emission": 0.48609770461916924,
+            "normalized_energy_cost": 0.1951254904270172,
+            "normalized_productivity_regret": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "adapter_sha256": "ded00053685f4838a8ad5fc706de9d4533d2761f1d1f094284708720dde217a7",
+    "environment_sha256": "f1241300d3b4918f8f912dcca70b3da39f8ba7bf3c50dfbecf2ad09a82a58bd4",
+    "harness_sha256": "2fd9c81e86ebd49e3cd0f38bd8e3131ac3e1be1ee7abd11fa35d127a510d1bef",
+    "policies": {
+      "heat-buffer": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+      "heat-redistribution": "58cd8bc0cd2f4f459634bac684d88c25402197883e66db36e33f8b54f21b0e00",
+      "v1-reference": "30b8e08f6d76edaac1f7607d33936045fbccd42d0faef532fa2da6d88be09a22"
+    },
+    "simulator_sha256": "cf2e54e1fb327a87f2f0320cda37f151fbbf372272e441845644c87f34520a75"
+  },
+  "settings": {
+    "maximum_relative_reward_regression_per_case": 0.005,
+    "minimum_improved_cases": 2,
+    "minimum_relative_reward_improvement_per_case": 0.0002,
+    "offset_minutes_from_comfort_start": [
+      -30,
+      30,
+      90
+    ],
+    "steps_per_branch": 12,
+    "weekday_offsets": [
+      0,
+      1
+    ]
+  },
+  "summary": {
+    "heat-buffer": {
+      "cases": {
+        "building_train_1/fairbanks_1": {
+          "boost_zone_steps": 0,
+          "relative_reward_improvement": 1.5868535430582864e-05,
+          "relief_zone_steps": 9,
+          "reward_gain": 9.26777720451355e-05,
+          "v1_reward": -5.840348181503941
+        },
+        "building_train_2/fairbanks_2": {
+          "boost_zone_steps": 0,
+          "relative_reward_improvement": 8.492271339951997e-05,
+          "relief_zone_steps": 165,
+          "reward_gain": 0.0004705749452114105,
+          "v1_reward": -5.541214197874069
+        },
+        "building_train_4/denver_2": {
+          "boost_zone_steps": 0,
+          "relative_reward_improvement": 6.382606886533613e-05,
+          "relief_zone_steps": 36,
+          "reward_gain": 0.00014114845544099808,
+          "v1_reward": -2.2114546289667487
+        }
+      },
+      "cases_passing": 0,
+      "passed": false
+    },
+    "heat-redistribution": {
+      "cases": {
+        "building_train_1/fairbanks_1": {
+          "boost_zone_steps": 54,
+          "relative_reward_improvement": 4.139673403990787e-06,
+          "relief_zone_steps": 9,
+          "reward_gain": 2.4177134037017822e-05,
+          "v1_reward": -5.840348181503941
+        },
+        "building_train_2/fairbanks_2": {
+          "boost_zone_steps": 165,
+          "relative_reward_improvement": 2.48672507376946e-05,
+          "relief_zone_steps": 166,
+          "reward_gain": 0.00013779476284980774,
+          "v1_reward": -5.541214197874069
+        },
+        "building_train_4/denver_2": {
+          "boost_zone_steps": 120,
+          "relative_reward_improvement": 2.7945304088211762e-05,
+          "relief_zone_steps": 36,
+          "reward_gain": 6.179977208375931e-05,
+          "v1_reward": -2.2114546289667487
+        }
+      },
+      "cases_passing": 0,
+      "passed": false
+    }
+  }
+}

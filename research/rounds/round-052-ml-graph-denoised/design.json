@@ -1,0 +1,85 @@
+{
+  "candidates": {
+    "ml-graph-denoised": {
+      "class": "ResponsiveMLGraphDenoisedPolicy",
+      "path": "research/policies/responsive_ml_graph_denoised.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Upgrading R051 with (1) a 3-model causal ML occupancy stack — a 50-tree Thermal Residual Denoiser GBDT (-64% to -72% held-out LOBO MAE) feeding denoised 1-step innovations plus public floorplan adjacency graph (`zone_map`) wall-leakage features and eligible-only (unreleased) ranking/spread masking into 80-tree Stage-1 and 100-tree Stage-2 Occupancy GBDTs (cutting held-out 8-scenario LOBO FPs by 40%, 10 -> 6, and near-band FPs by 30%, 1.78% -> 1.25%, while increasing recall), (2) a heating-only economic p95 morning lead_scale controller eliminating Responsive's hair-trigger 0.25 K -> *1.30x over-preheat ratcheting, (3) large-building (nz >= 60) mv <= 8 fast Day-1 sig warm-start, and (4) extended low-count dawn cooling cushion (> 296 K) will push closed-loop local proxy improvement to >= 2.5% vs Responsive (>= +0.7% beyond R051) with 6/6 wins and zero regressions.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLGraphDenoisedPolicy inheriting verbatim ResponsiveDispatchPolicy (preserving the exact 680-point base dispatch grid plus economizer points) and R051's verified physics stack (AHUs-OFF boiler pre-charge, 3.5-bar pump-optimal 350 K boost, 17:30 tank drain, mild-weather 310 K setback, per-AHU deferral, conservative warm-zone deferral 0.22 K/step, OCC_RELEASE_COLD=6.0 for Responsive / ML_RELEASE_COLD=3.0 for ML, 18:55 terminal cutoff, exact R032 static pressure trim), adding: (1) 3-model pure-NumPy ML stack (50-tree Thermal Residual Denoiser GBDT + 80-tree 43-feat Stage-1 GBDT @0.90/0.94/0.975 + 100-tree 61-feat Stage-2 GBDT @0.94/0.95/0.98) with public `zone_map` floorplan graph features and eligible-only ranking/spread masking; (2) heating-only economic p95 lead_scale deadband controller (`[0.60, 1.80]` cold / `[0.50, 1.80]` cool); (3) clean multi-event Day-1 sig warm-start (`mv <= 4`, extended to `mv <= 8` on large buildings `nz >= 60`); (4) extended low-count dawn cooling cushion (`-0.12 K` at `06:20-07:15` when `daily_outside > 296 K` and `0 < count < 0.25*nz`).",
+  "lobo_gate": {
+    "min_fp_reduction_vs_r051": 0.3,
+    "min_precision": 0.99,
+    "min_thermal_mae_reduction": 0.5
+  },
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Nested 4-building LOBO audits across 8 on-policy development scenarios revealed two major remaining inefficiencies in R051: (1) systematic 1-step thermal model residuals (from neighbor-wall heat leakage between released and occupied rooms, HVAC transients, and thermal-mass lag) plus released-zone pollution in all-zone ranking/cutoffs accounted for ~40% of remaining ML occupancy false positives; predicting the predictable thermal residual with a 15-feature causal GBDT (using public `zone_map` room adjacency) cuts out-of-building innovation MAE by 64%-72% and cuts occupancy FPs by 40% while raising recall; (2) Responsive's morning lead_scale rule (`max_late > 0.25 K -> *1.30x` vs `*0.96x` decay) over-reacts to a tiny single-zone 0.26 K 06:00 miss by expanding whole-building preheat by +30% in extreme winter, burning 4x-100x more gas/carbon than the comfort penalty it avoids; replacing it on heating/cool days (< 285 K) with a bounded economic p95 deadband controller (`[0.60, 1.80]`) slashes winter preheat gas/carbon by 0.5%-1.4% while leaving hot cooling climates untouched (which gain further from extending the low-count dawn cooling cushion to 07:15 when count < 0.25*nz).",
+  "min_relative_improvement": 0.02,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.025,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass nested 4-building LOBO gate (thermal denoiser MAE reduction >= 50%, occupancy precision >= 99.0% with >= 30% FP reduction vs R051 on 8 on-policy dev scenarios), pass smoke (288 steps, 6/6 jobs, 0 errors/fallbacks), pass 6-scenario 1,440-step paired closed-loop screen vs Responsive (mean improvement >= 2.5%, 6/6 wins, worst regression <= 0.1%, beating R051 on >= 5/6 scenarios). Then run full 8,640-step paired development vs B0 and Responsive on Colab; export experimental offline notebook if beating B0, and open held-out confirmation (building_train_7, _8) if beating B0 >= 2.8% and Responsive >= 1.8% with worst scenario regression <= 0.2% vs Responsive."
+}

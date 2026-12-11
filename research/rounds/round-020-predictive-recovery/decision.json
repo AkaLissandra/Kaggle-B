@@ -1,0 +1,225 @@
+{
+  "candidate": "mpc",
+  "date": "2026-12-09T20:42:32+00:00",
+  "reason": "Chưa đạt tiêu chí đã chốt ở development",
+  "round": "round-020-predictive-recovery",
+  "scores": {
+    "development": {
+      "policies": {
+        "control": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.022554536881078016,
+              "scenario_count": 2
+            },
+            "building_train_2": {
+              "local_proxy": 0.010240592951221835,
+              "scenario_count": 1
+            },
+            "building_train_4": {
+              "local_proxy": 0.004636480817483786,
+              "scenario_count": 1
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.0026969891795534683,
+              "scenario_count": 1
+            },
+            "denver.intl.ap": {
+              "local_proxy": 0.004636480817483786,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.0263263387669122,
+              "scenario_count": 2
+            }
+          },
+          "local_proxy": 0.014996536882715414,
+          "official_scorer_check": {
+            "local_proxy": 0.014996536882715414,
+            "scenario_count": 4,
+            "starter_score_rounded": 0.015,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 4,
+            "normalized_energy_cost": 4,
+            "normalized_productivity_regret": 4
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1802.4761480484012,
+            "normalized_energy_cost": 755.9466315241771,
+            "normalized_productivity_regret": -10.992931131986676
+          },
+          "scenario_count": 4,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026969891795534683,
+            "building_train_1/fairbanks_1": 0.042412084582602566,
+            "building_train_2/fairbanks_2": 0.010240592951221835,
+            "building_train_4/denver_2": 0.004636480817483786
+          },
+          "total_runtime_seconds": 2613.9946522170003
+        },
+        "mpc": {
+          "by_building": {
+            "building_train_1": {
+              "local_proxy": 0.022703592504719455,
+              "scenario_count": 2
+            },
+            "building_train_2": {
+              "local_proxy": 0.010249561380911237,
+              "scenario_count": 1
+            },
+            "building_train_4": {
+              "local_proxy": 0.004560624003901618,
+              "scenario_count": 1
+            }
+          },
+          "by_weather_station": {
+            "atlanta-hartsfield-jackson.intl.ap": {
+              "local_proxy": 0.0026873137028052985,
+              "scenario_count": 1
+            },
+            "denver.intl.ap": {
+              "local_proxy": 0.004560624003901618,
+              "scenario_count": 1
+            },
+            "fairbanks.intl.ap": {
+              "local_proxy": 0.026484716343772426,
+              "scenario_count": 2
+            }
+          },
+          "control_local_proxy": 0.014996536882715414,
+          "control_reward_component_scenario_counts": {
+            "normalized_carbon_emission": 4,
+            "normalized_energy_cost": 4,
+            "normalized_productivity_regret": 4
+          },
+          "control_reward_components": {
+            "normalized_carbon_emission": 1802.4761480484012,
+            "normalized_energy_cost": 755.9466315241771,
+            "normalized_productivity_regret": -10.992931131986676
+          },
+          "control_total_runtime_seconds": 2613.9946522170003,
+          "delta_absolute": 5.780571584752814e-05,
+          "eligible": false,
+          "group_regressions": {
+            "by_building": {
+              "building_train_1": {
+                "control_local_proxy": 0.022554536881078016,
+                "delta_absolute": 0.0001490556236414392,
+                "local_proxy": 0.022703592504719455,
+                "relative_regression": 0.006608675869841888,
+                "scenario_count": 2
+              },
+              "building_train_2": {
+                "control_local_proxy": 0.010240592951221835,
+                "delta_absolute": 8.968429689401938e-06,
+                "local_proxy": 0.010249561380911237,
+                "relative_regression": 0.0008757724999050849,
+                "scenario_count": 1
+              },
+              "building_train_4": {
+                "control_local_proxy": 0.004636480817483786,
+                "delta_absolute": -7.58568135821678e-05,
+                "local_proxy": 0.004560624003901618,
+                "relative_regression": -0.016360860007469034,
+                "scenario_count": 1
+              }
+            },
+            "by_weather_station": {
+              "atlanta-hartsfield-jackson.intl.ap": {
+                "control_local_proxy": 0.0026969891795534683,
+                "delta_absolute": -9.67547674816981e-06,
+                "local_proxy": 0.0026873137028052985,
+                "relative_regression": -0.003587510406612661,
+                "scenario_count": 1
+              },
+              "denver.intl.ap": {
+                "control_local_proxy": 0.004636480817483786,
+                "delta_absolute": -7.58568135821678e-05,
+                "local_proxy": 0.004560624003901618,
+                "relative_regression": -0.016360860007469034,
+                "scenario_count": 1
+              },
+              "fairbanks.intl.ap": {
+                "control_local_proxy": 0.0263263387669122,
+                "delta_absolute": 0.000158377576860224,
+                "local_proxy": 0.026484716343772426,
+                "relative_regression": 0.006015936293400512,
+                "scenario_count": 2
+              }
+            }
+          },
+          "improvement_relative": -0.0038546043196248446,
+          "local_proxy": 0.015054342598562942,
+          "losses": 2,
+          "official_scorer_check": {
+            "local_proxy": 0.015054342598562942,
+            "scenario_count": 4,
+            "starter_score_rounded": 0.01505,
+            "status": "verified",
+            "unsupported_scenarios": []
+          },
+          "reward_component_scenario_counts": {
+            "normalized_carbon_emission": 4,
+            "normalized_energy_cost": 4,
+            "normalized_productivity_regret": 4
+          },
+          "reward_components": {
+            "normalized_carbon_emission": 1775.6948775364945,
+            "normalized_energy_cost": 745.9614354435653,
+            "normalized_productivity_regret": -26.57803017096043
+          },
+          "scenario_count": 4,
+          "scenario_scores": {
+            "building_train_1/atlanta_2": 0.0026873137028052985,
+            "building_train_1/fairbanks_1": 0.042719871306633614,
+            "building_train_2/fairbanks_2": 0.010249561380911237,
+            "building_train_4/denver_2": 0.004560624003901618
+          },
+          "ties": 0,
+          "total_runtime_seconds": 2626.456954104002,
+          "vs_b0": "same as control",
+          "wins": 2,
+          "worst_relative_group_regression": 0.006608675869841888,
+          "worst_scenario_regression": 0.0003077867240310478,
+          "worst_scenarios": [
+            {
+              "control_local_proxy": 0.042412084582602566,
+              "delta_absolute": 0.0003077867240310478,
+              "local_proxy": 0.042719871306633614,
+              "scenario_id": "building_train_1/fairbanks_1"
+            },
+            {
+              "control_local_proxy": 0.010240592951221835,
+              "delta_absolute": 8.968429689401938e-06,
+              "local_proxy": 0.010249561380911237,
+              "scenario_id": "building_train_2/fairbanks_2"
+            },
+            {
+              "control_local_proxy": 0.0026969891795534683,
+              "delta_absolute": -9.67547674816981e-06,
+              "local_proxy": 0.0026873137028052985,
+              "scenario_id": "building_train_1/atlanta_2"
+            },
+            {
+              "control_local_proxy": 0.004636480817483786,
+              "delta_absolute": -7.58568135821678e-05,
+              "local_proxy": 0.004560624003901618,
+              "scenario_id": "building_train_4/denver_2"
+            }
+          ],
+          "zero_control_group_regression": false
+        }
+      },
+      "scenario_count": 4,
+      "scored": true,
+      "stage": "development",
+      "steps": 8640
+    }
+  },
+  "status": "rejected"
+}

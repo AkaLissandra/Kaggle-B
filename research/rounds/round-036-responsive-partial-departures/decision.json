@@ -1,0 +1,10 @@
+{
+  "audit": "audit.json",
+  "candidate": "partial-departures",
+  "date": "2026-12-10T10:26:35+00:00",
+  "reason": "Đạt kiểm tra nhãn. Giảm proxy trung bình 0,197209%, dưới ngưỡng sàng lọc 0,2%.",
+  "round": "round-036-responsive-partial-departures",
+  "scores": {},
+  "screen": "screen.json",
+  "status": "inconclusive"
+}
