@@ -1,0 +1,36 @@
+{
+  "thermal_lobo": {
+    "building_train_1": {
+      "raw_mae": 0.005134113132953644,
+      "den_mae": 0.0018066168657835894,
+      "reduction": 0.6481151040113043
+    },
+    "building_train_2": {
+      "raw_mae": 0.005546886008232832,
+      "den_mae": 0.0017273251774350732,
+      "reduction": 0.6885955155971598
+    },
+    "building_train_4": {
+      "raw_mae": 0.004549376666545868,
+      "den_mae": 0.001431713528641909,
+      "reduction": 0.6852945725136136
+    },
+    "building_train_5": {
+      "raw_mae": 0.002606519963592291,
+      "den_mae": 0.0009126092235933091,
+      "reduction": 0.6498744546979964
+    }
+  },
+  "scenarios": [
+    "building_train_1/atlanta_2",
+    "building_train_1/fairbanks_1",
+    "building_train_1/phoenix_5",
+    "building_train_2/fairbanks_2",
+    "building_train_2/phoenix_6",
+    "building_train_2/singapore_1",
+    "building_train_4/denver_2",
+    "building_train_4/singapore_3",
+    "building_train_5/fairbanks_5",
+    "building_train_5/singapore_4"
+  ]
+}

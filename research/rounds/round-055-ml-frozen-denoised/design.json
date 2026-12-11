@@ -1,0 +1,80 @@
+{
+  "candidates": {
+    "ml-frozen-denoised": {
+      "class": "ResponsiveMLFrozenDenoisedPolicy",
+      "path": "research/policies/responsive_ml_frozen_denoised.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Fixing the prev_innov self-cancellation bug in R052-R054's thermal residual denoiser (freezing prev_innov at its pre-event t0-1 snapshot during t0+1/t0+2 persistence evaluation), retraining the 3-model ML stack on 10 diverse R054 development scenarios across all 4 dev buildings (building_train_1, _2, _4, _5) with climate-aware dual physical guards + denoised fast_sig + t0+2 ML rebound revocation + vectorized pure-NumPy GBDT inference, adding strictly non-freezing (daily_outside >= 273.15 K) boiler night-off (310 K) & 16:00 safe drain, and capping hot-day lead_scale <= 1.60 will beat R054 cleanly across all climates on dev and long-horizon runs while pushing Kaggle Public LB from R053 (0.00922) / R054 toward Top 100 (<= 0.00912).",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLFrozenDenoisedPolicy inheriting ResponsiveDispatchPolicy (preserving exact 680-point base dispatch grid + economizer + R032 static pressure trim + R054 Arctic/inverse-count shields), upgrading: (1) frozen-prev_innov 10-scenario retrained 3-model ML stack (4-building Nested LOBO: thermal MAE -64.8%..-68.9%, departure recall 85.25% -> 96.07%, precision 99.56%, nbFP 1.253% -> 0.17%) with vectorized depth-3 NumPy GBDT inference (0.00e+00 diff), denoised fast_sig, t0+2 ML rebound revocation, and strict dual raw+denoised guard in cold_weather; (2) strictly non-freezing (daily_outside >= 273.15 K) boiler night-off 310 K & 16:00 safe drain; (3) hot-day (daily_outside >= 285 K) upper lead_scale cap <= 1.60.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Diagnostic analysis of R052-R054 exposed three clean bottlenecks: (1) feeding prev_innov = innov_0 into the thermal denoiser at t0+1 subtracted -0.57 to -0.63 person-units from p1_d, suppressing denoised persistence and resp_confirmed; freezing prev_innov at t0-1 restores razor-sharp ps2_d=0.95-1.00 with sp0_d=0.01-0.05, jumping held-out LOBO departure recall from 85.25% to 96.07% while cutting near-boundary FP rate 7.4x (to 0.17%); (2) after R054 drains the boiler at 18:00-18:55, base HeatBalanceDispatchPolicy._decide reheated the empty tank to 350 K at 19:00-21:00 while heat_clock < 24; forcing 310 K & clearing boost_until when unoccupied in non-freezing weather (>= 273.15 K) plus 16:00 safe drain cuts mild-climate gas & carbon (+0.78% on denver_2 with R055 ML) without risking Arctic morning coils; (3) hot-day lead_scale lacked an upper bound and ratcheted to 2.62 on 30-day phoenix_5, capped cleanly at 1.60.",
+  "min_relative_improvement": 0.03,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.03,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass all R055 unit tests, pass smoke (288 steps, 6/6 jobs, 0 errors/fallbacks), pass 6-scenario 1,440-step paired closed-loop screen vs Responsive (mean >= 3.0%, 6/6 wins, worst regression <= 0.1%), and verify 12-day long-horizon stability on fairbanks_1 and phoenix_5 vs R054. Then run full 8,640-step development + held-out 10-case confirmation on Colab and export verified offline Kaggle notebook."
+}
