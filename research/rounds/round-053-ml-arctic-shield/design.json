@@ -1,0 +1,80 @@
+{
+  "candidates": {
+    "ml-arctic-shield": {
+      "class": "ResponsiveMLArcticShieldPolicy",
+      "path": "research/policies/responsive_ml_arctic_shield.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Upgrading R052's 3-model thermal-denoised floorplan-graph ML stack with (1) a 2-step thermal-denoised confirmation & rebound-revocation shield on Responsive's own 1-step occupancy credits (keeping safe 3.0 K base cold release and unlocking 6.0 K only after t0+1 confirms persistence), (2) inverse-count late-afternoon cold-setback scaling (4.0 K Resp / 2.0 K ML when count_now <= 6) matching the simulator's 1/count_now normalized productivity regret amplifier, and (3) a surgical post-weekend Arctic deep-freeze mass-aware preheat extension (up to 8.0 h ONLY on cold_weather post-weekend slab freeze with mass_gap_med > 5.0 or mass_gap_max > 6.5, cleanly bypassing per-AHU _dispatch deferral during active recovery while keeping normal Tue-Fri and non-Arctic nights on R052's economic p95 lead_scale) will eliminate both Days 6-30 winter dProd leaks discovered in R051/R052, pushing 6-case 1,440-step screen >= +3.0% vs Responsive (6/6 wins, beating R052) and 12-day Arctic fairbanks_1 >= +2.5% vs Responsive with zero FPs.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLArcticShieldPolicy inheriting verbatim ResponsiveMLGraphDenoisedPolicy (which preserves the exact 680-point base dispatch grid plus economizer points, R052's 3-model LOBO ML stack, and R051/R040/R032 physics), adding: (1) 2-step denoised confirmation & sharp-rebound revocation on super()._sense() credits (`OCC_RELEASE_COLD = 3.0 K` base, `OCC_RELEASE_COLD_DEEP = 6.0 K` only when t0+1 confirms `ps2 >= 0.55`, `ps2_d >= 0.45`, `p1 >= -0.25`; revoke if `p1 < -0.45 & ps2_d < 0.40` or `ps2 < 0.25 & ps2_d < 0.30`); (2) inverse-count cold-release scaling (`count_now <= 6 -> 4.0 K Resp / 2.0 K ML`); (3) surgical post-weekend Arctic deep-freeze preheat (`cold_weather` & (`day==0 & hour<day_start` or `day==6 & hour>=20.0`) & (`mass_gap_med > 5.0` or `mass_gap_max > 6.5`) -> `LEAD_MAX_HOURS <= 8.0 h`, `eff_scale >= 2.40`, `steps_left = max(1, wait*12-3)`, no warm-zone deferral, and `_dispatch` per-AHU deferral bypassed while `_arctic_deep_now` is active), plus Arctic weekday `lead_scale` floor `0.70` / cap `2.00` without Monday ratcheting.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Verified 8,640-step Colab development on R051 and 12-15 day long-horizon X-rays on R051/R052 revealed that while R052's 3-model thermal-denoised floorplan-graph ML stack completely eliminated R051's 5-hour ML FPs on denver_2 (-0.466 -> 0.000, -2.90% proxy vs R051) and cut fairbanks_1 ML FPs by 92%, two winter mechanisms still leaked heavy quadratic productivity regret on 30-day Arctic runs: (1) unguarded 6.0 K cold release on Responsive's 1-step credits amplified a single Arctic Responsive FP by 4x (-1.503 dProd), which 2-step denoised confirmation & inverse-count scaling eliminates; (2) after a 59-hour -31 C Arctic weekend soak, the building thermal mass (self.mass) drops ~10-12 K below comfort so Responsive's 3.0 h preheat cap and R052's low weekday lead_scale (0.93) leave rooms freezing at 06:00-10:00 Monday (-4.76 Resp / -6.30 R052 dProd); surgically extending preheat up to 8.0 h ONLY on post-weekend deep slab freezes (and bypassing _dispatch per-AHU deferral during recovery) slashes Monday regret by 86.5% while simultaneously reducing energy and carbon via smoother non-saturated recovery.",
+  "min_relative_improvement": 0.025,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.03,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 22/22 unit tests, pass smoke (288 steps, 6/6 jobs, 0 errors/fallbacks), pass 6-scenario 1,440-step paired closed-loop screen vs Responsive (mean improvement >= 3.0%, 6/6 wins, worst regression <= 0.1%), and pass 12-day (3,456-step) long-horizon Arctic+Denver stability gate (fairbanks_1 >= +2.5% vs Responsive, denver_2 >= +2.5% vs R051, 0 FP steps). Then run full 8,640-step paired development vs B0 and Responsive on Colab; export experimental offline Kaggle notebook if beating B0, and open held-out confirmation (building_train_7, _8) if beating B0 >= 3.0% and Responsive >= 2.0% with worst scenario regression <= 0.2% vs Responsive."
+}
