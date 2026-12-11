@@ -1,0 +1,21 @@
+{
+  "round_id": "round-054-ml-longhorizon-shield",
+  "candidate": "ml-longhorizon",
+  "policy_class": "ResponsiveMLLongHorizonPolicy",
+  "policy_sha256": "54400fb48841ca6ab76189d6af95e72e1526420ca326a08fa5ad0d7bd6843738",
+  "notebook": "kaggle-b-r054-ml-longhorizon-experimental.ipynb",
+  "notebook_sha256": "1cc2c94bdb799460dac6a36a5d7da432c7b53c119589c39ed57755815d1dfbde",
+  "public_score": 0.00926,
+  "b0_public_score": 0.00953,
+  "responsive_public_score": 0.00939,
+  "r051_public_score": 0.00931,
+  "r053_public_score": 0.00922,
+  "delta_vs_b0": -0.00027,
+  "improvement_vs_b0": 0.02833158447009444,
+  "delta_vs_responsive": -0.00013,
+  "improvement_vs_responsive": 0.013844515441959531,
+  "delta_vs_r053": 0.00004,
+  "improvement_vs_r053": -0.004338394793926247,
+  "source": "team_reported",
+  "reported_at": "2026-12-11"
+}
