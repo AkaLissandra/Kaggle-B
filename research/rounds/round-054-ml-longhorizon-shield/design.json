@@ -1,0 +1,80 @@
+{
+  "candidates": {
+    "ml-longhorizon": {
+      "class": "ResponsiveMLLongHorizonPolicy",
+      "path": "research/policies/responsive_ml_longhorizon.py"
+    },
+    "responsive": {
+      "class": "ResponsiveDispatchPolicy",
+      "path": "research/policies/responsive_dispatch.py",
+      "sha256": "d99a473268e519806713c64e0df465e74cbfd43509c42150da35738a20a5cb71"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Refining R053 (verified +2.608% vs B0 and +1.399% vs Responsive across 4/4 full 8,640-step Colab development scenarios) using its exact 30-day hourly X-ray — (1) restricting the <= 7.5 h post-weekend Arctic preheat extension strictly to extreme sub -28 C freezes (daily_outside < 245.5 K & mass_gap_max > 7.5) to eliminate 8 h overnight waste on empty holidays (MLK Day 01-16) and milder -22 C Mondays (01-23), (2) tightening cold_weather ML thresholds (0.93 / 0.965 / 0.985) and graduated inverse-count cold setback (2.5 / 1.6 / 1.0 K for ML; 5.0 / 3.0 K for confirmed Resp) to cut Days 13-30 late-afternoon Arctic regret (-4.45 dProd), and (3) gating 04:00 boiler_precharge and 350 K boiler_pump_boost strictly to freezing/Arctic weather (< 273.15 K) to eliminate mild-climate 04:00 & 08:00-09:00 gas spikes — will push full 8,640-step development past +2.0% vs Responsive (+3.2% vs B0) with 4/4 wins and zero regressions, ready for clean held-out confirmation on building_train_7 and building_train_8.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLLongHorizonPolicy inheriting verbatim ResponsiveMLArcticShieldPolicy (preserving the exact 680-point base dispatch grid plus economizer points, R052's 3-model LOBO ML stack, R053's 2-step denoised resp_FP confirmation shield, and verified Phoenix/Singapore cooling settings), adding: (1) extreme-Arctic-only post-weekend extension (`daily_outside < 245.5 K & mass_gap_max > 7.5`, max `7.5 h`); (2) cold_weather ML thresholds `0.93 / 0.965 / 0.985` (Stage-2 `0.96 / 0.97 / 0.99`) and graduated inverse-count cold setback (`2.5 / 1.6 / 1.0 K` ML, `5.0 / 3.0 K` Resp deep); (3) freezing-only (`cold_weather or daily_outside < 273.15 K`) boiler precharge (non-Arctic capped at `336 K`) and 350 K pump boost.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.02,
+  "max_scenario_regression": 0.001,
+  "mechanism": "Hourly 30-day X-ray of R053's verified 8,640-step Colab results exposed three orthogonal full-month leaks: (1) on fairbanks_1, post-weekend 8 h preheat fired on MLK Day (2023-01-16, empty holiday, -25 C) and milder Monday 01-23 (-22 C), burning -21.86 reward during 21:00-03:55; gating extension strictly to sub -28 C (daily_outside < 245.5 K) retains +1.27% recovery on extreme -35 C workday 01-09 while saving +0.39% over 17 days and >+1.0% over 30 days; (2) Days 13-30 late-afternoon Arctic FPs leaked -4.45 dProd on fairbanks_1 due to 1/count_now amplification, mitigated by stricter cold_weather thresholds and graduated cold setbacks; (3) non-freezing 04:00 boiler precharge and 08:00-09:00 350 K pump boosts leaked -1.05 reward on denver_2 (-2.7%) and -0.37 on atlanta_2 (-1.6%), recovered (+0.47% over R053 on 12-day denver_2) by gating precharge/boost strictly to freezing weather (< 273.15 K).",
+  "min_relative_improvement": 0.03,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "screen": {
+    "cases": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2",
+      "building_train_2/fairbanks_2",
+      "building_train_4/singapore_3"
+    ],
+    "max_proxy_regression": 0.001,
+    "min_mean_improvement": 0.03,
+    "min_wins": 6,
+    "steps": 1440
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 22/22 unit tests, pass smoke (288 steps, 6/6 jobs, 0 errors/fallbacks), pass 6-scenario 1,440-step paired closed-loop screen vs Responsive (mean >= 3.0%, 6/6 wins, worst regression <= 0.1%), and confirm long-horizon gains vs R053 on 17-day fairbanks_1 (+0.39%) and 12-day denver_2 (+0.47%). Then run full 8,640-step development + held-out 10-case confirmation (building_train_7, _8) on Colab and export verified offline Kaggle notebook."
+}
