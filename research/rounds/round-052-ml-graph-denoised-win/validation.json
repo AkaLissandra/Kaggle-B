@@ -1,0 +1,195 @@
+{
+  "round": "round-052-ml-graph-denoised-win",
+  "source_round": "round-052-ml-graph-denoised",
+  "steps": 8640,
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "control": {
+        "local_proxy": 0.042412084582602566,
+        "total_reward": -366.44041079368617,
+        "runtime_seconds": 507.60298209999974,
+        "components": {
+          "normalized_carbon_emission": 1282.79180836858,
+          "normalized_energy_cost": 518.5217157151201,
+          "normalized_productivity_regret": -10.296176658199329
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "responsive": {
+        "local_proxy": 0.041964724072121526,
+        "total_reward": -362.57521598312997,
+        "runtime_seconds": 902.1658334000003,
+        "components": {
+          "normalized_carbon_emission": 1262.7536120605437,
+          "normalized_energy_cost": 509.7524059126299,
+          "normalized_productivity_regret": -13.456688096173096
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "ml-graph-denoised": {
+        "local_proxy": 0.041740659691682024,
+        "total_reward": -360.63929973613267,
+        "runtime_seconds": 764.5023227000001,
+        "components": {
+          "normalized_carbon_emission": 1247.2593516796478,
+          "normalized_energy_cost": 502.977028384812,
+          "normalized_productivity_regret": -17.653372577748826
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "vs_b0_relative": 0.0158309806633735,
+      "vs_responsive_relative": 0.005339350737882137,
+      "delta_components_vs_responsive": {
+        "normalized_energy_cost": -6.775377527817909,
+        "normalized_carbon_emission": -15.494260380895867,
+        "normalized_productivity_regret": -4.19668448157573
+      }
+    },
+    "building_train_1/phoenix_5": {
+      "control": {
+        "local_proxy": 0.014112973335108513,
+        "total_reward": -121.93608961533755,
+        "runtime_seconds": 765.7091156000006,
+        "components": {
+          "normalized_carbon_emission": 113.8178118057549,
+          "normalized_energy_cost": 494.5234097354114,
+          "normalized_productivity_regret": -0.4464088903168886
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "responsive": {
+        "local_proxy": 0.01403469888875486,
+        "total_reward": -121.259798398842,
+        "runtime_seconds": 899.1670938000007,
+        "components": {
+          "normalized_carbon_emission": 112.89625298494661,
+          "normalized_energy_cost": 490.3908199653183,
+          "normalized_productivity_regret": -1.0039729713281957
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "ml-graph-denoised": {
+        "local_proxy": 0.013763779534471084,
+        "total_reward": -118.91905517783016,
+        "runtime_seconds": 767.1285699,
+        "components": {
+          "normalized_carbon_emission": 110.63058133237064,
+          "normalized_energy_cost": 480.5232908837497,
+          "normalized_productivity_regret": -1.1471344498296787
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "vs_b0_relative": 0.024742752100916095,
+      "vs_responsive_relative": 0.019303538781359007,
+      "delta_components_vs_responsive": {
+        "normalized_energy_cost": -9.867529081568591,
+        "normalized_carbon_emission": -2.265671652575975,
+        "normalized_productivity_regret": -0.14316147850148297
+      }
+    },
+    "building_train_4/denver_2": {
+      "control": {
+        "local_proxy": 0.0046364815111520265,
+        "total_reward": -40.059200256353506,
+        "runtime_seconds": 1047.8730245000006,
+        "components": {
+          "normalized_carbon_emission": 142.2594907231687,
+          "normalized_energy_cost": 57.92562201141118,
+          "normalized_productivity_regret": -0.03696285593377979
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "responsive": {
+        "local_proxy": 0.0044760644043911665,
+        "total_reward": -38.67319645393968,
+        "runtime_seconds": 1089.3127146999996,
+        "components": {
+          "normalized_carbon_emission": 137.03675743154872,
+          "normalized_energy_cost": 56.0060448000786,
+          "normalized_productivity_regret": -0.10772684157359436
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "ml-graph-denoised": {
+        "local_proxy": 0.004357153191300414,
+        "total_reward": -37.645803572835575,
+        "runtime_seconds": 1055.9319288999995,
+        "components": {
+          "normalized_carbon_emission": 133.18329148591874,
+          "normalized_energy_cost": 54.63963892577158,
+          "normalized_productivity_regret": -0.13536242866666726
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "vs_b0_relative": 0.06024575298742172,
+      "vs_responsive_relative": 0.026566019240942308,
+      "delta_components_vs_responsive": {
+        "normalized_energy_cost": -1.36640587430702,
+        "normalized_carbon_emission": -3.853465945629978,
+        "normalized_productivity_regret": -0.0276355870930729
+      }
+    },
+    "building_train_1/atlanta_2": {
+      "control": {
+        "local_proxy": 0.0026969891795534683,
+        "total_reward": -23.301986511341966,
+        "runtime_seconds": 557.6685586000003,
+        "components": {
+          "normalized_carbon_emission": 61.481532441684976,
+          "normalized_energy_cost": 54.9148279285364,
+          "normalized_productivity_regret": -0.037857374891245854
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "responsive": {
+        "local_proxy": 0.0026001715484963695,
+        "total_reward": -22.46548217900863,
+        "runtime_seconds": 802.9389267000006,
+        "components": {
+          "normalized_carbon_emission": 58.98103518392418,
+          "normalized_energy_cost": 52.642664439164946,
+          "normalized_productivity_regret": -0.23457039910691435
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "ml-graph-denoised": {
+        "local_proxy": 0.0025489165785325405,
+        "total_reward": -22.02263923852115,
+        "runtime_seconds": 762.0784334,
+        "components": {
+          "normalized_carbon_emission": 57.44687178409367,
+          "normalized_energy_cost": 51.80024242462605,
+          "normalized_productivity_regret": -0.28869405015745997
+        },
+        "action_contract_passed": true,
+        "fallback_steps": 0
+      },
+      "vs_b0_relative": 0.054902927361927256,
+      "vs_responsive_relative": 0.019712149374709068,
+      "delta_components_vs_responsive": {
+        "normalized_energy_cost": -0.8424220145388972,
+        "normalized_carbon_emission": -1.5341633998305042,
+        "normalized_productivity_regret": -0.05412365105054562
+      }
+    }
+  },
+  "summary": {
+    "control": 0.015964632152104145,
+    "responsive": 0.01576891472844098,
+    "ml-graph-denoised": 0.015602627248996515,
+    "vs_b0_relative": 0.022675430267268454,
+    "vs_responsive_relative": 0.010545271016308214,
+    "export": "research/rounds/round-052-ml-graph-denoised-win/kaggle-b-r052-ml-graph-denoised-experimental.ipynb"
+  }
+}
