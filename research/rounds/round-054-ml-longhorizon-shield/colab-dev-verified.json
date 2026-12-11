@@ -1,0 +1,85 @@
+{
+  "commit": "db36b73",
+  "policy_class": "ResponsiveMLLongHorizonPolicy",
+  "policy_sha256": "54400fb48841ca6ab76189d6af95e72e1526420ca326a08fa5ad0d7bd6843738",
+  "notebook": "kaggle-b-r054-ml-longhorizon-experimental.ipynb",
+  "notebook_sha256": "1cc2c94bdb799460dac6a36a5d7da432c7b53c119589c39ed57755815d1dfbde",
+  "steps": 8640,
+  "case_count": 4,
+  "official_scorer_check": "verified",
+  "reused_jobs": 8,
+  "executed_jobs": 4,
+  "wall_seconds": 1066.074,
+  "proxy": {
+    "control": 0.015964631978687083,
+    "responsive": 0.01576891472844098,
+    "r053": 0.01554827871251502,
+    "ml-longhorizon": 0.015465160502496583
+  },
+  "gates": {
+    "gain_vs_b0": 0.03128612528352037,
+    "gain_vs_responsive": 0.01926284752102483,
+    "gain_vs_r053": 0.005345814251636493,
+    "wins_vs_b0": 4,
+    "wins_vs_responsive": 4,
+    "wins_vs_r053": 3,
+    "ties_vs_r053": 1,
+    "losses_vs_r053": 0,
+    "worst_case_regression_vs_b0": 0.0,
+    "worst_case_regression_vs_responsive": 0.0
+  },
+  "totals_4case": {
+    "control": {
+      "normalized_carbon_emission": 1600.3506441081117,
+      "normalized_energy_cost": 1125.8855756924022,
+      "normalized_productivity_regret": -10.817395353126813
+    },
+    "ml-longhorizon": {
+      "normalized_carbon_emission": 1552.697399112081,
+      "normalized_energy_cost": 1090.4158050922092,
+      "normalized_productivity_regret": -9.755510234893222
+    }
+  },
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "control_proxy": 0.042412084582602566,
+      "responsive_proxy": 0.041964724072121526,
+      "r053_proxy": 0.04152172714652806,
+      "r054_proxy": 0.041206696094894614,
+      "gain_vs_b0": 0.02842087342724961,
+      "gain_vs_responsive": 0.018063458506081167,
+      "gain_vs_r053": 0.007587137466725216,
+      "delta_vs_responsive": {"dProd": 5.2595, "dE": -6.00, "dC": -10.97}
+    },
+    "building_train_1/phoenix_5": {
+      "control_proxy": 0.014112973335108513,
+      "responsive_proxy": 0.01403469888875486,
+      "r053_proxy": 0.013763779534471084,
+      "r054_proxy": 0.013763779534471084,
+      "gain_vs_b0": 0.024742752100916095,
+      "gain_vs_responsive": 0.01930353874814873,
+      "gain_vs_r053": 0.0,
+      "delta_vs_responsive": {"dProd": -0.1432, "dE": -9.87, "dC": -2.27}
+    },
+    "building_train_4/denver_2": {
+      "control_proxy": 0.004636480817483786,
+      "responsive_proxy": 0.0044760644043911665,
+      "r053_proxy": 0.004358577030779155,
+      "r054_proxy": 0.004347838268610623,
+      "gain_vs_b0": 0.062254662584759424,
+      "gain_vs_responsive": 0.02864707693957707,
+      "gain_vs_r053": 0.0024638229747873966,
+      "delta_vs_responsive": {"dProd": -0.0227, "dE": -1.56, "dC": -4.04}
+    },
+    "building_train_1/atlanta_2": {
+      "control_proxy": 0.0026969891795534683,
+      "responsive_proxy": 0.0026001715484963695,
+      "r053_proxy": 0.0025490311382817764,
+      "r054_proxy": 0.002542328112010011,
+      "gain_vs_b0": 0.05734582426803212,
+      "gain_vs_responsive": 0.02224601552490311,
+      "gain_vs_r053": 0.002629636894132097,
+      "delta_vs_responsive": {"dProd": -0.0462, "dE": -0.95, "dC": -1.69}
+    }
+  }
+}
