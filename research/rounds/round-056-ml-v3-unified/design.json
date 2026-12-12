@@ -1,0 +1,61 @@
+{
+  "candidates": {
+    "ml-v3-unified": {
+      "class": "ResponsiveMLV3UnifiedPolicy",
+      "path": "research/policies/responsive_ml_v3_unified.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Hardening R055's unified physics + ML V2 policy with 30-day diagnostics (restoring R054 warm pre-cooling + per-zone cooling deferral to eliminate Phoenix heatwave regret, removing arctic_mod_wknd & cold_weather retro_credits to eliminate MLK-day waste and Arctic afternoon FPs, adding post-holiday extreme-freeze protection, balancing cool preheat to cut 06:00 regret, and adding dynamic minimum-head boiler water temperature reset on non-freezing days to eliminate unnecessary 332 K tank charging) will cut full 8,640-step development local proxy by >= 3.8% vs B0 (4/4 wins vs B0 and R054) and 10-case held-out confirmation by >= 4.2% vs B0 (targeting <= 0.00910 public leaderboard) with 0% regression.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLV3UnifiedPolicy (159.6 KB, vectorized GBDT evaluation, preserving the exact 680-point V1 base dispatch grid plus economizer points) in research/policies/responsive_ml_v3_unified.py with dynamic minimum-head non-freezing boiler reset (310/318/328/342 K), 30-day calibrated per-climate preheat + safe per-zone cooling deferral, post-weekend & post-holiday extreme-freeze recovery (dout < 245.5 K), non-cold thermal-denoised Responsive _sense with R053 2-step shield, and 3-model LOBO-verified ML V2 stack.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.01,
+  "max_scenario_regression": 0.0005,
+  "mechanism": "Full 8,640-step by_local_hour analysis of R055 (+3.388% vs B0, 4/4 wins) revealed that (1) short warm pre-cooling (0.11 h) caused -1.52 heatwave productivity regret on phoenix_5 Days 6-30; (2) arctic_mod_wknd burned -7.11 overnight reward on MLK Day / mild Mondays while cold_weather retro_credits caused -0.805 afternoon regret on fairbanks_1; (3) aggressive cool preheat (0.12 h) caused -0.33 / -0.30 morning 06:00 regret on atlanta_2 and denver_2; and (4) non-freezing boiler control needlessly heated the 1.5 m3 tank to 332 K every morning despite low pump head (< 1.5 bar), wasting ~15-25 kWh/day in overnight tank cooldown.",
+  "min_relative_improvement": 0.035,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 22/22 unit tests, pass smoke (288 steps, 0 errors/fallbacks), pass full 8,640-step 4-scenario development (>= 3.5% relative improvement vs B0, 4/4 wins vs B0 & R054, worst scenario regression <= 0.0005), then freeze candidate hash and run full 8,640-step 10-scenario held-out confirmation (building_train_7, _8). Promote and export offline Kaggle notebook if confirmation passes all gates."
+}

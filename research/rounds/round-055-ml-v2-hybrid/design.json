@@ -1,0 +1,61 @@
+{
+  "candidates": {
+    "ml-v2-hybrid": {
+      "class": "ResponsiveMLV2HybridPolicy",
+      "path": "research/policies/responsive_ml_v2_hybrid.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "HeatBalanceDispatchPolicy",
+    "path": "research/policies/b0.py",
+    "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Combining exact per-AHU hot-water pump electricity & 2-pass continuous local refinement (preserving the exact 680-point V1 base grid + economizer points), exact published TOU/CO2 dynamic ELECTRIC_WEIGHT, optimal boiler tank management (350 K freezing boost, 16:30 drain to 310 K, 310 K zero-demand idle), smooth continuous sub-freezing preheat & precision per-climate deferral, non-cold thermal-denoised Responsive _sense (guarded by R053 2-step confirmation & rebound revocation), and a 3-model LOBO-verified ML V2 stack (th_v2 + Softmax-competition dep1_v2/dep2_v2 + retroactive Stage-2 propagation, trained strictly on development buildings _1/_2/_4/_5) will cut full 8,640-step development local proxy by >= 4.0% vs B0 (>= +0.9% over R054) and 10-case held-out confirmation by >= 4.5% vs B0 (targeting <= 0.00910 public leaderboard) with 0% regression.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLV2HybridPolicy (156.6 KB, sha256 verified) in research/policies/responsive_ml_v2_hybrid.py preserving the exact 680-point V1 base search grid plus economizer points, with exact pump cost & 2-pass local refinement, published TOU/CO2 dynamic ELECTRIC_WEIGHT, optimal 310/350 K boiler control, smooth sub-freezing (255-273 K) & per-climate preheat/deferral, non-cold thermal-denoised Responsive _sense with R053 2-step confirmation/revocation shield, and 3-model LOBO-validated ML V2 (th_v2, dep1_v2, dep2_v2) + retroactive Stage-2 propagation.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.01,
+  "max_scenario_regression": 0.0005,
+  "mechanism": "Diagnostic X-rays of R054 revealed three remaining physical and statistical inefficiencies: (1) _dispatch ignored hot-water pump electricity (3.0612 * sum(want) * p_bar), used a fixed ELECTRIC_WEIGHT instead of the simulator's published TOU/CO2 marginal ratio, stepped coarsely between 680-grid points without continuous (P_trim, SAT, recirc) local refinement, and held the boiler tank at 332 K during zero-demand mild afternoons; (2) preheat timing over-heated cool/warm mornings and had a discontinuous cliff at cold_weather (255 K) that under-preheated -17 C buildings (fairbanks_2); (3) occupancy attribution left ~35% of afternoon empty zone-steps uncaught because raw innovation noise obscured Responsive _sense in non-cold climates and R052's ML models lacked Softmax competition across eligible zones, thermal-denoised 20-feature residual removal (-64.1% LOBO MAE), and retroactive Stage-2 propagation when the eligible set shrinks.",
+  "min_relative_improvement": 0.035,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass 22/22 unit tests, pass smoke (288 steps, 0 errors/fallbacks), pass full 8,640-step 4-scenario development (>= 3.5% relative improvement vs B0, 4/4 wins vs B0 & R054, worst scenario regression <= 0.0005), then freeze candidate hash and run full 8,640-step 10-scenario held-out confirmation (building_train_7, _8). Promote and export offline Kaggle notebook if confirmation achieves >= 3.5% relative improvement vs B0 with worst group regression <= 1% and 10/10 wins."
+}

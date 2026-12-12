@@ -1,0 +1,61 @@
+{
+  "candidates": {
+    "ml-v5-final": {
+      "class": "ResponsiveMLV5FinalPolicy",
+      "path": "research/policies/responsive_ml_v5_final.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "ResponsiveMLV4CleanBoilerPolicy",
+    "path": "research/policies/frozen/96b4e7f5f1de3d957cb8cb6359e98cc13d1494d2733fe67e29da993ee28eb9e7.py",
+    "sha256": "96b4e7f5f1de3d957cb8cb6359e98cc13d1494d2733fe67e29da993ee28eb9e7"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Synthesizing the exact Pareto frontier of R056 (+4.013% confirm) and promoted control R058 (+4.420% confirm) — keeping R058's critical active-preheat boiler fix, deep-cool pre-warm (> 8.0 K), morning-safe boiler_minhead (>= 07:30), and post-holiday Arctic 11.5 K gate while reverting the cooling-only 0.045/2.0 margin overhead back to 0.015/1.40, restoring lean cool sub=0.60, adding deep-slab Arctic weekday protection (mass_gap > 13.0 K / mg_z < 14.0 K), faster holiday detection (0.15 h), and earlier non-freezing afternoon boiler drain (14:30) — will beat promoted control R058 on both 8,640-step development and 10-case held-out confirmation (pushing confirmation >= +4.6%-4.9% vs B0, solidly <= 0.00910 public LB).",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLV5FinalPolicy (preserving exact 680-point V1 base dispatch grid + economizer points) in research/policies/responsive_ml_v5_final.py combining R058's boiler preheat fix with clean 0.015/1.40 cooling margin, cool sub=0.60, deep-slab Arctic weekday guard (mass_gap > 13 K / mg_z < 14 K), EMPTY_CONFIRM_HOURS=0.15, and 14:30 non-freezing boiler drain.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.002,
+  "max_scenario_regression": 0.0001,
+  "mechanism": "Comparing R058 (+4.420% confirm) against R056 (+4.013% confirm) and 4-building development X-rays (fairbanks_2, denver_8, denver_3, phoenix_1) showed: (1) R058's active-preheat boiler fix drove huge heating gains (+1.62% Atlanta, +0.67% Fairbanks, +6.48% denver_8); (2) R058's cooling-only 0.045/2.0 margin bump slightly over-cooled Phoenix (-0.15%) and Singapore (-0.05%); (3) R058's cool sub=0.85 slightly over-preheated mild Denver (+0.27% vs R056's sub=0.55); and (4) massive-slab Arctic weekdays (fairbanks_2 Days 1-2, mass_gap > 13 K) still suffered -0.95 morning regret due to the 3.0 h cap and warm_zone_defer on 15+ K cold slabs.",
+  "min_relative_improvement": 0.0002,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass smoke (288 steps, 0 errors/fallbacks), pass full 8,640-step 4-scenario development (>= 0.02% relative improvement over promoted control R058, <= 0.2% group regression, <= 0.0001 scenario regression), then freeze candidate hash and run full 8,640-step 10-scenario held-out confirmation (building_train_7, _8). Promote and export offline Kaggle notebook if confirmation passes all gates."
+}

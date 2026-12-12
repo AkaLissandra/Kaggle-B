@@ -1,0 +1,61 @@
+{
+  "candidates": {
+    "ml-v4-cleanboiler": {
+      "class": "ResponsiveMLV4CleanBoilerPolicy",
+      "path": "research/policies/responsive_ml_v4_cleanboiler.py"
+    }
+  },
+  "confirmation_split": "confirmation",
+  "control": {
+    "class": "ResponsiveMLV3UnifiedPolicy",
+    "path": "research/policies/frozen/815faa9d2c0c40e6096fd19f1b75cc09eb095e9e2003237862fc97872216e45d.py",
+    "sha256": "815faa9d2c0c40e6096fd19f1b75cc09eb095e9e2003237862fc97872216e45d"
+  },
+  "development_split": "hybrid_ml_development",
+  "hypothesis": "Keeping R057's verified wins (critical active-preheat boiler fix preventing 310 K coil starvation, morning-safe boiler_minhead after 07:30, warm-cooling low-count Newsvendor margin, and post-holiday Arctic 11.5 K gate — which achieved new 8,640-step records on fairbanks_1=0.040844, phoenix_5=0.013722, and +10.39% vs B0 on denver_8) while restricting non-freezing pre-warm strictly to deep cool gaps (> 8.0 K) and using lean cool sub=0.85 will beat promoted control R056 on development (>= +0.10% vs R056, >= +3.86% vs B0) and surge on 10-case held-out confirmation by eliminating non-freezing boiler starvation regret.",
+  "intervention": "Implement self-contained offline pure-NumPy ResponsiveMLV4CleanBoilerPolicy (preserving exact 680-point V1 base dispatch grid + economizer points) in research/policies/responsive_ml_v4_cleanboiler.py with active-preheat boiler heating (332-342 K whenever not _cur_now and p_bar >= 0.05), deep-cool-only pre-warm (cold_gap > 8.0 K), morning-safe boiler_minhead (hour >= 7.5), cool sub=0.85, warm-cooling low-count Newsvendor margin (0.045 / 2.0), and post-holiday Arctic 11.5 K gate.",
+  "local_budget": {
+    "budget_seconds": 7200,
+    "smoke_steps": 288,
+    "workers": 2
+  },
+  "max_relative_group_regression": 0.005,
+  "max_scenario_regression": 0.0002,
+  "mechanism": "Full 8,640-step comparison of R057 vs R056 showed R057 slashed total 4-case productivity regret from -9.487 to -7.818 (beating B0's -10.817 by 28%!) and set new records on fairbanks_1 (+0.166% vs R056) and phoenix_5 (+0.008% vs R056), while early non-freezing pre-warm (cold_gap > 2.5 K) and sub=1.50 added minor gas overhead (+0.13%/+0.32%) on mild atlanta_2/denver_2 mornings. Restricting pre-warm to cold_gap > 8.0 K and setting sub=0.85 removes mild-morning gas overhead while preserving full active-preheat boiler heating whenever coils actually run (p_bar >= 0.05).",
+  "min_relative_improvement": 0.001,
+  "scenario_config": {
+    "splits": {
+      "hybrid_ml_development": [
+        "building_train_1/fairbanks_1",
+        "building_train_1/phoenix_5",
+        "building_train_4/denver_2",
+        "building_train_1/atlanta_2"
+      ]
+    }
+  },
+  "stage_scenarios": {
+    "confirmation": [
+      "building_train_7/atlanta_8",
+      "building_train_7/denver_5",
+      "building_train_7/fairbanks_7",
+      "building_train_7/phoenix_3",
+      "building_train_7/singapore_6",
+      "building_train_8/atlanta_1",
+      "building_train_8/denver_6",
+      "building_train_8/fairbanks_8",
+      "building_train_8/phoenix_4",
+      "building_train_8/singapore_7"
+    ],
+    "development": [
+      "building_train_1/fairbanks_1",
+      "building_train_1/phoenix_5",
+      "building_train_4/denver_2",
+      "building_train_1/atlanta_2"
+    ],
+    "smoke": [
+      "building_train_1/atlanta_2",
+      "building_train_4/denver_2"
+    ]
+  },
+  "stop": "Pass smoke (288 steps, 0 errors/fallbacks), pass full 8,640-step 4-scenario development (>= 0.10% relative improvement over promoted control R056, <= 0.5% group regression, <= 0.0002 scenario regression), then freeze candidate hash and run full 8,640-step 10-scenario held-out confirmation (building_train_7, _8). Promote and export offline Kaggle notebook if confirmation passes all gates."
+}

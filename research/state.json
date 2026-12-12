@@ -11,14 +11,14 @@
     "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
   },
   "best_local": {
-    "local_proxy": 0.006686080491041967,
+    "local_proxy": 0.006671985643564084,
     "policy": {
-      "class": "HeatBalanceDispatchPolicy",
-      "path": "research/policies/b0.py",
-      "sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+      "class": "ResponsiveMLV5FinalPolicy",
+      "path": "research/policies/frozen/8e9878e3f08b8cd1f2bed4b5637ec8095e1d69d58938faa0c04c8ee5d802a497.py",
+      "sha256": "8e9878e3f08b8cd1f2bed4b5637ec8095e1d69d58938faa0c04c8ee5d802a497"
     },
-    "round": "round-000",
-    "stage": "full"
+    "round": "round-059-ml-v5-final",
+    "stage": "confirmation"
   },
   "best_public": null,
   "pending_submissions": []
