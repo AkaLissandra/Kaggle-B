@@ -94,10 +94,10 @@ Responsive gốc do nhóm gửi là mốc public 0.00939. Giảm thêm biên ti�
     - **Siết biên làm mát thấp người `0.045 / 2.0` (`dout >= 285 K`):** tăng nhẹ điện làm mát trên confirmation (`Phoenix -0,15%`, `Singapore -0,05%`), đã loại bỏ ở R059.
     - **Bật `arctic_mod_wknd` hoặc `retro_credits` trong `cold_weather`:** gây đốt thừa ngày lễ MLK và rò `-0,80` regret chiều `fairbanks_1`, đã loại bỏ từ R056.
 
-## Sau vòng 059 (`best_local` hiện hành: `ResponsiveMLV5FinalPolicy`, **+4,5025% vs B0** trên 10 ca confirmation)
+## Sau vòng 059 — ĐÃ HOÀN TẤT CHIẾN DỊCH (`ResponsiveMLV5FinalPolicy`, **Public 0.00914**, **+4,5025% vs B0** trên 10 ca confirmation)
 
-- **Ưu tiên 1 — Nộp kiểm chứng Public Leaderboard cho notebook đã xuất [`kaggle-b-r059-ml-v5-final.ipynb`](rounds/round-059-ml-v5-final/exports/kaggle-b-r059-ml-v5-final.ipynb)** (SHA-256 `03bb9efc...`, đã vượt B0 **+3,920%** trên 4 ca dev và **+4,5025%** trên 10 ca confirmation giữ riêng, thắng 10/10 ca, nhanh hơn B0; ước tính public **~0.00904–0.00910**). Sau khi có điểm public thực tế từ Kaggle, dùng `python -m research_lab record-submission` / `sync-score` để hiệu chuẩn lại hệ số chuyển đổi `confirm10 -> public`.
-- **Ưu tiên 2 — Mở rộng kiểm chứng trên các kịch bản sinh mới độc lập** (`atlanta_4`, `denver_1`, `fairbanks_3`, `phoenix_2`, `singapore_2` với seed tòa nhà giữ riêng theo `protocol.md`) nếu điểm public cần tối ưu thêm dưới `0.00900`, tập trung vào cắt nốt phần regret buổi sáng Bắc Cực `fairbanks_8` / `fairbanks_2` (còn ~`-15,05` tổng 10 ca confirmation so với `-1,96` của B0).
+- **Trạng thái cuối cùng (12/12/2026 — ĐÃ NỘP & CHỐT):** Bản xuất vòng 059 (`ResponsiveMLV5FinalPolicy`, policy SHA-256 `8e9878e3...`, notebook SHA-256 `03bb9efc...`) đã được nộp lên Kaggle làm **bản nộp cuối cùng** và đạt public leaderboard cao nhất của nhóm **0.00914** (nguồn `team_reported`, vượt mục tiêu **≤ 0.00930** tới **0.00016**, giảm **−0.00039 / +4,09%** so với B0 `0.00953` và **−0.00025 / +2,66%** so với Responsive `0.00939`). Hồ sơ lưu tại [public-score.json](rounds/round-059-ml-v5-final/public-score.json) và [reference-r059-ml-v5-final-already-submitted.ipynb](rounds/round-059-ml-v5-final/reference-r059-ml-v5-final-already-submitted.ipynb).
+- **Hướng lưu trữ (nếu mở rộng về sau):** Kiểm chứng thêm trên các kịch bản sinh mới độc lập (`atlanta_4`, `denver_1`, `fairbanks_3`, `phoenix_2`, `singapore_2` với seed tòa nhà giữ riêng theo `protocol.md`) và xử lý phần regret buổi sáng Bắc Cực `fairbanks_8` / `fairbanks_2` (còn ~`-15,05` tổng 10 ca confirmation so với `-1,96` của B0); hoặc gắn `submission_ref` qua `python -m research_lab record-submission` / `sync-score` nếu cần xác minh CLI.
 
 
 

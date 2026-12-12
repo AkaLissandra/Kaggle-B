@@ -1,0 +1,19 @@
+{
+  "candidate": "ml-v5-final",
+  "competition": "neurips-2026-smart-buildings",
+  "evidence": "team_reported_final_kaggle_submission_score",
+  "export_notebook": "research/rounds/round-059-ml-v5-final/exports/kaggle-b-r059-ml-v5-final.ipynb",
+  "export_notebook_sha256": "03bb9efc0b15e17041baa8ef359dca399fe1161c4fcafcf45c07f2f56e3a0a7e",
+  "final_submission": true,
+  "notebook_version": null,
+  "policy_class": "ResponsiveMLV5FinalPolicy",
+  "policy_sha256": "8e9878e3f08b8cd1f2bed4b5637ec8095e1d69d58938faa0c04c8ee5d802a497",
+  "reference_notebook": "research/rounds/round-059-ml-v5-final/reference-r059-ml-v5-final-already-submitted.ipynb",
+  "reported_date": "2026-12-12",
+  "round": "round-059-ml-v5-final",
+  "score": 0.00914,
+  "source": "team_reported",
+  "submission_ref": null,
+  "target_beaten": true,
+  "team_target": 0.0093
+}

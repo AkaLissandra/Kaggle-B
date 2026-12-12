@@ -1,14 +1,15 @@
 # Bàn giao Kaggle-B
 
-Mục tiêu của nhóm là top 100. Responsive Dispatch đạt **0.00939** trên Kaggle theo báo cáo của nhóm, với mốc top 100 **0.00912** do nhóm cung cấp. Notebook Responsive của thành viên đã nộp được lưu với tên `reference-r028-responsive-original-already-submitted.ipynb` để đối chứng.
+**Chiến dịch đã hoàn tất (12/12/2026).** Bản nộp cuối cùng **Vòng 059 (`ResponsiveMLV5FinalPolicy`)** đã đạt điểm Public Leaderboard cao nhất của nhóm **0.00914** (`team_reported`), vượt xa mục tiêu **≤ 0.00930** (**−0.00016**), cải thiện **−0.00039 (+4,09%)** so với B0 (**0.00953**) và **−0.00025 (+2,66%)** so với Responsive Dispatch (**0.00939**).
 
-- **Ứng viên mới có bằng chứng đủ 8.640 bước tốt nhất hiện tại** là R032 Pressure Trim. So với Responsive, proxy giảm **0,0567%** và thắng bốn ca đủ tháng. Bản thử chưa có public score. [Báo cáo R032](rounds/round-032-responsive-pressure-trim/report.md) · [Notebook R032](rounds/round-032-responsive-pressure-trim/kaggle-b-r032-pressure-trim-experimental.ipynb)
-- **Vòng mới nhất & bứt phá mạnh nhất nhánh ML + vật lý (sẵn sàng chạy development 8.640 bước trên Colab)** là **R052 (`exp/052-ml-graph-denoised`)**. Hệ 3 mô hình ML nhân quả thuần NumPy (`Thermal Denoiser -64%..-72%` held-out MAE + GBDT 2 tầng `eligible-only` + đồ thị mặt bằng `zone_map`, giảm 40% FP trên LOBO lồng nhau 8 ca on-policy) kết hợp bộ điều khiển `lead_scale` sáng kinh tế p95 (`< 285 K`) và đệm làm mát rạng sáng ít người. Smoke 6/6 đạt (0 lỗi, 0 fallback), 22/22 unit test OK. Sàng lọc vòng kín 6 ca 1.440 bước giảm proxy **+2,9208%** so với Responsive gốc (`0.013730 -> 0.013329`, thắng **6/6 ca**, thoái lui `0,0000%`) và vượt R051 **+1,0055%** (5 thắng, 1 hòa, 0 thua, `0` mâu thuẫn ML). Chưa có kết quả 8.640 bước và chưa có public score. [Báo cáo R052](rounds/round-052-ml-graph-denoised/report.md)
-- **Vòng tiền nhiệm R051 (`exp/051-ml-twostage-occupancy`)**: LOBO ban ngày precision **99,83%**, near-band FP **0,199%**, `Stage-2 FP = 0`, sàng lọc 6 ca 1.440 bước **+1,9347%** so với Responsive gốc (thắng 6/6, vượt R040 `+0,2444%`). [Báo cáo R051](rounds/round-051-ml-twostage-occupancy/report.md)
-- **Vòng tiền nhiệm R040 (`exp/040-ml-hybrid-dispatch`)**: LOBO 4 tòa precision **99,83%**, near-band FP **0,20%**, sàng lọc 6 ca 1.440 bước **+1,6944%** so với Responsive gốc (thắng 6/6). [Báo cáo R040](rounds/round-040-ml-hybrid-dispatch/report.md)
-- **Vòng đối chứng ML thuần** là **R039 (`exp/039-ml-occupancy-attribution`)**: LOBO `@0.95` precision 99,65%, sàng lọc 4 ca 1.440 bước **+1,1435%** so với Responsive.
-- **Hai hướng lai vật lý và ML trước đó** là hồi quy tải nhiệt R024 và hiệu chỉnh bù trễ cảm biến R033. R033 giảm MAE 40,12% ở Fairbanks-1, còn proxy sàng lọc trung bình kém Responsive 0,1543%. Đọc báo cáo trên nhánh tương ứng.
-- **Các ràng buộc nghiên cứu** gồm giữ lưới 680 điểm, so với B0 và Responsive gốc, dùng cặp đủ 8.640 bước cho quyết định, không đụng `building_train_7`/`_8` trước confirmation, và đặt tên notebook theo số vòng. [Hướng dẫn làm việc](../AGENTS.md) · [Quy trình nghiên cứu](protocol.md)
+- **Bản nộp cuối cùng & `best_local` hiện hành trên `main`:** **Vòng 059 (`round-059-ml-v5-final`, `ResponsiveMLV5FinalPolicy`)** — policy SHA-256 `8e9878e3...`, notebook SHA-256 `03bb9efc...`. Đạt **0.015339** (**+3,920% vs B0**, thắng 4/4) trên `development` 8.640 bước, **0.006672** (**+4,5025% vs B0**, thắng 10/10, nhanh hơn B0) trên `confirmation` 10 ca giữ riêng (`building_train_7`/`_8`), và **0.00914** trên Kaggle Public Leaderboard. [Hồ sơ điểm public](rounds/round-059-ml-v5-final/public-score.json) · [Notebook tham chiếu đã nộp](rounds/round-059-ml-v5-final/reference-r059-ml-v5-final-already-submitted.ipynb) · [Báo cáo R059](rounds/round-059-ml-v5-final/report.md)
+- **Các mốc công bố trước đó:** B0 (`0.00953`), V1 `flow-matched-dispatch` (`0.00952`), Responsive Dispatch (`0.00939`, notebook tham chiếu `reference-r028-responsive-original-already-submitted.ipynb`).
+- **Tiến trình nhánh ML + vật lý trên `main` (R055 → R059):**
+  - R055 (`ResponsiveMLV2HybridPolicy`): hệ 3 mô hình ML V2 Softmax (LOBO 99,94% precision) + điện bơm theo AHU + tinh chỉnh cục bộ 2 lượt; dev `+3,388%` vs B0.
+  - R056 (`ResponsiveMLV3UnifiedPolicy`, promoted): gia cố 30 ngày + hạ nhiệt bồn nồi hơi theo cột áp + vector hóa GBDT; dev `+3,762%`, confirm 10 ca `+4,013%` vs B0.
+  - R058 (`ResponsiveMLV4CleanBoilerPolicy`, promoted): vá lỗi bỏ đói nồi hơi lúc preheat (`not _cur_now and p_bar >= 0.05`); dev `+3,887%`, confirm 10 ca `+4,420%` vs B0.
+  - R059 (`ResponsiveMLV5FinalPolicy`, **final submission — Public 0.00914**): tổng hợp biên Pareto R056 + R058, xả bồn sớm `14:30` thời tiết không đóng băng và nhận diện ngày lễ nhanh; dev `+3,920%`, confirm 10 ca `+4,5025%` vs B0.
+- **Các ràng buộc nghiên cứu đã tuân thủ:** giữ lưới 680 điểm, đối chứng B0 và Responsive gốc, dùng cặp đủ 8.640 bước cho quyết định, không đụng `building_train_7`/`_8` khi huấn luyện/chọn biến thể, và gắn nhãn bản đã nộp bằng tiền tố `reference-` và hậu tố `-already-submitted`. [Hướng dẫn làm việc](../AGENTS.md) · [Quy trình nghiên cứu](protocol.md)
 
 ## Nhánh nghiên cứu
 
@@ -34,8 +35,9 @@ Mục tiêu của nhóm là top 100. Responsive Dispatch đạt **0.00939** trê
 | `exp/039-ml-occupancy-attribution` | GBDT 2-bước gán rời đi + giải phóng dải kép + R032 (`+1,1435%` 4/4 ca sàng lọc) |
 | `exp/040-ml-hybrid-dispatch` | GBDT có chặn vật lý + nạp/xả boiler + lead time toàn cục + R032 (`+1,6944%` 6/6 ca sàng lọc) |
 | `exp/051-ml-twostage-occupancy` | GBDT 2 tầng (2-step + 3-step ban ngày, 0 FP thêm) + warm-start Ngày 1 + nhả 6 K riêng Responsive + hoãn sưởi vùng ấm (`+1,9347%` 6/6 ca vs Resp, `+0,2444%` vs R040) |
-| `exp/052-ml-graph-denoised` | Hệ 3 mô hình ML (Thermal Denoiser `-64%..-72%` MAE + `zone_map` + `eligible-only` 2 tầng, giảm 40% FP) + `lead_scale` p95 (`< 285 K`) + đệm rạng sáng (`+2,9208%` 6/6 ca vs Resp, `+1,0055%` vs R051, chờ development 8.640 bước trên Colab) |
+| `exp/052-ml-graph-denoised` | Hệ 3 mô hình ML (Thermal Denoiser `-64%..-72%` MAE + `zone_map` + `eligible-only` 2 tầng, giảm 40% FP) + `lead_scale` p95 (`< 285 K`) + đệm rạng sáng (`+2,9208%` 6/6 ca vs Resp, `+1,0055%` vs R051) |
+| `main` (R055–R059) | Hoàn tất nhánh ML V2 Softmax + vá nồi hơi preheat + tổng hợp biên Pareto R059 (`ResponsiveMLV5FinalPolicy`): dev `+3,920%`, confirm 10 ca `+4,5025%` vs B0, **bản nộp cuối cùng đạt Public Leaderboard 0.00914** |
 
-Tài khoản hoặc trợ lý tiếp tục nhánh ML + vật lý nên checkout `exp/052-ml-graph-denoised` ([Báo cáo R052](rounds/round-052-ml-graph-denoised/report.md)) và chạy `development` đủ 8.640 bước trên Google Colab CPU High-RAM (`--workers 8`).
+Chiến dịch đã chốt trên nhánh `main` với bản nộp cuối cùng Vòng 059 ([Báo cáo R059](rounds/round-059-ml-v5-final/report.md) · [Hồ sơ điểm public](rounds/round-059-ml-v5-final/public-score.json) · [Notebook tham chiếu đã nộp](rounds/round-059-ml-v5-final/reference-r059-ml-v5-final-already-submitted.ipynb)).
 
 
